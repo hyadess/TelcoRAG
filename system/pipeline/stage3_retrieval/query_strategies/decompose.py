@@ -37,7 +37,7 @@ class DecomposeStrategy(BaseQueryStrategy):
             domain=self.domain.get("domain", "legal"),
             terminology_hints=self.domain.get("terminology_hints", []),
         )
-        result = structured_response(prompt, ReformulatedQueries)
+        result = structured_response(prompt, ReformulatedQueries, role="query_decompose")
         if result is None or not result.queries:
             logger.warning("Decomposition failed; falling back to original query.")
             return ReformulatedQueries(queries=[query])

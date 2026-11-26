@@ -33,7 +33,8 @@ class VectorRetriever(BaseRetriever):
         """Inject an already-built embedder (so it isn't re-initialized)."""
         self._embedder = embedder
 
-    def search(self, query: str, top_k: int = 30) -> List[Dict[str, Any]]:
+    def search(self, query: str, top_k: Optional[int] = None) -> List[Dict[str, Any]]:
+        top_k = self._resolve_top_k(top_k)
         if self._embedder is None:
             raise RuntimeError("VectorRetriever has no embedder. Pass `embedder_name` or call `set_embedder()`.")
 

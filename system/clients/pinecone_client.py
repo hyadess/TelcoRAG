@@ -6,14 +6,13 @@ import time
 from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
+from system.config.settings import setting
 from system.utils.adaptive_batch import AdaptiveBatchPolicy, run_adaptive_batches
 
 load_dotenv()
 
 logger = logging.getLogger("PineconeDB")
 
-UPSERT_BATCH_SIZE = 40
-DELETE_BATCH_SIZE = 1000
 
 
 class PineconeDB:
@@ -37,9 +36,11 @@ class PineconeDB:
         self,
         dimension: int = 1536,
         metric: str = "cosine",
-        wait_timeout: float = 300.0,
+        wait_timeout: Optional[float] = None,
     ) -> bool:
         """Create/connect to the index; return True when it was newly created."""
+        if wait_timeout is None:
+            wait_timeout = float(setting("pinecone.index_ready_timeout_seconds"))
         if dimension < 1:
             raise ValueError("dimension must be at least 1")
         if wait_timeout <= 0:
@@ -83,7 +84,7 @@ class PineconeDB:
     def upsert_vectors(
         self,
         vectors: List[Dict[str, Any]],
-        batch_size: int = UPSERT_BATCH_SIZE,
+        batch_size: Optional[int] = None,
         namespace: str = "",
     ):
         """Batch-upsert vectors. Format: [{'id', 'values', 'metadata'}, ...]
@@ -93,6 +94,8 @@ class PineconeDB:
         """
         if self.index is None:
             raise ValueError("Index not initialized. Call create_index() first.")
+        if batch_size is None:
+            batch_size = int(setting("pinecone.upsert_batch_size"))
         if batch_size < 1:
             raise ValueError("batch_size must be at least 1")
 
@@ -103,7 +106,7 @@ class PineconeDB:
             lambda batch: self.index.upsert(vectors=list(batch), namespace=namespace),
             policy=AdaptiveBatchPolicy(
                 initial_batch_size=batch_size,
-                initial_backoff_seconds=2.0,
+                initial_backoff_seconds=float(setting("pinecone.batch_backoff_seconds")),
             ),
             operation="Pinecone upsert",
             logger=logger,
@@ -113,12 +116,14 @@ class PineconeDB:
     def delete_vectors(
         self,
         ids: List[str],
-        batch_size: int = DELETE_BATCH_SIZE,
+        batch_size: Optional[int] = None,
         namespace: str = "",
     ) -> None:
         """Delete vector IDs in batches; IDs not present in Pinecone are ignored."""
         if self.index is None:
             raise ValueError("Index not initialized. Call create_index() first.")
+        if batch_size is None:
+            batch_size = int(setting("pinecone.delete_batch_size"))
         if batch_size < 1:
             raise ValueError("batch_size must be at least 1")
 
@@ -135,7 +140,7 @@ class PineconeDB:
             lambda batch: self.index.delete(ids=list(batch), namespace=namespace),
             policy=AdaptiveBatchPolicy(
                 initial_batch_size=batch_size,
-                initial_backoff_seconds=2.0,
+                initial_backoff_seconds=float(setting("pinecone.batch_backoff_seconds")),
             ),
             operation="Pinecone delete",
             logger=logger,

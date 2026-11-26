@@ -43,6 +43,8 @@ class QueryTrace:
     gap_analysis: Optional[Dict[str, Any]] = None
     round2_variants: List[Dict[str, Any]] = field(default_factory=list)
     round2_added: int = 0
+    # How many fairly-merged candidates were handed to the reranker.
+    rerank_input: int = 0
     # After rerank / post-processing.
     reranked_chunks: List[Dict[str, Any]] = field(default_factory=list)
     final_chunks: List[Dict[str, Any]] = field(default_factory=list)
@@ -62,6 +64,7 @@ class QueryTrace:
             "gap_analysis": self.gap_analysis,
             "round2_variants": self.round2_variants,
             "round2_added": self.round2_added,
+            "rerank_input": self.rerank_input,
             "reranked_chunks": self.reranked_chunks,
             "final_chunks": self.final_chunks,
             "answer": self.answer,

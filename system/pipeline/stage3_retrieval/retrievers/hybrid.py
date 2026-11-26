@@ -14,7 +14,7 @@ outperforms condorcet and individual rank learning methods."
 import logging
 from typing import Any, Dict, List, Optional
 
-from system.config.settings import SETTINGS
+from system.config.settings import setting
 from system.core.registry import RETRIEVERS
 
 from .base import BaseRetriever
@@ -26,7 +26,7 @@ logger = logging.getLogger("HybridRetriever")
 
 def reciprocal_rank_fusion(
     rankings: List[List[Dict[str, Any]]],
-    k: int = 60,
+    k: Optional[int] = None,
     id_field: str = "id",
 ) -> List[Dict[str, Any]]:
     """
@@ -43,6 +43,8 @@ def reciprocal_rank_fusion(
     output dict carries the original metadata plus a new `score` field
     (the RRF score) and an `rrf_score` field (same value, kept for clarity).
     """
+    if k is None:
+        k = int(setting("hybrid.rrf_k"))
     score_table: Dict[str, float] = {}
     doc_table: Dict[str, Dict[str, Any]] = {}
 
@@ -77,9 +79,8 @@ class HybridRetriever(BaseRetriever):
         rrf_k: Optional[int] = None,
         chunker: Optional[str] = None,
     ):
-        # Pull the RRF k from pipeline.yaml if not given
-        cfg = SETTINGS.pipeline.get("hybrid", {})
-        self.rrf_k = rrf_k if rrf_k is not None else cfg.get("rrf_k", 60)
+        # Default: thresholds.yaml -> hybrid.rrf_k
+        self.rrf_k = int(rrf_k if rrf_k is not None else setting("hybrid.rrf_k"))
 
         self.vector = VectorRetriever(embedder_name=embedder_name, chunker=chunker)
         # BM25 sub-retriever reads the chunker-specific index so the sparse
@@ -90,7 +91,8 @@ class HybridRetriever(BaseRetriever):
         """Forward to the vector sub-retriever."""
         self.vector.set_embedder(embedder)
 
-    def search(self, query: str, top_k: int = 30) -> List[Dict[str, Any]]:
+    def search(self, query: str, top_k: Optional[int] = None) -> List[Dict[str, Any]]:
+        top_k = self._resolve_top_k(top_k)
         # Get a generous candidate pool from each, then fuse
         # (we ask for top_k from each so the fused output has ≤ 2*top_k unique docs)
         vector_results = self.vector.search(query, top_k=top_k)

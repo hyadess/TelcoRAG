@@ -19,7 +19,9 @@ import logging
 import pickle
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Union
+from typing import Any, Dict, List, Union, Optional
+
+from system.config.settings import setting
 
 logger = logging.getLogger("BM25Index")
 
@@ -98,7 +100,9 @@ class BM25Index:
 
     # ---------- query ----------
 
-    def search(self, query: str, top_k: int = 30) -> List[Dict[str, Any]]:
+    def search(self, query: str, top_k: Optional[int] = None) -> List[Dict[str, Any]]:
+        if top_k is None:
+            top_k = int(setting("retrieval.top_k"))
         """
         Return the top_k chunks for `query`. Output shape mirrors the dense
         retriever: a list of metadata dicts each with a 'score' field.

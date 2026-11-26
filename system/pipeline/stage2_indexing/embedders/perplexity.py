@@ -24,7 +24,6 @@ import numpy as np
 from dotenv import load_dotenv
 
 from system.config.settings import (
-    EMBED_BATCH_SIZE,
     get_embedding_dimensions,
     get_embedding_index,
     get_embedding_model,
@@ -53,7 +52,7 @@ def _decode_int8_b64(b64_string: str) -> List[float]:
 
 @EMBEDDERS.register("perplexity")
 class PerplexityEmbedder(BaseEmbedder):
-    batch_size = EMBED_BATCH_SIZE["perplexity"]
+    provider = "perplexity"  # batch size: thresholds.yaml -> embedding.batch_size.perplexity
 
     def __init__(self):
         super().__init__(

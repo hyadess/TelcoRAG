@@ -39,7 +39,7 @@ class AbstractStrategy(BaseQueryStrategy):
             query=query,
             domain=self.domain.get("domain", "legal"),
         )
-        result = structured_response(prompt, ReformulatedQueries)
+        result = structured_response(prompt, ReformulatedQueries, role="query_abstract")
         if result is None or not result.queries:
             logger.warning("Abstraction failed; falling back to original.")
             return ReformulatedQueries(queries=[query])

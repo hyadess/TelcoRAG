@@ -5,6 +5,7 @@ from abc import ABC, abstractmethod
 from typing import Any, Dict, List
 
 from system.clients.pinecone_client import PineconeDB
+from system.config.settings import get_embed_batch_size
 from system.pipeline.stage2_indexing.vector_metadata import pinecone_metadata
 from system.utils.adaptive_batch import AdaptiveBatchPolicy, run_adaptive_batches
 
@@ -22,12 +23,16 @@ class BaseEmbedder(ABC):
         (called with at most `batch_size` texts at once)
       - _get_query_embedding(text) -> vector
 
-    `batch_size` defaults to 32 — set it on the subclass to the provider's
-    documented per-call cap (e.g. 96 for Cohere, 100 for OpenAI).
+    `batch_size` comes from thresholds.yaml -> embedding.batch_size.<provider>
+    (each provider's per-call cap); subclasses only set `provider`.
     """
 
-    # Subclasses override this to match each provider's per-call limit.
-    batch_size: int = 32
+    # Subclasses set this; it selects the batch size from thresholds.yaml.
+    provider: str = ""
+
+    @property
+    def batch_size(self) -> int:
+        return get_embed_batch_size(self.provider)
 
     def __init__(self, model: str, api_key: str, index_name: str = "default-index"):
         self.api_key = api_key

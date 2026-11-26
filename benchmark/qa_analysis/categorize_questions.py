@@ -94,7 +94,7 @@ def classify_batch(batch: list[dict]) -> dict[int, Label]:
     items = "\n".join(
         f"[{r['_id']}] Q: {r['Question']}\n     A: {r['Answer'][:400]}" for r in batch
     )
-    out = structured_response(PROMPT.format(items=items), Labels)
+    out = structured_response(PROMPT.format(items=items), Labels, role="benchmark_categorize")
     if out is None:
         return {}
     valid = {}

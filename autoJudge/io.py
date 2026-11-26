@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 from typing import Any, Dict, List, Tuple, Union
 
+from system.config.settings import get_llm_model
+
 from .stats import compute_summary
 
 logger = logging.getLogger("JudgeIO")
@@ -69,6 +71,10 @@ def save_results(results: List[Dict[str, Any]], path: Union[str, Path]):
 
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Record the exact judge model (models.yaml -> llm.roles.judge) on every row.
+    judge_model = get_llm_model("judge")
+    results = [{**r, "judge_model": r.get("judge_model") or judge_model} for r in results]
 
     # Use the union of all keys so missing columns get blanks instead of crashing
     fieldnames = list({k for r in results for k in r.keys()})

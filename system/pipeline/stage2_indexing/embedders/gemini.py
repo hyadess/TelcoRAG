@@ -28,7 +28,6 @@ from google.genai import types
 
 from system.clients.gemini import create_vertex_client
 from system.config.settings import (
-    EMBED_BATCH_SIZE,
     get_embedding_dimensions,
     get_embedding_index,
     get_embedding_model,
@@ -57,7 +56,7 @@ def _l2_normalize(vec: List[float]) -> List[float]:
 
 @EMBEDDERS.register("gemini")
 class GeminiEmbedder(BaseEmbedder):
-    batch_size = EMBED_BATCH_SIZE["gemini"]
+    provider = "gemini"  # batch size: thresholds.yaml -> embedding.batch_size.gemini
 
     # Shared across instances so consecutive ingestion/experiment runs in the
     # same process cannot independently burst against the same Vertex quota.

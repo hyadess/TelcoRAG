@@ -34,7 +34,7 @@ class ContextSufficiencyJudge(BaseJudgeModule):
             query=query,
             chunks_str=chunks_str,
         )
-        result = structured_response(prompt, ContextSufficiencyScore)
+        result = structured_response(prompt, ContextSufficiencyScore, role="judge")
         if result is None:
             return {
                 "ctx_sufficiency": 0,

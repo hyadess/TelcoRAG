@@ -14,7 +14,6 @@ from typing import List, Optional
 from dotenv import load_dotenv
 
 from system.config.settings import (
-    EMBED_BATCH_SIZE,
     get_embedding_dimensions,
     get_embedding_index,
     get_embedding_model,
@@ -37,7 +36,7 @@ _DEFAULT_DIMS = {
 
 @EMBEDDERS.register("openai")
 class OpenAIEmbedder(BaseEmbedder):
-    batch_size = EMBED_BATCH_SIZE["openai"]
+    provider = "openai"  # batch size: thresholds.yaml -> embedding.batch_size.openai
 
     def __init__(self):
         super().__init__(

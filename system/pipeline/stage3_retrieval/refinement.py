@@ -13,22 +13,38 @@ the control flow stays in one readable place.
 """
 
 import logging
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from system.clients.gemini import structured_response
-from system.config.settings import SETTINGS
+from system.config.settings import SETTINGS, setting
 from system.core.prompt_loader import get_loader
 from system.core.schemas import GapAnalysis
 
 logger = logging.getLogger("GapAnalysis")
 
 
-def _context_window(chunks: List[Dict[str, Any]], max_chunks: int = 12, max_chars: int = 600) -> str:
-    """Compact rendering of the current chunks for the gap-analysis prompt."""
+def _context_window(
+    chunks: List[Dict[str, Any]],
+    max_chunks: Optional[int] = None,
+    max_chars: Optional[int] = None,
+) -> str:
+    """Compact rendering of the current chunks for the gap-analysis prompt.
+
+    `chunks` should be the fair-merged candidate list (round-robin across query
+    variants), so the first `max_chunks` cover every variant's top hits.
+    Limits come from pipeline.yaml -> two_call.gap_max_chunks / gap_max_chars.
+    """
+    if max_chunks is None:
+        max_chunks = int(setting("two_call.gap_max_chunks"))
+    if max_chars is None:
+        max_chars = int(setting("two_call.gap_max_chars"))
     parts = []
     for i, c in enumerate(chunks[:max_chunks]):
         head = f"[{i + 1}] {c.get('doc_name', '')} | {c.get('section', '')} | {c.get('subsection_id', '')}"
-        text = (c.get("subsection_text", "") or "")[:max_chars]
+        # Show the hit's OWN text: a neighbour-expanded chunk starts with its
+        # preceding neighbours, so truncating it would hide the hit itself.
+        own = c.get("core_text") or c.get("subsection_text", "") or ""
+        text = own[:max_chars]
         parts.append(f"{head}\n{text}")
     return "\n\n---\n\n".join(parts)
 
@@ -47,7 +63,7 @@ def analyze_gap(main_query: str, chunks: List[Dict[str, Any]]) -> GapAnalysis:
         context_window=_context_window(chunks),
         domain=domain.get("domain", "the relevant legal area"),
     )
-    result = structured_response(prompt, GapAnalysis)
+    result = structured_response(prompt, GapAnalysis, role="gap_analysis")
     if result is None:
         logger.warning("Gap analysis failed; treating context as sufficient.")
         return GapAnalysis(reasoning="gap analysis unavailable", sufficient=True)

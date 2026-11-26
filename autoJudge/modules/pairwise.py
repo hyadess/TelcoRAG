@@ -43,7 +43,7 @@ class PairwiseJudge:
             reference=reference,
             document_type=SETTINGS.domain.get("document_type", "legal documents"),
         )
-        return structured_response(prompt, PairwiseVerdict)
+        return structured_response(prompt, PairwiseVerdict, role="judge")
 
     def compare(
         self,

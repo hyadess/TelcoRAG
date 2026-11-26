@@ -2,8 +2,10 @@
 
 import logging
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable, List, Optional, Sequence, TypeVar
+
+from system.config.settings import setting
 
 
 ItemT = TypeVar("ItemT")
@@ -32,13 +34,20 @@ _CAPACITY_MARKERS = (
 
 @dataclass(frozen=True)
 class AdaptiveBatchPolicy:
-    """Controls how a failed capacity-limited batch is reduced and retried."""
+    """Controls how a failed capacity-limited batch is reduced and retried.
+
+    Defaults come from thresholds.yaml -> adaptive_batch.
+    """
 
     initial_batch_size: int
-    min_batch_size: int = 1
-    reduction_factor: float = 0.5
-    initial_backoff_seconds: float = 5.0
-    max_backoff_seconds: float = 30.0
+    min_batch_size: int = field(
+        default_factory=lambda: int(setting("adaptive_batch.min_batch_size")))
+    reduction_factor: float = field(
+        default_factory=lambda: float(setting("adaptive_batch.reduction_factor")))
+    initial_backoff_seconds: float = field(
+        default_factory=lambda: float(setting("adaptive_batch.initial_backoff_seconds")))
+    max_backoff_seconds: float = field(
+        default_factory=lambda: float(setting("adaptive_batch.max_backoff_seconds")))
 
     def __post_init__(self) -> None:
         if self.initial_batch_size < 1:

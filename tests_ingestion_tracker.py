@@ -11,7 +11,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from system.clients.pinecone_client import PineconeDB
-from system.config.settings import EMBED_BATCH_SIZE
+from system.config.settings import get_embed_batch_size
+from system.pipeline.stage3_retrieval.retrievers.hierarchical_ops import relative_thresholds
 from system.pipeline.stage2_indexing.ingestion_tracker import IngestionTracker, chunk_fingerprint
 from system.pipeline.stage2_indexing import orchestrator
 from system.pipeline.stage2_indexing.vector_metadata import pinecone_metadata
@@ -327,7 +328,7 @@ class IngestionTrackerTests(unittest.TestCase):
 
         self.assertEqual([8, 4, 4, 3], attempted_sizes)
         self.assertEqual(list(range(11)), [item for batch in results for item in batch])
-        self.assertEqual(64, EMBED_BATCH_SIZE["gemini"])
+        self.assertEqual(64, get_embed_batch_size("gemini"))
 
     def test_adaptive_batch_does_not_hide_unrelated_errors(self):
         with self.assertRaisesRegex(ValueError, "bad credentials"):
@@ -460,7 +461,16 @@ class IngestionTrackerTests(unittest.TestCase):
             "next_ids": [],
         }
 
-        enriched = retriever._expand_one_neighbor(chunk, [1.0, 0.0])
+        # Thresholds are relative to the mean hit score (here one hit at 0.5).
+        thresholds = relative_thresholds(
+            [0.5],
+            retriever.neighbor_high_ratio,
+            retriever.neighbor_low_ratio,
+            retriever.neighbor_moderate_ratio,
+        )
+        enriched = retriever._expand_one_neighbor(
+            chunk, [1.0, 0.0], thresholds, hit_ids={"hit"}
+        )
 
         self.assertTrue(enriched["neighbor_expanded"])
         self.assertIn("PREVIOUS LOCAL TEXT", enriched["subsection_text"])

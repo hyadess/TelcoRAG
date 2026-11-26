@@ -76,8 +76,7 @@ From `system/config/pipeline.yaml`, the full set of knobs the UI must expose:
 | Group | Keys |
 | --- | --- |
 | Component selection | `embedder`, `chunker`, `query_strategy`, `retriever`, `reranker` |
-| Model overrides | `models.embedding.<provider>`, `models.reranking.<provider>`, `embedding_dimensions` |
-| Generation / judging | `response_model`, `judge_model` |
+| Models (from `config/models.yaml`) | `models.llm.roles.<role>` (one per LLM call site, e.g. `answer_generation`, `judge`), `models.embedding.<provider>`, `models.reranking.<provider>`, `models.parsing.parse_mode`; plus `embedding_dimensions` |
 | Post-processing | `post_processing` (ordered list: `dedupe`, `relevance_filter`, `mmr`) |
 | Retrieval | `retrieval.top_k` (30), `retrieval.rerank_top_k` (20), `retrieval.relevance_threshold` (0.01), `retrieval.mmr_lambda` (0.7) |
 | Hybrid | `hybrid.rrf_k` (60), `hybrid.bm25_weight` (0.5) |

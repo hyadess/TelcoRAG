@@ -51,4 +51,4 @@ def generate_response(query: str, chunks: List[Dict[str, Any]]) -> str:
         context_window=context_window,
         domain=domain.get("domain", "the relevant legal area"),
     )
-    return general_response(prompt)
+    return general_response(prompt, role="answer_generation")

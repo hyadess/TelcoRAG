@@ -1,0 +1,801 @@
+id,query_type,cross_document,source_documents,page,stitch_impact,affected_documents,boundary_pages_cited,question
+TG-2,T1,no,ICX,5,none,,,"Under the ICX licensing guidelines, what is the purpose of these guidelines?"
+TG-3,T1,no,ICX,41,none,,,What does ICX stand for?
+TG-5,T1,no,ICX,8,none,,,Can a foreign company apply for an ICX license?
+TG-6,T1,no,ICX,8,none,,,How many ICX licenses can one business entity hold?
+TG-7,T1,no,ICX,8,none,,,Can an existing ICX licensee or its shareholders apply for another ICX license?
+TG-8,T1,no,ICX,8,none,,,"Under the ICX licensing guidelines, can someone with outstanding dues to the Commission apply for a license?"
+TG-15,T1,no,ICX,"6, 31",none,,,How long is an ICX license valid?
+TG-24,T1,no,ICX,37,none,,,"Under the ICX licensing guidelines, must all directors and shareholders of the Licensee be Bangladeshi?"
+TG-25,T1,no,ICX,37,none,,,Can the ICX license itself be transferred or assigned?
+TG-28,T1,no,ICX,34,none,,,Does the ICX license grant the right to use radio frequency?
+TG-30,T1,no,ICX,35,none,,,Are ICX licensees required to share infrastructure with other operators?
+TG-31,T1,no,ICX,36,none,,,"Under the ICX licensing guidelines, how are disputes between the Licensee and other operators resolved?"
+TG-32,T1,no,ICX,14; 36,none,,,"Under the ICX licensing guidelines, how often must the Licensee publish an Annual Report?"
+TG-33,T1,no,ICX,16; 39,none,,,"Under the ICX licensing guidelines, is the Licensee subject to audit?"
+TG-34,T1,no,ICX,6; 50,none,,,"Under the ICX licensing guidelines, what Lawful Interception standards must ICXs comply with?"
+TG-36,T1,no,ICX,"6, 18",none,,,Who decides the number of ICX licenses to be issued?
+TG-38,T1,no,ICX,13,none,,,"Under the ICX licensing guidelines, how many copies of the application must be submitted?"
+TG-39,T1,no,ICX,"6, 34; amendment letter 21-10-2020 (physical p62)",none,,,"Under the ICX licensing guidelines, how must international traffic be distributed among operators?"
+TG-40,T1,no,ICX,amendment letter 21-10-2020 (physical p62),none,,,"Under the ICX licensing guidelines, what connectivity determination did the Commission gain the power to make under the 2020 amendment?"
+TG-45,T1,no,ICX,8; 32,none,,,"Under the ICX licensing guidelines, what right does the Government reserve regarding fees and revenue?"
+TG-46,T1,no,IIG_Guideline,4,document,IIG_Guideline,,Which organization issues the IIG license in Bangladesh?
+TG-47,T1,no,IIG_Guideline,5,document,IIG_Guideline,,"Under the IIG licensing guidelines, what is the purpose of these guidelines?"
+TG-48,T1,no,IIG_Guideline,39,document,IIG_Guideline,,What does IIG stand for?
+TG-49,T1,no,IIG_Guideline,39,document,IIG_Guideline,,"Under the IIG licensing guidelines, what is meant by 'License' in this document?"
+TG-50,T1,no,IIG_Guideline,39,document,IIG_Guideline,,"Under the IIG licensing guidelines, who is considered a 'Licensee'?"
+TG-52,T1,no,IIG_Guideline,8,document,IIG_Guideline,,Can a foreign company apply for an IIG license?
+TG-53,T1,no,IIG_Guideline,8,document,IIG_Guideline,,How many IIG licenses can one business entity hold?
+TG-54,T1,no,IIG_Guideline,8,document,IIG_Guideline,,Can shareholders of an existing IIG licensee apply for a new IIG license?
+TG-55,T1,no,IIG_Guideline,8,document,IIG_Guideline,,"Under the IIG licensing guidelines, can a person with unpaid dues to the Commission apply for a license?"
+TG-62,T1,no,IIG_Guideline,6,document,IIG_Guideline,,How long is an IIG license valid?
+TG-64,T1,no,IIG_Guideline,8,document,IIG_Guideline,,How long does a licensee have to launch IIG services after receiving the license?
+TG-66,T1,no,IIG_Guideline,6,document,IIG_Guideline,,"Under the IIG licensing guidelines, can a licensee transfer or issue new shares freely?"
+TG-67,T1,no,IIG_Guideline,6,document,IIG_Guideline,,"Under the IIG licensing guidelines, is a licensee required to go public on the stock exchange?"
+TG-68,T1,no,IIG_Guideline,6,document,IIG_Guideline,,How many Points of Presence (PoPs) must an IIG operator establish?
+TG-70,T1,no,IIG_Guideline,10,document,IIG_Guideline,,Does the IIG license automatically include rights to use radio frequency?
+TG-71,T1,no,IIG_Guideline,10,document,IIG_Guideline,,"Under the IIG licensing guidelines, can assigned radio frequencies be transferred to another party?"
+TG-72,T1,no,IIG_Guideline,11,document,IIG_Guideline,,"Under the IIG licensing guidelines, can the Commission inspect a licensee's systems without notice?"
+TG-73,T1,no,IIG_Guideline,11,document,IIG_Guideline,,"Under the IIG licensing guidelines, how often must a licensee submit statements of its bank accounts to the Commission?"
+TG-76,T1,no,IIG_Guideline,12,document,IIG_Guideline,,"Under the IIG licensing guidelines, how many copies of the application must be submitted?"
+TG-77,T1,no,IIG_Guideline,2,document,IIG_Guideline,,"Under the IIG licensing guidelines, where should the completed application be submitted?"
+TG-78,T1,no,IIG_Guideline,21,direct,IIG_Guideline,IIG_Guideline phys21 (continued),"Under the IIG licensing guidelines, is an affidavit required as part of the application?"
+TG-79,T1,no,IIG_Guideline,12,document,IIG_Guideline,,"Under the IIG licensing guidelines, will the Commission keep application information confidential?"
+TG-81,T1,no,IIG_Guideline,13,document,IIG_Guideline,,Can the Commission cancel an IIG license?
+TG-84,T1,no,IIG_Guideline,33,document,IIG_Guideline,,Are IIG licensees required to follow infrastructure sharing rules?
+TG-85,T1,no,IIG_Guideline,15,document,IIG_Guideline,,"Under the IIG licensing guidelines, is the licensee subject to annual audits?"
+TG-86,T1,no,IIG_Guideline,15,document,IIG_Guideline,,"Under the IIG licensing guidelines, does the licensee have any cyber security obligations?"
+TG-87,T1,no,IIG_Guideline,46,document,IIG_Guideline,,What lawful interception standard must an IIG comply with?
+TG-90,T1,no,infra_sharing,1,none,,,"Under the Infrastructure Sharing Guidelines, which organization issued these guidelines?"
+TG-91,T1,no,infra_sharing,1,none,,,"Under the Infrastructure Sharing Guidelines, what is the reference number of this guideline document?"
+TG-92,T1,no,infra_sharing,1,none,,,"Under the Infrastructure Sharing Guidelines, when were these guidelines issued?"
+TG-93,T1,no,infra_sharing,1,none,,,"Under the Infrastructure Sharing Guidelines, what is the title of this document?"
+TG-94,T1,no,infra_sharing,3,none,,,"Under the Infrastructure Sharing Guidelines, under which law does BTRC have the responsibility to ensure telecommunication services?"
+TG-95,T1,no,infra_sharing,3,none,,,"Under the Infrastructure Sharing Guidelines, which section of the Act empowers the Commission to issue these guidelines?"
+TG-98,T1,no,infra_sharing,3,none,,,"Under the Infrastructure Sharing Guidelines, how should these guidelines be read in relation to other rules?"
+TG-99,T1,no,infra_sharing,3,none,,,"Under the Infrastructure Sharing Guidelines, can the Commission change or revoke these guidelines?"
+TG-100,T1,no,infra_sharing,3,none,,,"Under the Infrastructure Sharing Guidelines, where can definitions not listed in this document be found?"
+TG-101,T1,no,infra_sharing,4,none,,,"Under the Infrastructure Sharing Guidelines, what does ""Active Infrastructure"" mean under these guidelines?"
+TG-102,T1,no,infra_sharing,4,none,,,"Under the Infrastructure Sharing Guidelines, who is considered an ""Infrastructure Provider""?"
+TG-103,T1,no,infra_sharing,4,none,,,"Under the Infrastructure Sharing Guidelines, who is considered an ""Infrastructure Seeker""?"
+TG-105,T1,no,infra_sharing,4,none,,,"Does the term ""Infrastructure Sharing"" in these guidelines refer to Active or Passive Infrastructure?"
+TG-106,T1,no,infra_sharing,4,none,,,"Under the Infrastructure Sharing Guidelines, what is one objective of these guidelines regarding network facility duplication?"
+TG-107,T1,no,infra_sharing,4,none,,,"Under the Infrastructure Sharing Guidelines, how do these guidelines aim to promote telecommunication networks?"
+TG-108,T1,no,infra_sharing,4,none,,,"Under the Infrastructure Sharing Guidelines, how do these guidelines address environmental concerns?"
+TG-109,T1,no,infra_sharing,4,none,,,"Under the Infrastructure Sharing Guidelines, what is the objective of these guidelines regarding capital expenditure?"
+TG-110,T1,no,infra_sharing,4,none,,,"Under the Infrastructure Sharing Guidelines, who do these guidelines apply to?"
+TG-111,T1,no,infra_sharing,4,none,,,"Under the Infrastructure Sharing Guidelines, within what area can licensees share infrastructure?"
+TG-112,T1,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, on what basis must an operator share its passive infrastructure with others?"
+TG-113,T1,no,infra_sharing,5,none,,,What kind of agreement must operators enter into for infrastructure sharing?
+TG-114,T1,no,infra_sharing,5,none,,,How are tariffs and charges for infrastructure sharing determined?
+TG-115,T1,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, who has the final say in case of a dispute over tariff and charges?"
+TG-118,T1,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, can operators jointly develop new passive infrastructure?"
+TG-122,T1,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, can telecom operators sell or lease excess transmission capacity to NTTN operators?"
+TG-124,T1,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, what information must operators publish on their websites?"
+TG-125,T1,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, how often must operators update the list of available infrastructure on their websites?"
+TG-126,T1,no,infra_sharing,5,none,,,Does an infrastructure sharing agreement exempt an operator from its rollout obligations?
+TG-128,T1,no,infra_sharing,6,none,,,Which forms must be used for requesting and responding to an infrastructure sharing request?
+TG-129,T1,no,infra_sharing,6,none,,,"Under the Infrastructure Sharing Guidelines, on what grounds may an Infrastructure Provider refuse a sharing application?"
+TG-130,T1,no,infra_sharing,6,none,,,"Under the Infrastructure Sharing Guidelines, how long does an Infrastructure Provider have to respond to a sharing request?"
+TG-131,T1,no,infra_sharing,6,none,,,What is the maximum timeframe for negotiating an infrastructure sharing agreement?
+TG-133,T1,no,infra_sharing,6,none,,,"Under the Infrastructure Sharing Guidelines, can an Infrastructure Seeker sub-lease or rent out the infrastructure it has obtained?"
+TG-134,T1,no,infra_sharing,6,none,,,"Under the Infrastructure Sharing Guidelines, within how many days must a copy of a sub-lease/rent-out agreement be submitted to the Commission?"
+TG-136,T1,no,infra_sharing,6,none,,,"Under the Infrastructure Sharing Guidelines, who signed this guideline document on behalf of BTRC?"
+TG-137,T1,no,infra_sharing,7,none,,,What is Infrastructure Sharing Form A used for?
+TG-140,T1,no,infra_sharing,8,none,,,What is Infrastructure Sharing Form B used for?
+TG-143,T1,no,infra_sharing,1-9,none,,,"Under the Infrastructure Sharing Guidelines, how many pages does this guideline document contain?"
+TG-145,T1,no,nix_guide,"3, 16",none,,,What is a National Internet Exchange (NIX)?
+TG-147,T1,no,nix_guide,16,none,,,"Under the NIX licensing guidelines, what does ISP stand for in this guideline?"
+TG-148,T1,no,nix_guide,17,none,,,"Under the NIX licensing guidelines, what is peering as defined in the guideline?"
+TG-149,T1,no,nix_guide,16,none,,,"Under the NIX licensing guidelines, what is a Multi-Lateral Peering Agreement (MLPA)?"
+TG-150,T1,no,nix_guide,15,none,,,"Under the NIX licensing guidelines, what is a Bi-Lateral Peering Agreement (BLPA)?"
+TG-151,T1,no,nix_guide,3,none,,,Which authority issues the NIX license?
+TG-153,T1,no,nix_guide,5,none,,,Can a foreign company obtain a NIX license?
+TG-154,T1,no,nix_guide,5,none,,,Is there a limit on the number of NIX licenses that can be issued?
+TG-157,T1,no,nix_guide,5,none,,,What licensing procedure is followed in awarding NIX licenses?
+TG-159,T1,no,nix_guide,5,none,,,How long is the NIX license valid?
+TG-161,T1,no,nix_guide,5,none,,,What services can a NIX Licensee provide?
+TG-162,T1,no,nix_guide,6,none,,,Can a NIX operator host content on its system?
+TG-163,T1,no,nix_guide,6,none,,,Does the NIX operate on a for-profit basis?
+TG-166,T1,no,nix_guide,6,none,,,Can NIX be used for direct international connectivity?
+TG-167,T1,no,nix_guide,6,none,,,Are educational institutions allowed to use NIX peering facilities commercially?
+TG-169,T1,no,nix_guide,6,none,,,Can a licensee set up more than one NIX in the same district?
+TG-170,T1,no,nix_guide,7,none,,,Does NIX support both IPv4 and IPv6?
+TG-171,T1,no,nix_guide,7,none,,,What supervision is a NIX Licensee required to maintain?
+TG-175,T1,no,nix_guide,9,none,,,Does the NIX Licensee share revenue with the Commission?
+TG-176,T1,no,nix_guide,9,none,,,How often must a NIX Licensee submit information to the Commission?
+TG-177,T1,no,nix_guide,13,none,,,What must a NIX Licensee submit within three months of the end of each financial year?
+TG-178,T1,no,nix_guide,10,none,,,Is the NIX license transferable?
+TG-180,T1,no,nix_guide,10,none,,,Who has the authority to amend the NIX licensing guidelines?
+TG-182,T1,no,nix_guide,11,none,,,"Under the NIX licensing guidelines, how are disputes between telecommunication operators resolved under this guideline?"
+TG-183,T1,no,nix_guide,11,none,,,Does a NIX Licensee need approval before changing its ownership?
+TG-186,T1,no,nix_guide,12,none,,,Is the NIX system required to be Lawful Interception (LI) compatible?
+TG-188,T1,no,nix_guide,8,none,,,"Under the NIX licensing guidelines, what must a Licensee obtain before installation or maintenance work?"
+TG-189,T1,no,nix_guide,8,none,,,"Under the NIX licensing guidelines, can the Commission direct a Licensee to share infrastructure with other Licensees?"
+TG-190,T1,no,nix_guide,13,none,,,"Under the NIX licensing guidelines, is the Commission liable for losses arising from the Licensee's activities?"
+TG-191,T1,no,nix_guide,"13, 23",none,,,What must a Licensee submit regarding unauthorized use of NIX?
+TG-192,T1,no,NTTN,3,none,,,Which authority issues NTTN licenses in Bangladesh?
+TG-193,T1,no,NTTN,3,none,,,"Under the NTTN licensing guidelines, under which law is the Commission empowered to issue telecom licenses?"
+TG-194,T1,no,NTTN,3,none,,,"Under the NTTN licensing guidelines, what happens if a person operates a telecommunication system without a license?"
+TG-195,T1,no,NTTN,3,none,,,"Under the NTTN licensing guidelines, can the Commission change these guidelines without prior notice?"
+TG-196,T1,no,NTTN,3,none,,,What does NTTN stand for?
+TG-199,T1,no,NTTN,4,none,,,Can an insane person apply for an NTTN license?
+TG-200,T1,no,NTTN,4,none,,,"Under the NTTN licensing guidelines, can someone with a cancelled license apply again immediately?"
+TG-203,T1,no,NTTN,5,none,,,"Under the NTTN licensing guidelines, can a foreign entity apply for the license without a Bangladeshi partner?"
+TG-205,T1,no,NTTN,5,none,,,Are existing mobile operators (CDMA/GSM) eligible to apply for an NTTN license?
+TG-207,T1,no,NTTN,5,none,,,"Under the NTTN licensing guidelines, within how many years must the licensee file for an Initial Public Offering (IPO)?"
+TG-208,T1,no,NTTN,5,none,,,Where are the NTTN licensing guidelines available?
+TG-209,T1,no,NTTN,5,none,,,When can interested entities submit applications for the NTTN license?
+TG-210,T1,no,NTTN,6,none,,,Can NTTN licensees provide telecommunication services directly to end users?
+TG-212,T1,no,NTTN,6,none,,,Up to what geographic level must an NTTN network be built?
+TG-213,T1,no,NTTN,7,none,,,What is the initial duration of an NTTN license?
+TG-220,T1,no,NTTN,9,none,,,"Under the NTTN licensing guidelines, what is the validity period of the Performance Bank Guarantee?"
+TG-224,T1,no,NTTN,10,none,,,Can a Licensee start providing NTTN services before the Commission approves its tariff?
+TG-225,T1,no,NTTN,10,none,,,"Under the NTTN licensing guidelines, within how many days must the Licensee submit its monthly account statement?"
+TG-226,T1,no,NTTN,12,none,,,Can an NTTN license be transferred to another party?
+TG-227,T1,no,NTTN,12,none,,,Can the NTTN license be pledged as security for a loan?
+TG-229,T1,no,NTTN,11,none,,,"Under the NTTN licensing guidelines, how often must the Licensee furnish information on installations, users and traffic to the Commission?"
+TG-230,T1,no,NTTN,11-12,none,,,"Under the NTTN licensing guidelines, when must the Licensee publish its Annual Report?"
+TG-231,T1,no,NTTN,13,none,,,"Under the NTTN licensing guidelines, does the Licensee need approval to change its ownership or shareholding?"
+TG-232,T1,no,NTTN,13,none,,,"Under the NTTN licensing guidelines, is anti-competitive conduct allowed under the license?"
+TG-233,T1,no,NTTN,14,none,,,"Under the NTTN licensing guidelines, how far in advance must the Licensee inform the Commission about a proposed franchisee?"
+TG-234,T1,no,NTTN,14,none,,,"Under the NTTN licensing guidelines, who decides Lawful Interception (LI) compliance requirements for the Licensee?"
+TG-235,T1,no,NTTN,14,none,,,"Under the NTTN licensing guidelines, can the Government use the Licensee's equipment during a national emergency?"
+TG-236,T1,no,NTTN,15,none,,,"Under the NTTN licensing guidelines, how are disputes between the Licensee and other telecom operators resolved?"
+TG-237,T1,no,NTTN,15,none,,,"Under the NTTN licensing guidelines, how much notice must the Commission give before amending license terms?"
+TG-238,T1,no,NTTN,15,none,,,"Under the NTTN licensing guidelines, can existing mobile operators (CDMA/GSM) and BWA operators continue their services?"
+TG-239,T1,no,NTTN,7,none,,,"Under the NTTN licensing guidelines, can the Commission direct a Licensee to share facilities with other Licensees?"
+TG-240,T1,no,ISP,4,document,ISP,,What is the purpose of the ISP guidelines?
+TG-241,T1,no,ISP,24,document,ISP,,What does ISP mean under these guidelines?
+TG-242,T1,no,ISP,4,document,ISP,,What services can an ISP licensee provide?
+TG-244,T1,no,ISP,4,document,ISP,,What area can a Nationwide ISP license cover?
+TG-247,T1,no,ISP,6,document,ISP,,Can an existing mobile operator shareholder apply for an ISP license?
+TG-248,T1,no,ISP,6,document,ISP,,Can a Satellite Broadcasting or Cable Operator apply for an ISP license?
+TG-250,T1,no,ISP,8,document,ISP,,"Under the ISP licensing guidelines, how many copies of the application must be submitted?"
+TG-254,T1,no,ISP,9,direct,ISP,ISP phys9 (table-start),How long is an ISP license valid?
+TG-260,T1,no,ISP,9,direct,ISP,ISP phys9 (table-start),"Under the ISP licensing guidelines, are the fees and charges refundable?"
+TG-262,T1,no,ISP,10-11,direct,ISP,ISP phys10 (continued),"Under the ISP licensing guidelines, what is a Bank Guarantee used for under this license?"
+TG-263,T1,no,ISP,11,document,ISP,,"Under the ISP licensing guidelines, how long is the Bank Guarantee initially valid?"
+TG-268,T1,no,ISP,11-12,document,ISP,,Does an ISP need approval to provide OTT or Video Conference services?
+TG-269,T1,no,ISP,12,document,ISP,,Who determines the tariff for ISP services?
+TG-277,T1,no,ISP,15,document,ISP,,"Under the ISP licensing guidelines, who can be assigned spectrum under this guideline?"
+TG-278,T1,no,ISP,15,document,ISP,,"Under the ISP licensing guidelines, can the Commission change the terms of these guidelines?"
+TG-279,T1,no,ISP,15,document,ISP,,What happens if an ISP has a dispute with another telecom operator?
+TG-281,T1,no,ISP,15,document,ISP,,"Under the ISP licensing guidelines, does a licensee need approval before changing ownership?"
+TG-282,T1,no,ISP,16,document,ISP,,Can an ISP license be transferred to another party?
+TG-283,T1,no,ISP,16,document,ISP,,"Under the ISP licensing guidelines, what can the Government do during a national emergency?"
+TG-284,T1,no,ISP,16,document,ISP,,What is Lawful Interception (LI) compliance for an ISP?
+TG-287,T1,no,ISP,17,document,ISP,,"Under the ISP licensing guidelines, what health and environment obligation does the licensee have?"
+TG-293,T1,no,VTS,4,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, why were these guidelines created?"
+TG-294,T1,no,VTS,4,document,VTS,,What does a Vehicle Tracking License authorize an operator to do?
+TG-295,T1,no,VTS,4,document,VTS,,What is a Vehicle Tracking System?
+TG-296,T1,no,VTS,4,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can vehicle tracking be done without GPS?"
+TG-297,T1,no,VTS,22,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what is a GPS Transponder device?"
+TG-298,T1,no,VTS,22,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what does LBS stand for?"
+TG-299,T1,no,VTS,22,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, how is 'Gross revenue' defined for this license?"
+TG-300,T1,no,VTS,4,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, who does the vehicle tracking framework apply to?"
+TG-301,T1,no,VTS,4,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can Cellular Mobile and BWA operators offer this service under their existing license?"
+TG-302,T1,no,VTS,5,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what is the panic button feature used for?"
+TG-303,T1,no,VTS,5,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can this service help recover a stolen vehicle?"
+TG-304,T1,no,VTS,5,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can the service discourage unsafe driving?"
+TG-305,T1,no,VTS,5,document,VTS,,Who can apply for a Vehicle Tracking Services license?
+TG-306,T1,no,VTS,5,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, are Cellular Mobile and BWA Operators eligible to apply?"
+TG-308,T1,no,VTS,6,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what happens if the applicant is an insane person?"
+TG-309,T1,no,VTS,6,document,VTS,,Can a bankrupt person get a Vehicle Tracking license?
+TG-311,T1,no,VTS,6,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, does a bank defaulter qualify for this license?"
+TG-317,T1,no,VTS,7,document,VTS,,How long is the Vehicle Tracking license valid?
+TG-324,T1,no,VTS,8,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can the revenue sharing percentage change over time?"
+TG-325,T1,no,VTS,16,document,VTS,,Does the Vehicle Tracking license include any spectrum rights?
+TG-327,T1,no,VTS,16,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can the licensee carry international voice and data traffic?"
+TG-328,T1,no,VTS,16,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can customers use tracking equipment from a different supplier?"
+TG-329,T1,no,VTS,17,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can a licensee build new infrastructure if a competitor's infrastructure is already available?"
+TG-330,T1,no,VTS,17,document,VTS,,Can ownership of the Vehicle Tracking system be transferred without approval?
+TG-331,T1,no,VTS,19,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can the License itself be transferred to another party?"
+TG-332,T1,no,VTS,19,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can the Commission change the terms and conditions of the license after it is issued?"
+TG-333,T1,no,VTS,17,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, does the licensee need approval before importing tracking equipment?"
+TG-334,T1,no,VTS,21,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, must the SIM used for vehicle tracking be registered?"
+TG-335,T1,no,VTS,21,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can a licensee lock subscribers into using only its own tracking devices?"
+TG-336,T1,no,VTS,17-18,document,VTS,,Does the tariff for Vehicle Tracking Services need Commission approval?
+TG-338,T1,no,VTS,19,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can the Commission inspect a licensee's tracking equipment installations?"
+TG-339,T1,no,VTS,19,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, does a change in company ownership need Commission approval?"
+TG-342,T1,no,VTS,20,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, does cancelling a license remove the licensee's other legal obligations?"
+TG-343,T1,no,VTS,3,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what is the penalty for providing telecom services without a license?"
+TG-344,T1,no,VTS,21,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, how must a licensee handle subscriber privacy?"
+TG-346,T1,no,VTS,21,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, is there a coverage requirement for licensees offering this service?"
+TG-347,T1,no,VTS,21,document,VTS,,Which country's laws govern the Vehicle Tracking License?
+TG-348,T1,no,VTS,12,document,VTS,,Is the Vehicle Tracking Operator License exclusive?
+TG-349,T1,no,VTS,24,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, must an approved Cellular Mobile/BWA operator offer reduced tariffs to competitors?"
+TG-350,T1,no,VSAT,27,document,VSAT,,What does VSAT stand for?
+TG-351,T1,no,VSAT,27,document,VSAT,,What is a VSAT-HUB?
+TG-352,T1,no,VSAT,27,document,VSAT,,"Under the VSAT licensing guidelines, what is a Remote Terminal (RT)?"
+TG-353,T1,no,VSAT,5,document,VSAT,,Why did the Government introduce these VSAT guidelines?
+TG-356,T1,no,VSAT,6,document,VSAT,,Can a foreign company apply for a VSAT Operator license?
+TG-357,T1,no,VSAT,7,document,VSAT,,Can an embassy obtain a VSAT USER license?
+TG-358,T1,no,VSAT,8,document,VSAT,,How long is a VSAT HUB Operator license valid for?
+TG-359,T1,no,VSAT,8,document,VSAT,,How long is a VSAT USER license valid for?
+TG-360,T1,no,VSAT,8,document,VSAT,,How long does a VSAT RT User enlistment last before renewal?
+TG-367,T1,no,VSAT,8,document,VSAT,,Can VSAT be used for voice calls?
+TG-371,T1,no,VSAT,10,document,VSAT,,"Under the VSAT licensing guidelines, is permission required before installing or shifting a Remote Terminal?"
+TG-372,T1,no,VSAT,20,document,VSAT,,Are VSAT-HUB systems required to support lawful interception?
+TG-373,T1,no,VSAT,21,document,VSAT,,Can the Government use VSAT equipment during a national emergency?
+TG-375,T1,no,VSAT,21,document,VSAT,,"Under the VSAT licensing guidelines, when was Bangabandhu Satellite launched?"
+TG-376,T1,no,VSAT,7,document,VSAT,,Do domestic VSAT RT users need to be enlisted with the Commission?
+TG-377,T1,no,4G_cellular,4,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can a completely new company with no existing spectrum apply directly?"
+TG-378,T1,no,4G_cellular,5,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how much time does a new entrant have to apply after getting spectrum?"
+TG-380,T1,no,4G_cellular,5,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can a company be disqualified because of its directors' past conduct?"
+TG-382,T1,no,4G_cellular,5,document,4G_cellular,,How many 4G/LTE licenses will be issued?
+TG-384,T1,no,4G_cellular,6,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what form must be used to apply for the license?"
+TG-385,T1,no,4G_cellular,6,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how many copies of the application must be submitted?"
+TG-386,T1,no,4G_cellular,6,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, is a notarized affidavit required with the application?"
+TG-394,T1,no,4G_cellular,11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how is the bank guarantee structured?"
+TG-395,T1,no,4G_cellular,10-11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what is the validity period of each guarantee phase?"
+TG-398,T1,no,4G_cellular,11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what area must be covered in the first rollout phase?"
+TG-399,T1,no,4G_cellular,11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how long do existing operators have for the first rollout phase?"
+TG-400,T1,no,4G_cellular,11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how long does a new entrant have for the first rollout phase?"
+TG-402,T1,no,4G_cellular,11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what is the second-phase deadline for existing operators vs new entrants?"
+TG-403,T1,no,4G_cellular,11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what must be covered in the third rollout phase?"
+TG-404,T1,no,4G_cellular,11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what is the deadline for the third rollout phase?"
+TG-406,T1,no,4G_cellular,29,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how long is the license valid for initially?"
+TG-408,T1,no,4G_cellular,3,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, under which law is this license issued?"
+TG-410,T1,no,4G_cellular,30,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what technical standard must equipment conform to?"
+TG-415,T1,no,4G_cellular,34,document,4G_cellular,,"Is the assigned spectrum usable only for 4G, or also for future technologies?"
+TG-416,T1,no,4G_cellular,"12, 34",document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can spectrum be sold, transferred, or mortgaged?"
+TG-419,T1,no,4G_cellular,37,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, is international roaming mandatory for the operator to offer?"
+TG-420,T1,no,4G_cellular,37,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, is infrastructure sharing required or allowed?"
+TG-421,T1,no,4G_cellular,37-38,document,4G_cellular,,"Will operators get new phone number series for 4G, or reuse existing numbers?"
+TG-422,T1,no,4G_cellular,38,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, who bears the cost of implementing Mobile Number Portability?"
+TG-423,T1,no,4G_cellular,38,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what is Significant Market Power (SMP)?"
+TG-425,T1,no,4G_cellular,40,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can the operator refuse service to customers in rural areas?"
+TG-426,T1,no,4G_cellular,39-40,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, which regulation governs interconnection matters for this license?"
+TG-428,T1,no,4G_cellular,40-41,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, is it allowed for an operator to intentionally block calls from other networks?"
+TG-429,T1,no,4G_cellular,41,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how long must call detail records (CDR) be kept?"
+TG-430,T1,no,4G_cellular,42,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, must the operator connect to government monitoring systems?"
+TG-431,T1,no,4G_cellular,42,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, is the operator required to have a fraud prevention system?"
+TG-432,T1,no,4G_cellular,42,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can the regulator inspect the operator's premises without notice?"
+TG-433,T1,no,4G_cellular,43,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how often must the operator report installation/subscriber information?"
+TG-434,T1,no,4G_cellular,43,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, when must the Annual Report be published?"
+TG-435,T1,no,4G_cellular,43,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, does the operator need approval to change its shareholding structure?"
+TG-436,T1,no,4G_cellular,43,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, is prior approval needed for a merger or amalgamation?"
+TG-437,T1,no,4G_cellular,43,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can the license be transferred to another company?"
+TG-438,T1,no,4G_cellular,43,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can the license be pledged as collateral for a bank loan?"
+TG-439,T1,no,4G_cellular,44,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, does this license framework address Mobile Virtual Network Operators (MVNO)?"
+TG-440,T1,no,4G_cellular,44,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can the Commission audit the operator's technical and financial records?"
+TG-441,T1,no,4G_cellular,44,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, must the operator provide free access to emergency numbers?"
+TG-443,T1,no,4G_cellular,45,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, does the operator need Commission approval for its customer contract terms?"
+TG-444,T1,no,4G_cellular,45,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, why is proper SIM registration important under this license?"
+TG-445,T1,no,4G_cellular,46,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can the operator list its shares on the stock exchange?"
+TG-446,T1,no,4G_cellular,46,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can the operator bill customers for undisclosed charges?"
+TG-454,T1,no,4G_cellular,50,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, must the operator monitor radiation from its towers?"
+TG-455,T1,no,4G_cellular,50-51,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, is the operator responsible for its franchisees/dealers?"
+TG-459,T1,no,4G_cellular,"13, 53",document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, who resolves disputes about this license?"
+TG-460,T1,no,4G_cellular,60,direct,4G_cellular,4G_cellular phys60 (table-start),"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what does the guideline mean by 'Divisional Headquarters'?"
+TG-461,T1,no,4G_cellular,60,direct,4G_cellular,4G_cellular phys60 (table-start),"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what does the guideline mean by 'District Headquarters'?"
+TG-462,T1,no,4G_cellular,59,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how is 'Gross Revenue' defined for revenue-sharing purposes?"
+TG-463,T1,no,4G_cellular,"10-11, 33",document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what is a Performance Bank Guarantee (PBG) used for in this context?"
+TG-464,T1,no,4G_cellular,13-14,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, who should applicants contact for queries about this guideline?"
+TG-466,T1,no,BWA,4,document,BWA,,Which organization issues the BWA license in Bangladesh?
+TG-467,T1,no,BWA,4,document,BWA,,What is BWA in this context?
+TG-472,T1,no,BWA,5,document,BWA,,Can existing cellular mobile phone operators apply for a BWA license?
+TG-477,T1,no,BWA,5-6,document,BWA,,How many BWA Services licenses will the Commission issue?
+TG-478,T1,no,BWA,7,document,BWA,,Which spectrum bands are used for BWA services?
+TG-484,T1,no,BWA,6-7,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, is cable or fiber connectivity allowed as a last-mile solution in Dhaka and Chittagong?"
+TG-485,T1,no,BWA,6,document,BWA,,Is a separate ISP license required to offer BWA services?
+TG-487,T1,no,BWA,8,document,BWA,,What is the initial duration of a BWA license?
+TG-501,T1,no,BWA,14,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what lawful interception compliance is required of the licensee?"
+TG-502,T1,no,BWA,42,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, does the licensee need Commission approval to change its ownership or shareholding?"
+TG-503,T1,no,BWA,43,document,BWA,,Can a BWA license be transferred or assigned?
+TG-504,T1,no,BWA,30,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, when must a licensee submit its renewal application?"
+TG-507,T1,no,BWA,8,document,BWA,,Can existing ISP license holders continue their services under the BWA guidelines?
+TG-510,T1,no,BWA,10,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, is an affidavit required as part of the application?"
+TG-515,T1,no,BWA,7,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what does the abbreviation 'ICX' stand for?"
+TG-516,T1,no,BWA,47,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what does 'PBG' stand for in the license?"
+TG-517,T1,no,BWA,7,document,BWA,,Who is responsible for assigning the numbering plan to BWA licensees?
+TG-519,T1,no,BWA,4,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what is the penalty for operating telecommunication services without a license?"
+RSS-1,T1,no,Submarine_cable,10,none,,,"What application fee must an applicant pay when submitting an offer for the Submarine Cable (SC) licence, and in what form?"
+RSS-2,T1,no,Submarine_cable,10,none,,,How much is the SC License Acquisition Fee and within what time is it to be paid?
+RSS-3,T1,no,Submarine_cable,6,none,,,"What is the initial duration of the SC licence, and for how long is each renewal?"
+RSS-4,T1,no,Submarine_cable,6,none,,,How many SC licences will the Commission issue?
+RSS-5,T1,no,Submarine_cable,7,none,,,What is the cap on foreign shareholding in an SC licensee?
+RSS-6,T1,no,Submarine_cable,22,none,,,"In an arrangement other than an International Submarine Cable Consortium, what minimum share must be held by Bangladeshis?"
+RSS-7,T1,no,Submarine_cable,10-11,none,,,"Under the Submarine Cable (SC) licensing guidelines, what is the amount, submission deadline and minimum validity of the Performance Bank Guarantee (PBG)?"
+RSS-8,T1,no,Submarine_cable,11,none,,,"Under the Submarine Cable (SC) licensing guidelines, how much security deposit must an applicant submit with its offer, and what happens to it afterwards?"
+RSS-9,T1,no,Submarine_cable,10,none,,,"Under the Submarine Cable (SC) licensing guidelines, what is the Annual License Fee and when does it become payable?"
+RSS-10,T1,no,Submarine_cable,9,none,,,Within how many years of being awarded the licence must an SC licensee float an IPO?
+RSS-11,T1,no,Submarine_cable,13,none,,,"By when must the SC licensee publish its Annual Report, and how many copies of the audited financial statement must be submitted?"
+RSS-12,T1,no,Submarine_cable,13,none,,,"How often must the SC licensee furnish installation, traffic, QoS and similar information to the Commission?"
+RSS-13,T1,no,Submarine_cable,15,none,,,"Under the Submarine Cable (SC) licensing guidelines, within what time after obtaining the licence must the licensee furnish the post-licence time frames/documents?"
+RSS-14,T1,no,Submarine_cable,15,none,,,"Under the Submarine Cable (SC) licensing guidelines, what chart scales are required for the post-survey cartographic charts?"
+RSS-15,T1,no,Submarine_cable,9,none,,,How long do the parties have to settle a dispute amicably before arbitration under the SC guidelines?
+RSS-16,T1,no,Submarine_cable,3,none,,,"What was the deadline for submitting SC licence applications under the invitation notice, and until when could clarifications be sought?"
+RSS-17,T1,no,Submarine_cable,16,none,,,"Under the Submarine Cable (SC) licensing guidelines, how many copies of the application must be submitted, and in what electronic form?"
+RSS-18,T1,no,Submarine_cable,47,none,,,"Under the Submarine Cable (SC) licensing guidelines, what water depth limit defines 'shallow water' in the Schedule-1 definitions?"
+RSS-19,T1,no,Submarine_cable,45,none,,,How does the SC guideline define a 'Consortium'?
+RSS-20,T1,no,Submarine_cable,12,none,,,By when must the SC licensee submit its monthly statement of all bank accounts to the Commission?
+RSS-21,T1,no,Submarine_cable,34,none,,,"Under the Submarine Cable (SC) licensing guidelines, how many months before expiry must the licensee submit the renewal application under the generic licence?"
+RSS-57,T1,no,Satelite,1,none,,,What is the reference number and date of the BTRC Regulatory and Licensing Guidelines for Satellite Operator in Bangladesh?
+RSS-58,T1,no,Satelite,3,none,,,"Under the Satellite Operator licensing guidelines, under which section of the BTRC Act, 2001 is the Commission empowered to issue licences, and with whose prior approval?"
+RSS-59,T1,no,Satelite,4,none,,,What is the initial duration of a Satellite Operator licence?
+RSS-60,T1,no,Satelite,23,none,,,What application fee is payable with a Satellite Operator licence application?
+RSS-61,T1,no,Satelite,7,none,,,"Under the Satellite Operator licensing guidelines, what is the License Acquisition Fee and when must it be paid?"
+RSS-62,T1,no,Satelite,7,none,,,"Under the Satellite Operator licensing guidelines, what is the Annual License Fee and when is it payable?"
+RSS-63,T1,no,Satelite,5,none,,,"Under the Satellite Operator licensing guidelines, after how long does an unused frequency assignment automatically lapse?"
+RSS-64,T1,no,Satelite,5,none,,,"Under the Satellite Operator licensing guidelines, for how long is an assigned frequency valid?"
+RSS-65,T1,no,Satelite,8,none,,,"Under the Satellite Operator licensing guidelines, what late fee applies if licence fees or charges are not paid on time, and for how long may late payment be made?"
+RSS-66,T1,no,Satelite,19,none,,,"Under the Satellite Operator licensing guidelines, how close to an airport or international border may an Earth Station be located?"
+RSS-67,T1,no,Satelite,18,none,,,"Under the Satellite Operator licensing guidelines, within how many days must the licensee notify the Commission of a force majeure event?"
+RSS-68,T1,no,Satelite,12,none,,,"Under the Satellite Operator licensing guidelines, by when must the licensee publish its Annual Report, and how many copies of audited financial reports must be submitted?"
+RSS-69,T1,no,Satelite,9,none,,,"Under the Satellite Operator licensing guidelines, when and how often must QoS compliance reports be submitted?"
+RSS-70,T1,no,Satelite,17,none,,,"Under the Satellite Operator licensing guidelines, by when must the licensee publish a code of commercial practice?"
+RSS-71,T1,no,Satelite,31,none,,,Is the Satellite Operator licence granted on an exclusive or non-exclusive basis?
+RSS-72,T1,no,Satelite,9,none,,,"Under the Satellite Operator licensing guidelines, under which section of the Act may the Government/Commission determine tariffs?"
+RSS-73,T1,no,Satelite,10,none,,,"Under the Satellite Operator licensing guidelines, when is a service considered to be predatory-priced under the anti-competitive conduct clause?"
+RSS-74,T1,no,Satelite,21,none,,,"Under the Satellite Operator licensing guidelines, how much prior written notice must be given before discontinuing licensed services in any area (Clause 44.08)?"
+RSS-75,T1,no,Satelite,8,none,,,"Under the Satellite Operator licensing guidelines, what fee schedule applies to the licensee's Telemetry, Tele-command and Tele-approach (TT&C) radio station under the guideline?"
+RSS-113,T1,no,RFC,1,direct,RFC,RFC phys1 (table-start),"On what date was the Radio Frequency Charges notification issued, and by which authority?"
+RSS-114,T1,no,RFC,1,direct,RFC,RFC phys1 (table-start),"Under the 2024 Radio Frequency Charges notification, under which section of the BTRC Act, 2001 were the annual spectrum and radio equipment charges re-fixed?"
+RSS-115,T1,no,RFC,1,direct,RFC,RFC phys1 (table-start),"Under the 2024 Radio Frequency Charges notification, what is the radio frequency charge for the HF band (3-30 MHz) for omni-directional and point-to-multipoint systems?"
+RSS-116,T1,no,RFC,1,direct,RFC,RFC phys1 (table-start),"Under the 2024 Radio Frequency Charges notification, what is the frequency charge for a point-to-point microwave link in the 16-65 GHz range?"
+RSS-117,T1,no,RFC,5,direct,RFC,RFC phys5 (continued),"Under the 2024 Radio Frequency Charges notification, what is the Radio Station/Terminal Charge for a Satellite Earth Station under 'Satellite Operating in Bangladesh'?"
+RSS-118,T1,no,RFC,5,direct,RFC,RFC phys5 (continued),"Under the 2024 Radio Frequency Charges notification, how is the frequency charge determined for a satellite operating in Bangladesh, and is a power output charge payable?"
+RSS-119,T1,no,RFC,3,direct,RFC,RFC phys3 (continued),"Under the 2024 Radio Frequency Charges notification, what station charges apply to a VSAT Hub station and to a VSAT station?"
+RSS-120,T1,no,RFC,3,direct,RFC,RFC phys3 (continued),"Under the 2024 Radio Frequency Charges notification, what is the additional charge for a Transmitting Earth Station?"
+RSS-121,T1,no,RFC,4,direct,RFC,RFC phys4 (continued),"Under the 2024 Radio Frequency Charges notification, what charge applies to registering a drone/UAV that needs BTRC clearance?"
+RSS-122,T1,no,RFC,7,direct,RFC,RFC phys7 (continued),"Under the 2024 Radio Frequency Charges notification, what is the yearly fee for the Radio Equipment Importer and Vendor Enlistment Certificate, and its renewal fee?"
+RSS-123,T1,no,RFC,7,direct,RFC,RFC phys7 (continued),"Under the 2024 Radio Frequency Charges notification, what fee applies to internet service on aircraft in the IMT spectrum bands?"
+RSS-124,T1,no,RFC,6-7,direct,RFC,RFC phys6 (flagged); RFC phys7 (continued),"Under the 2024 Radio Frequency Charges notification, what are the annual licence fee and reissue fee for amateur radio for Bangladeshis and foreigners?"
+RSS-125,T1,no,RFC,8,direct,RFC,RFC phys8 (continued),"Under the 2024 Radio Frequency Charges notification, what frequency range and channel count define the exempt Citizen Band (C.B) radio equipment?"
+RSS-126,T1,no,RFC,8,direct,RFC,RFC phys8 (continued),"Under the 2024 Radio Frequency Charges notification, what is the exempt Short Business Radio (SBR) band and power limit?"
+RSS-127,T1,no,RFC,4,direct,RFC,RFC phys4 (continued),"Under the 2024 Radio Frequency Charges notification, what is the Radio Station/Terminal Charge for the largest category of aircraft?"
+RSS-128,T1,no,RFC,7,direct,RFC,RFC phys7 (continued),"Under the 2024 Radio Frequency Charges notification, what is the annual fee for a Category A local mobile phone handset manufacturer after the first 3 years?"
+RSS-129,T1,no,RFC,4,direct,RFC,RFC phys4 (continued),"Under the 2024 Radio Frequency Charges notification, what is the one-time charge and maximum range for short range cordless telephones?"
+RSS-130,T1,no,RFC,3,direct,RFC,RFC phys3 (continued),"Under the 2024 Radio Frequency Charges notification, what is the per-kHz charge for a Telemetry and Telecommand radio station and for a Radio Determination Station?"
+IBC-1,T1,no,ICT_policy,3,none,,,"By what year does the National ICT Policy aim to build an ICT-driven, knowledge-based nation?"
+IBC-2,T1,no,ICT_policy,13,none,,,"Under the National ICT Policy (2002), which apex national body, headed by the Prime Minister, guides the updating, standardizing, implementing and monitoring of the ICT policy?"
+IBC-3,T1,no,ICT_policy,10,none,,,"Under the National ICT Policy (2002), what must each Ministry, Division or Government body create to plan, coordinate and implement ICT projects, and how are its ICT professionals to be compensated?"
+IBC-4,T1,no,ICT_policy,4,none,,,"Under the National ICT Policy (2002), how many of the three Science and Technology universities proposed in the Fifth Five-Year Plan will be established as a center of excellence in ICT?"
+IBC-5,T1,no,ICT_policy,5,none,,,"Under the National ICT Policy (2002), what international connectivity network will Bangladesh join to establish direct connectivity with the international information and communication backbone?"
+IBC-6,T1,no,ICT_policy,10,none,,,"Under the National ICT Policy (2002), which Act’s software copyright provisions are to be implemented by promptly setting up enforcing bodies?"
+IBC-25,T1,no,BPO,5,none,,,For how long is a Call Center/BPO registration valid?
+IBC-26,T1,no,BPO,7; 8,none,,,May a call center operator configure its equipment to support remote agents?
+IBC-27,T1,no,BPO,5,none,,,Which prescribed form must a Call Center/BPO operator use to apply to the Commission to start operation?
+IBC-28,T1,no,BPO,5; 8,none,,,May a call center operator extend its services to other call center operators?
+IBC-29,T1,no,BPO,7,none,,,May a call center be used as a transit point?
+IBC-52,T1,no,CMS,6,document,CMS,,For how many years is the Cellular Mobile Services Operator License valid?
+IBC-53,T1,no,CMS,5,document,CMS,,"What level of foreign investment is permitted for the development, operation and rollout of Cellular Mobile Services?"
+IBC-54,T1,no,CMS,19,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, may a licensee charge its customers for contacting emergency services?"
+IBC-55,T1,no,CMS,15,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, to what must the licensee be connected to ensure MNP services to its subscribers?"
+IBC-56,T1,no,CMS,11,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, from which year onwards must the licensee have the capability to provide the services listed in clause 12.09, including mission-critical services?"
+TG-4,T2,no,ICX,8,none,,,Who can apply for an ICX license?
+TG-20,T2,no,ICX,8,none,,,Where must ICX operators establish their exchanges?
+TG-21,T2,no,ICX,"7, 31",none,,,What services must an ICX operator provide?
+TG-26,T2,no,ICX,5-6,none,,,What disqualifies an applicant from obtaining an ICX license?
+TG-27,T2,no,ICX,14-15; 37-38,none,,,On what grounds can the Commission cancel or suspend an ICX License?
+TG-37,T2,no,ICX,"13, 26",none,,,What documents must accompany an ICX license application?
+TG-44,T2,no,ICX,11; 36,none,,,"Under the ICX licensing guidelines, what accounting obligations does the Licensee have?"
+TG-51,T2,no,IIG_Guideline,8,document,IIG_Guideline,,Who can apply for an IIG license?
+TG-96,T2,no,infra_sharing,3,none,,,What is infrastructure sharing meant to achieve?
+TG-97,T2,no,infra_sharing,3,none,,,What activities does infrastructure sharing include?
+TG-104,T2,no,infra_sharing,4,none,,,"Under the Infrastructure Sharing Guidelines, what does ""Passive Infrastructure"" include?"
+TG-138,T2,no,infra_sharing,7,none,,,"Under the Infrastructure Sharing Guidelines, what information about the Infrastructure Seeker must be provided in Form A?"
+TG-139,T2,no,infra_sharing,7,none,,,"Under the Infrastructure Sharing Guidelines, what details of the infrastructure must be included in Form A?"
+TG-141,T2,no,infra_sharing,8,none,,,"Under the Infrastructure Sharing Guidelines, what details must be recorded in Form B if a request is approved?"
+TG-142,T2,no,infra_sharing,9,none,,,"Under the Infrastructure Sharing Guidelines, what details must be recorded in Form B if a request is rejected?"
+TG-144,T2,no,infra_sharing,2,none,,,"Under the Infrastructure Sharing Guidelines, what topics are listed in the table of contents of this document?"
+TG-146,T2,no,nix_guide,3,none,,,Why was NIX established?
+TG-152,T2,no,nix_guide,4,none,,,Who is eligible to apply for a NIX license?
+TG-155,T2,no,nix_guide,4,none,,,What disqualifies an applicant from obtaining a NIX license?
+TG-158,T2,no,nix_guide,19,none,,,What documents must an applicant submit with a NIX license application?
+TG-168,T2,no,nix_guide,6,none,,,In which districts must the first NIX be established?
+TG-181,T2,no,nix_guide,10-11,none,,,On what grounds can the Commission cancel a NIX license?
+TG-184,T2,no,nix_guide,11,none,,,What monitoring access must a NIX provide to the Commission?
+TG-187,T2,no,nix_guide,12,none,,,What fields must an IPDR generated by NIX contain?
+TG-197,T2,no,NTTN,3-4,none,,,Why is the Commission creating NTTN licenses?
+TG-198,T2,no,NTTN,4,none,,,"Under the NTTN licensing guidelines, what are the principal legal statutes governing the telecom industry in Bangladesh?"
+TG-211,T2,no,NTTN,6,none,,,What technologies can NTTN licensees use to provide the service?
+TG-228,T2,no,NTTN,12,none,,,"Under the NTTN licensing guidelines, what are some grounds on which the Commission may cancel the license?"
+TG-243,T2,no,ISP,4,document,ISP,,What types of ISP licenses exist?
+TG-245,T2,no,ISP,5,document,ISP,,Who can apply for an ISP license?
+TG-251,T2,no,ISP,28-29,direct,ISP,ISP phys28 (table-start); ISP phys29 (continued),What documents are required for a new ISP license application?
+TG-266,T2,no,ISP,11,document,ISP,,What network must all ISP licensees be connected to?
+TG-267,T2,no,ISP,11,document,ISP,,What basic services are ISP licensees allowed to provide?
+TG-276,T2,no,ISP,14,document,ISP,,"Under the ISP licensing guidelines, what financial documents must a licensee submit annually?"
+TG-280,T2,no,ISP,15,document,ISP,,What must an ISP's Code of Practice for customers include?
+TG-285,T2,no,ISP,17,document,ISP,,What parental control services must each ISP be able to provide?
+TG-288,T2,no,ISP,18-19,document,ISP,,On what grounds may the Commission suspend or cancel an ISP license?
+TG-307,T2,no,VTS,5,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what are the main laws governing telecommunications in Bangladesh besides the Telecommunication Act?"
+TG-313,T2,no,VTS,7,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what documents must be submitted with the application?"
+TG-337,T2,no,VTS,18,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what information must a licensee report to the Commission on a quarterly basis?"
+TG-354,T2,no,VSAT,7,document,VSAT,,"Under the VSAT licensing guidelines, what types of licenses are issued under these guidelines?"
+TG-355,T2,no,VSAT,6,document,VSAT,,Who is eligible to apply for a VSAT license?
+TG-368,T2,no,VSAT,29,document,VSAT,,What documents must be submitted when applying for a VSAT HUB Operator license?
+TG-379,T2,no,4G_cellular,5,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what can disqualify an individual applicant from getting a license?"
+TG-409,T2,no,4G_cellular,30,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what services can the licensee provide under this license?"
+TG-424,T2,no,4G_cellular,"38-39, 57",document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what counts as anti-competitive conduct under this license?"
+TG-427,T2,no,4G_cellular,40,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what must the operator do regarding device identity (IMEI)?"
+TG-448,T2,no,4G_cellular,46-47,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what must the operator do to handle customer complaints?"
+TG-456,T2,no,4G_cellular,51,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, under what circumstances can the license be terminated?"
+TG-457,T2,no,4G_cellular,51-52,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what are examples of grounds for license cancellation?"
+TG-468,T2,no,BWA,3,document,BWA,,Who is eligible to apply for a BWA license?
+TG-474,T2,no,BWA,5,document,BWA,,What disqualifies an applicant from obtaining a BWA license?
+TG-480,T2,no,BWA,6,document,BWA,,What technology standard must BWA equipment conform to?
+TG-497,T2,no,BWA,12,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what must be covered by the end of the fifth year of the license?"
+TG-505,T2,no,BWA,44,document,BWA,,On what grounds can a BWA license be cancelled?
+TG-509,T2,no,BWA,"3, 18",document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what documents must be submitted regarding the applicant's company registration?"
+TG-518,T2,no,BWA,5,document,BWA,,Which principal legal statutes govern the telecommunication industry relevant to BWA licensing?
+RSS-22,T2,no,Submarine_cable,5-6,none,,,List all the mandatory grounds on which an applicant is disqualified from obtaining an SC licence (Clause 4.2).
+RSS-23,T2,no,Submarine_cable,6,none,,,To which categories of buyers may an SC licensee sell or lease capacity?
+RSS-24,T2,no,Submarine_cable,10,none,,,"What are the six fees and charges listed in the SC fee table, with their amounts?"
+RSS-25,T2,no,Submarine_cable,15,none,,,"Under the Submarine Cable (SC) licensing guidelines, list the documents the licensee must furnish within 30 days of obtaining the licence."
+RSS-26,T2,no,Submarine_cable,8,none,,,"Under the Submarine Cable (SC) licensing guidelines, for what national-interest reasons may the cable route location be changed or extra protection be required?"
+RSS-27,T2,no,Submarine_cable,26-27,none,,,"Under the Submarine Cable (SC) licensing guidelines, list the grounds on which the Commission may disqualify applicants and forfeit their money during the evaluation process."
+RSS-28,T2,no,Submarine_cable,45,none,,,Which three capacity categories does the SC guideline define?
+RSS-29,T2,no,Submarine_cable,44-45,none,,,Which five categories of submarine cable are defined in Schedule-1?
+RSS-30,T2,no,Submarine_cable,23,none,,,"Under the Submarine Cable (SC) licensing guidelines, what ten topics must the desktop survey cover under the evaluation criteria?"
+RSS-76,T2,no,Satelite,5,none,,,"Under the Satellite Operator licensing guidelines, list the services the licensee is authorized to facilitate through its system."
+RSS-77,T2,no,Satelite,5,none,,,"Under the Satellite Operator licensing guidelines, which systems must the licensee maintain for its operation?"
+RSS-78,T2,no,Satelite,13,none,,,Who is eligible to be issued a Satellite Operator licence?
+RSS-79,T2,no,Satelite,6,none,,,"Under the Satellite Operator licensing guidelines, on what grounds may the Commission cancel or revoke the frequency assignment, fully or partially?"
+RSS-80,T2,no,Satelite,19,none,,,List the events by which the Satellite Operator licence terminates.
+RSS-81,T2,no,Satelite,10,none,,,"Under the Satellite Operator licensing guidelines, which acts are listed as anti-competitive conduct in the guideline?"
+RSS-82,T2,no,Satelite,17-18,none,,,"Under the Satellite Operator licensing guidelines, what minimum issues must the code of commercial practice cover?"
+RSS-83,T2,no,Satelite,15,none,,,"Under the Satellite Operator licensing guidelines, in what situations may a licensee disclose subscriber information?"
+RSS-84,T2,no,Satelite,23-24,none,,,"Under the Satellite Operator licensing guidelines, which four undertakings must an applicant provide under Item 4 of the Application Form?"
+RSS-85,T2,no,Satelite,4,none,,,"Under the Satellite Operator licensing guidelines, which statutes does the guideline list as legally governing the licensee (Clause 4(a)-(e))?"
+RSS-86,T2,no,Satelite,29,none,,,"Under the Satellite Operator licensing guidelines, what powers does the Letter of Authorization/Power of Attorney confer on the appointed attorney?"
+RSS-131,T2,no,RFC,1,direct,RFC,RFC phys1 (table-start),"Under the 2024 Radio Frequency Charges notification, name the 11 frequency bands in Table I with their per-kHz yearly rates."
+RSS-132,T2,no,RFC,7-8,direct,RFC,RFC phys7 (continued); RFC phys8 (continued),"Under the 2024 Radio Frequency Charges notification, list the partial-charging tiers by duration of use."
+RSS-133,T2,no,RFC,9,document,RFC,,"Under the 2024 Radio Frequency Charges notification, which organizations are exempted from levies, and on what terms?"
+RSS-134,T2,no,RFC,5,direct,RFC,RFC phys5 (continued),"Under the 2024 Radio Frequency Charges notification, what charge categories apply to a Distributor/DTH operator and at what rates?"
+RSS-135,T2,no,RFC,6,direct,RFC,RFC phys6 (flagged),"Under the 2024 Radio Frequency Charges notification, what are the uplink-station charges for Bangladeshi Satellite TV Broadcasting Channels?"
+RSS-136,T2,no,RFC,4,direct,RFC,RFC phys4 (continued),"Under the 2024 Radio Frequency Charges notification, list the ship radio station categories (a)-(f) and their charges."
+RSS-137,T2,no,RFC,8,direct,RFC,RFC phys8 (continued),"Under the 2024 Radio Frequency Charges notification, which exempt equipment categories concern maritime and aeronautical radio?"
+IBC-7,T2,no,ICT_policy,12,none,,,"Under the National ICT Policy (2002), which three inter-related modules may the computer-based judiciary Management Information System (CMIS) consist of?"
+IBC-8,T2,no,ICT_policy,6,none,,,"Under the National ICT Policy (2002), at which public locations will Cyber Kiosks be set up to ensure public access to information?"
+IBC-9,T2,no,ICT_policy,10,none,,,"Under the National ICT Policy (2002), which law enforcement and revenue agencies are named as users of ICT for quick disposal and monitoring of investigation of cases?"
+IBC-10,T2,no,ICT_policy,8,none,,,"Under the National ICT Policy (2002), which technology corporations are named as targets to be approached to set up R&D centers in Bangladesh?"
+IBC-11,T2,no,ICT_policy,10,none,,,"Under the National ICT Policy (2002), which categories of ICT-based government service does the Government undertake to introduce and promote?"
+IBC-30,T2,no,BPO,6,none,,,To which networks is termination or connectivity not allowed for an international call center?
+IBC-31,T2,no,BPO,6,none,,,Through which circuit types may an international call center connect to its overseas clients?
+IBC-32,T2,no,BPO,7,none,,,From which kinds of licensed operators must a domestic call center obtain its connectivity?
+IBC-33,T2,no,BPO,9,none,,,"Under BTRC's Call Center/BPO registration instructions, what two activities are registered entities barred from under the clause on the jurisdiction of licensed telecom service providers?"
+IBC-57,T2,no,CMS,9,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, which four non-refundable fees and charges apply to licensees under the Guidelines?"
+IBC-58,T2,no,CMS,8,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, which regulatory tools or platforms must the licensee’s systems be compatible with?"
+IBC-59,T2,no,CMS,12,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, on what grounds may the Commission cancel or revoke a frequency assignment, fully or partially?"
+IBC-60,T2,no,CMS,7,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, which statutes are listed as the legal statutes applicable to all applicants and Licensees (including but not limited to)?"
+IBC-61,T2,no,CMS,21,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, for what purposes may a licensee use information provided by a subscriber?"
+TG-9,T3,no,ICX,9,none,,,How much is the application fee for an ICX license?
+TG-10,T3,no,ICX,9,none,,,"Under the ICX licensing guidelines, how much is the License Acquisition Fee?"
+TG-11,T3,no,ICX,9; amendment letter 11-12-2013 (physical p58),none,,,"Under the ICX licensing guidelines, how much is the Annual License Fee?"
+TG-12,T3,no,ICX,9-10,none,,,"Under the ICX licensing guidelines, how much is the Offer Security Money?"
+TG-13,T3,no,ICX,9,none,,,"Under the ICX licensing guidelines, how much is the Performance Bank Guarantee?"
+TG-14,T3,no,ICX,9; amendment letter 24-01-2018 (physical p59-60),none,,,"Under the ICX licensing guidelines, what percentage of gross revenue must be shared with the Commission?"
+TG-29,T3,no,ICX,"10, 34; amendment letter 24-01-2018 (physical p60)",none,,,"Under the ICX licensing guidelines, what late fee applies if fees or charges are not paid on time?"
+TG-35,T3,no,ICX,49,none,,,What quality of service standard must ICX operators meet?
+TG-42,T3,no,ICX,18,none,,,"Under the ICX licensing guidelines, what is the maximum score for the 'Financial' criterion in evaluation?"
+TG-56,T3,no,IIG_Guideline,9,document,IIG_Guideline,,How much is the application fee for an IIG license?
+TG-57,T3,no,IIG_Guideline,9,document,IIG_Guideline,,"Under the IIG licensing guidelines, what is the License Acquisition Fee?"
+TG-58,T3,no,IIG_Guideline,9,document,IIG_Guideline,,"Under the IIG licensing guidelines, how much is the annual license fee?"
+TG-59,T3,no,IIG_Guideline,9,document,IIG_Guideline,,"Under the IIG licensing guidelines, what percentage of revenue must be shared with the Commission?"
+TG-60,T3,no,IIG_Guideline,9,document,IIG_Guideline,,"Under the IIG licensing guidelines, how much offer security money must an applicant submit?"
+TG-61,T3,no,IIG_Guideline,10,document,IIG_Guideline,,"Under the IIG licensing guidelines, what is the amount of the Performance Bank Guarantee required?"
+TG-69,T3,no,IIG_Guideline,9,document,IIG_Guideline,,"Under the IIG licensing guidelines, what happens if a licensee fails to pay fees and charges on time?"
+TG-75,T3,no,IIG_Guideline,17,direct,IIG_Guideline,IIG_Guideline phys17 (continued),What is the maximum score used in the IIG license evaluation?
+TG-88,T3,no,IIG_Guideline,44,document,IIG_Guideline,,How many ISPs must the International Internet Gateway be able to connect to initially?
+TG-89,T3,no,IIG_Guideline,44,document,IIG_Guideline,,"Under the IIG licensing guidelines, what is the minimum switching capacity required for the Gateway Router?"
+TG-165,T3,no,nix_guide,6,none,,,"Under the NIX licensing guidelines, what percentage of Board of Directors must come from peering members?"
+TG-172,T3,no,nix_guide,8,none,,,What is the License Acquisition Fee for NIX?
+TG-173,T3,no,nix_guide,8,none,,,What is the Annual License Fee for NIX?
+TG-201,T3,no,NTTN,5,none,,,What is the maximum foreign shareholding allowed in an NTTN license?
+TG-202,T3,no,NTTN,5,none,,,"Under the NTTN licensing guidelines, what is the maximum FDI allowed for a Non-Resident Bangladeshi (NRB)?"
+TG-204,T3,no,NTTN,5,none,,,"Under the NTTN licensing guidelines, what is the minimum equity a Bangladeshi partner must hold in a joint application?"
+TG-206,T3,no,NTTN,5,none,,,How many NTTN licenses can one entity obtain?
+TG-215,T3,no,NTTN,8,none,,,What is the Application Fee for an NTTN license?
+TG-216,T3,no,NTTN,8-9,none,,,What is the License Acquisition Fee for an NTTN license?
+TG-217,T3,no,NTTN,8,none,,,What is the Annual License Fee for an NTTN license?
+TG-218,T3,no,NTTN,8-9,none,,,"Under the NTTN licensing guidelines, what percentage of gross revenue must be shared with the Commission in the first year?"
+TG-219,T3,no,NTTN,8-9,none,,,"Under the NTTN licensing guidelines, what is the amount of the Performance Bank Guarantee required?"
+TG-221,T3,no,NTTN,8,none,,,"Under the NTTN licensing guidelines, what percentage of Upazila Headquarters must be covered within the 1st year of license issuance?"
+TG-222,T3,no,NTTN,8,none,,,"Under the NTTN licensing guidelines, by what year must the licensee cover 100% of Upazila Headquarters?"
+TG-257,T3,no,ISP,9,direct,ISP,ISP phys9 (table-start),What is the License Acquisition Fee for a Nationwide ISP License?
+TG-258,T3,no,ISP,9,direct,ISP,ISP phys9 (table-start),What is the Annual Fee for a Divisional ISP License?
+TG-259,T3,no,ISP,10,direct,ISP,ISP phys10 (continued),What is the Evaluation Charge for an Upazila/Thana ISP License application?
+TG-271,T3,no,ISP,13,document,ISP,,What coverage is required in the first year of an ISP license?
+TG-272,T3,no,ISP,13,document,ISP,,By which year must an ISP achieve 100% coverage of its licensed area?
+TG-274,T3,no,ISP,4,document,ISP,,"Under the ISP licensing guidelines, what is the maximum last mile connectivity length for metropolitan areas?"
+TG-286,T3,no,ISP,17,document,ISP,,"Under the ISP licensing guidelines, is the parental control service free for subscribers?"
+TG-291,T3,no,ISP,20,document,ISP,,Is there a Social Obligation Fee for ISP licensees?
+TG-319,T3,no,VTS,7,document,VTS,,What is the application fee for a Vehicle Tracking license?
+TG-320,T3,no,VTS,7,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what is the License Acquisition Fee?"
+TG-321,T3,no,VTS,8,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what is the Annual License Fee?"
+TG-322,T3,no,VTS,7-8,document,VTS,,What percentage of revenue must a Vehicle Tracking Operator share with the Commission?
+TG-361,T3,no,VSAT,13,document,VSAT,,What is the application/processing fee for a VSAT HUB Operator license using a national satellite?
+TG-362,T3,no,VSAT,13,document,VSAT,,Is there a fee to enlist a VSAT RT User?
+TG-363,T3,no,VSAT,13,document,VSAT,,What percentage of revenue does a VSAT HUB Operator have to share with the Commission?
+TG-365,T3,no,VSAT,9,document,VSAT,,What is the maximum antenna diameter allowed for a VSAT-HUB?
+TG-366,T3,no,VSAT,9,document,VSAT,,"Under the VSAT licensing guidelines, what is the maximum antenna diameter for a Remote Terminal?"
+TG-383,T3,no,4G_cellular,5-6,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how much does it cost to buy a copy of the licensing guideline?"
+TG-387,T3,no,4G_cellular,6,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what is the application/processing fee for this license?"
+TG-388,T3,no,4G_cellular,6-7,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what is the license acquisition fee?"
+TG-389,T3,no,4G_cellular,7,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what is the annual license fee after the first year?"
+TG-390,T3,no,4G_cellular,8,direct,4G_cellular,4G_cellular phys8 (table-start),"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what percentage of revenue must be shared with the regulator?"
+TG-391,T3,no,4G_cellular,7-8,direct,4G_cellular,4G_cellular phys8 (table-start),"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what is the Social Obligation Fund contribution?"
+TG-393,T3,no,4G_cellular,10,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how much total bank guarantee must be furnished?"
+TG-401,T3,no,4G_cellular,11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what must be covered in the second rollout phase?"
+TG-411,T3,no,4G_cellular,36,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what is the minimum data speed the operator must guarantee for downlink initially?"
+TG-451,T3,no,4G_cellular,50,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, is there a limit on how many foreign employees the operator can have?"
+TG-452,T3,no,4G_cellular,50,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, is there a nationality requirement for top management?"
+TG-453,T3,no,4G_cellular,50,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, is the operator required to use environmentally friendly technology?"
+TG-470,T3,no,BWA,5,document,BWA,,What is the maximum allowed foreign equity in a BWA licensee?
+TG-471,T3,no,BWA,5,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what is the maximum FDI allowed for a Non-Resident Bangladeshi (NRB)?"
+TG-473,T3,no,BWA,6,document,BWA,,How many BWA licenses can one entity or person obtain?
+TG-475,T3,no,BWA,3,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what is the non-refundable application fee to obtain the Guidelines document?"
+TG-476,T3,no,BWA,3,document,BWA,,What is the Application Fee for the BWA license application itself?
+TG-479,T3,no,BWA,8,document,BWA,,How much spectrum bandwidth is assigned to each BWA operator?
+TG-481,T3,no,BWA,6,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what is the minimum download rate that must be ensured per subscriber?"
+TG-482,T3,no,BWA,6,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what is the maximum contention ratio allowed at the backbone connectivity?"
+TG-483,T3,no,BWA,7,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what is the maximum EIRP allowed for a BTS per RF channel?"
+TG-486,T3,no,BWA,7,document,BWA,,How close to the Bangladesh border can a BWA base station be installed without permission?
+TG-489,T3,no,BWA,8,document,BWA,,What is the Annual License Fee for a BWA license?
+TG-490,T3,no,BWA,8,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what percentage of gross revenue must be shared with the Commission?"
+TG-491,T3,no,BWA,9,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what is the amount required for the Performance Bank Guarantee?"
+TG-493,T3,no,BWA,9,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what is the security deposit required when submitting the application?"
+TG-498,T3,no,BWA,13,document,BWA,,What is the minimum cumulative BWA subscriber target for the first year?
+TG-511,T3,no,BWA,"9, 23",document,BWA,,How is the BWA License Acquisition Fee determined?
+TG-512,T3,no,BWA,23,document,BWA,,What is the bid increment amount during the BWA auction?
+TG-513,T3,no,BWA,23,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, how is the License Acquisition Fee paid after winning the auction?"
+TG-514,T3,no,BWA,10,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what is the current domestic Interconnection Charge payable to ICX?"
+RSS-31,T3,no,Submarine_cable,25-26,none,,,"Under the Submarine Cable (SC) licensing guidelines, under the combined evaluation formula, an applicant scores 66 in Technical & Business Criteria (T^B) and offers a bandwidth price of Tk 125 per unit, while the lowest price among technically qualified applicants is Tk 100. What is its total score?"
+RSS-32,T3,no,Submarine_cable,23-24,none,,,"What minimum design capacity, initial lit capacity and upgrade trigger must an SC offer provide?"
+RSS-33,T3,no,Submarine_cable,"6, 11",none,,,A licensee is 2 months and 10 days late in commencing the SC system. How much of the Tk 5 crore PBG can BTRC encash?
+RSS-34,T3,no,Submarine_cable,10,none,,,An SC licensee's audited gross revenue in its third year of operation is Tk 120 crore. What revenue share is due and how is it paid?
+RSS-35,T3,no,Submarine_cable,10,none,,,"Under the Submarine Cable (SC) licensing guidelines, if the Tk 3 crore Annual License Fee is paid 30 days after its due date, what late fee is payable?"
+RSS-36,T3,no,Submarine_cable,23-25,none,,,"Under the Submarine Cable (SC) licensing guidelines, how are the 100 marks of the offer evaluation criteria distributed across the 12 items?"
+RSS-87,T3,no,Satelite,7-8,none,,,"Under the Satellite Operator licensing guidelines, what revenue-sharing and Social Obligation Fund (SOF) percentages apply in each year of the licence?"
+RSS-88,T3,no,Satelite,7,none,,,"Under the Satellite Operator licensing guidelines, A licensee earns audited gross revenue of Tk 200 crore in its 4th year. What revenue share and SOF are payable?"
+RSS-89,T3,no,Satelite,7,none,,,"Under the Satellite Operator licensing guidelines, A licensee earns audited gross revenue of Tk 150 crore in its 7th year. What are its revenue share and SOF payments?"
+RSS-90,T3,no,Satelite,8,none,,,"Under the Satellite Operator licensing guidelines, A licensee uses 500 kHz for its TT&C radio station and also keeps a standby TT&C station on the same bandwidth. What are the annual station charges under the guideline?"
+RSS-91,T3,no,Satelite,7,none,,,"Under the Satellite Operator licensing guidelines, what are the total fixed licence payments (Acquisition + Annual Licence Fees, excluding VAT, revenue share and SOF) due by the licensee's second anniversary of licence issuance?"
+RSS-92,T3,no,Satelite,8,none,,,"Under the Satellite Operator licensing guidelines, if the BDT 5 crore Annual License Fee is paid 40 days late, what late fee is payable?"
+RSS-138,T3,no,RFC,1-2,direct,RFC,RFC phys1 (table-start); RFC phys2 (continued),"Under the 2024 Radio Frequency Charges notification, what is the yearly power output charge for an HF (3-30 MHz) transceiver with a 40 W final-stage output?"
+RSS-139,T3,no,RFC,2,direct,RFC,RFC phys2 (continued),"Under the 2024 Radio Frequency Charges notification, what is the yearly power output charge for a VHF transceiver with 18 W output?"
+RSS-140,T3,no,RFC,2,direct,RFC,RFC phys2 (continued),"Under the 2024 Radio Frequency Charges notification, what is the yearly power output charge for a UHF1 (300-1000 MHz) transceiver of 30 W?"
+RSS-141,T3,no,RFC,3,direct,RFC,RFC phys3 (continued),"Under the 2024 Radio Frequency Charges notification, what is the yearly power output charge for an 8 W transceiver operating at 3-16 GHz (SHF1)?"
+RSS-142,T3,no,RFC,1,direct,RFC,RFC phys1 (table-start),"Under the 2024 Radio Frequency Charges notification, A VHF point-to-multipoint system uses 100 kHz of spectrum. What is the annual radio frequency charge?"
+RSS-143,T3,no,RFC,1,direct,RFC,RFC phys1 (table-start),"Under the 2024 Radio Frequency Charges notification, A 28 GHz point-to-point microwave link uses a 56 MHz channel. What is the annual frequency charge?"
+RSS-144,T3,no,RFC,"3, 7-8",direct,RFC,RFC phys3 (continued); RFC phys7 (continued); RFC phys8 (continued),"Under the 2024 Radio Frequency Charges notification, A VSAT station is licensed for 5 months only. What station charge is payable?"
+RSS-145,T3,no,RFC,4,direct,RFC,RFC phys4 (continued),"Under the 2024 Radio Frequency Charges notification, what is the annual charge for an aeronautical fixed station using a 25 kHz channel?"
+RSS-146,T3,no,RFC,6,direct,RFC,RFC phys6 (flagged),"Under the 2024 Radio Frequency Charges notification, A Bangladeshi satellite TV channel has one fixed uplink station and one fixed standby uplink. What are its terminal charges?"
+RSS-147,T3,no,RFC,7,direct,RFC,RFC phys7 (continued),"Under the 2024 Radio Frequency Charges notification, what are the enlistment and annual fees for a Category B local manufacturer of mobile phone handsets?"
+IBC-12,T3,no,ICT_policy,8,none,,,"Under the National ICT Policy (2002), what annual earnings target from export of software, data entry and IT-enabled services is to be planned up to the year 2006?"
+IBC-13,T3,no,ICT_policy,13,none,,,"Under the National ICT Policy (2002), to what level shall Government spending on ICT be increased by 2006?"
+IBC-14,T3,no,ICT_policy,13,none,,,"Under the National ICT Policy (2002), what share of its revenue expenditure must an ICT company be able to meet from export earnings of software and ICT-enabled services to receive preferential terms?"
+IBC-15,T3,no,ICT_policy,13,none,,,"Under the National ICT Policy (2002), what share of profits from Software and ICT-enabled services is the industry encouraged to contribute to the BCC R&D and HRD fund?"
+IBC-16,T3,no,ICT_policy,5,none,,,"Under the National ICT Policy (2002), until what date is little or no customs duty to be facilitated during construction of telecommunication infrastructure?"
+IBC-34,T3,no,BPO,5,none,,,"Under BTRC's Call Center/BPO registration instructions, what is the registration fee for Call Center service registration, and for what term does it apply?"
+IBC-35,T3,no,BPO,5,none,,,"Under BTRC's Call Center/BPO registration instructions, what percentage limit applies to the employment of foreign expatriates?"
+IBC-36,T3,no,BPO,5; 8,none,,,What is the minimum number of seats or agents a call center facility must have?
+IBC-37,T3,no,BPO,6,none,,,"For how long must an international call center keep CDRs, and for how long must MRTG records be preserved?"
+IBC-38,T3,no,BPO,9,none,,,"Under BTRC's Call Center/BPO registration instructions, for how long is an offender debarred from obtaining a new registration after cancellation of a registration?"
+IBC-39,T3,no,BPO,7,none,,,"Under BTRC's Call Center/BPO registration instructions, within what time must a registered entity commence operation after registration is issued, and within what time after obtaining connectivity?"
+IBC-40,T3,no,BPO,5,none,,,"Under BTRC's Call Center/BPO registration instructions, within how many days must a registered entity inform the Commission of any change in the information it furnished?"
+IBC-41,T3,no,BPO,7,none,,,For how long must a domestic call center record and store Call Data Records (CDRs)?
+IBC-62,T3,no,CMS,10,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, what late fee applies to a delayed payment of the annual license fee or revenue share, and what happens after the grace period?"
+IBC-63,T3,no,CMS,23,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, what maximum percentage of foreign nationals may a licensee employ?"
+IBC-64,T3,no,CMS,24,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, what share of Access Nodes must use green technology, and within what time frames?"
+IBC-65,T3,no,CMS,15; 16,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, for how long must a licensee preserve call records (CDR etc.) and data session logs with IP addresses?"
+IBC-66,T3,no,CMS,9; 21,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, what advance notice must a licensee give before discontinuing a service?"
+IBC-67,T3,no,CMS,14,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, what notice period is required to withdraw or change allocated numbers?"
+IBC-68,T3,no,CMS,22,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, for how long must a licensee maintain records of subscriber complaints?"
+IBC-69,T3,no,CMS,18,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, how far back may the Commission’s technical and financial audit reach?"
+TG-16,T4,no,ICX,6; 31,none,,,Can the ICX license be renewed?
+TG-17,T4,no,ICX,31,none,,,"Under the ICX licensing guidelines, how far in advance must a renewal application be submitted?"
+TG-18,T4,no,ICX,35,none,,,Within how much time must the Licensee establish the ICX services?
+TG-19,T4,no,ICX,35,none,,,"Under the ICX licensing guidelines, what happens if the Licensee fails to complete rollout within the stipulated time?"
+TG-22,T4,no,ICX,9,none,,,"Under the ICX licensing guidelines, is the Licensee required to float an Initial Public Offering?"
+TG-23,T4,no,ICX,6,none,,,"Under the ICX licensing guidelines, can shares in the licensee company be transferred freely?"
+TG-41,T4,no,ICX,12; 17-18,none,,,How is the ICX license awarded?
+TG-43,T4,no,ICX,19,none,,,"Under the ICX licensing guidelines, can an applicant be disqualified during the evaluation process?"
+TG-63,T4,no,IIG_Guideline,6,document,IIG_Guideline,,Can the IIG license be renewed?
+TG-65,T4,no,IIG_Guideline,8,document,IIG_Guideline,,"Under the IIG licensing guidelines, what happens if a licensee fails to launch services on time?"
+TG-74,T4,no,IIG_Guideline,11,document,IIG_Guideline,,How is an IIG license awarded?
+TG-80,T4,no,IIG_Guideline,13,document,IIG_Guideline,,"Under the IIG licensing guidelines, is a licensee required to publish an annual report?"
+TG-82,T4,no,IIG_Guideline,14,document,IIG_Guideline,,"Under the IIG licensing guidelines, what happens to services if a license is suspended?"
+TG-83,T4,no,IIG_Guideline,34,document,IIG_Guideline,,How are disputes between IIG licensees resolved?
+TG-116,T4,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, within how many days must a sharing agreement be submitted to the Commission?"
+TG-117,T4,no,infra_sharing,5,none,,,Within how many days must previously signed infrastructure sharing agreements be revised?
+TG-119,T4,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, can an individual operator build passive infrastructure on its own?"
+TG-120,T4,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, which operators are not permitted to build optical/wired backbone transmission network?"
+TG-121,T4,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, when can non-NTTN telecom operators build their own backbone transmission network?"
+TG-123,T4,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, what must telecom operators do after agreeing to sell excess capacity to an NTTN operator?"
+TG-127,T4,no,infra_sharing,5,none,,,"Under the Infrastructure Sharing Guidelines, what is the first step for an operator wanting to share another operator's infrastructure?"
+TG-132,T4,no,infra_sharing,6,none,,,"Under the Infrastructure Sharing Guidelines, what should an Infrastructure Seeker do if it gets no response within 4 weeks?"
+TG-135,T4,no,infra_sharing,6,none,,,"Under the Infrastructure Sharing Guidelines, what happens if a Provider and Seeker cannot resolve a dispute amicably?"
+TG-156,T4,no,nix_guide,5,none,,,How can an interested entity submit an application for NIX license?
+TG-160,T4,no,nix_guide,"5, 30",none,,,Can a NIX license be renewed?
+TG-164,T4,no,nix_guide,6,none,,,Within what timeframe must a Licensee commence NIX operations?
+TG-174,T4,no,nix_guide,8,none,,,"Under the NIX licensing guidelines, what happens if a Licensee fails to pay fees on time?"
+TG-179,T4,no,nix_guide,10,none,,,Can the NIX license be pledged as security for a loan?
+TG-185,T4,no,nix_guide,12,none,,,What happens to NIX operations during a national emergency?
+TG-214,T4,no,NTTN,7,none,,,Can an NTTN license be renewed after the initial term?
+TG-223,T4,no,NTTN,9,none,,,"Under the NTTN licensing guidelines, what happens if the annual license fee is not paid within the due time?"
+TG-246,T4,no,ISP,5,document,ISP,,Can a foreign company invest in an ISP?
+TG-249,T4,no,ISP,7,document,ISP,,How does an applicant apply for an ISP license?
+TG-252,T4,no,ISP,8,document,ISP,,What process is followed to award an ISP license?
+TG-253,T4,no,ISP,8-9,direct,ISP,ISP phys9 (table-start),"Under the ISP licensing guidelines, under what circumstances can an applicant be disqualified during evaluation?"
+TG-255,T4,no,ISP,9,direct,ISP,ISP phys9 (table-start),"Under the ISP licensing guidelines, when must a licensee apply for renewal?"
+TG-256,T4,no,ISP,9,direct,ISP,ISP phys9 (table-start),"Under the ISP licensing guidelines, what happens if a licensee does not apply for renewal in time?"
+TG-261,T4,no,ISP,10,direct,ISP,ISP phys10 (continued),"Under the ISP licensing guidelines, what happens if fees are paid late?"
+TG-264,T4,no,ISP,11,document,ISP,,"Under the ISP licensing guidelines, can a licensee avoid submitting a bank guarantee?"
+TG-265,T4,no,ISP,11,document,ISP,,"Under the ISP licensing guidelines, within how long must a licensee commence operations after getting the license?"
+TG-270,T4,no,ISP,13,document,ISP,,Can an ISP licensee use VSAT for internet services?
+TG-273,T4,no,ISP,13,document,ISP,,"Under the ISP licensing guidelines, can the license be cancelled for failing rollout obligations?"
+TG-275,T4,no,ISP,14,document,ISP,,How long must an ISP preserve user history and traffic records?
+TG-289,T4,no,ISP,18,document,ISP,,"Under the ISP licensing guidelines, what happens if a licensee violates a clause of the guideline or license?"
+TG-290,T4,no,ISP,19,document,ISP,,Can an ISP operate a Cyber Cafe?
+TG-292,T4,no,ISP,5,document,ISP,,Do existing ISP licensees need to convert to the new license types?
+TG-310,T4,no,VTS,6,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can someone with a cancelled license reapply immediately?"
+TG-312,T4,no,VTS,7,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, is 24/7 customer support required?"
+TG-314,T4,no,VTS,7,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, how does an existing Cellular Mobile or BWA operator get approval to offer this service?"
+TG-315,T4,no,VTS,7,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what must an applicant without a Cellular Mobile or BWA license submit?"
+TG-316,T4,no,VTS,7,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what must be submitted after the license awarding notification is issued?"
+TG-318,T4,no,VTS,7,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can the license be renewed after expiry?"
+TG-323,T4,no,VTS,8,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what happens if there is an underpayment of revenue share at year end?"
+TG-326,T4,no,VTS,16,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, when must a licensee start operations after receiving the license?"
+TG-340,T4,no,VTS,19,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what happens if a licensee's disqualification is discovered after the license is issued?"
+TG-341,T4,no,VTS,20,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, can a license be cancelled if the licensee becomes bankrupt?"
+TG-345,T4,no,VTS,21,document,VTS,,"Under the Vehicle Tracking Services (VTS) licensing guidelines, what must a licensee do if a subscriber changes vehicle ownership?"
+TG-364,T4,no,VSAT,14,document,VSAT,,"Under the VSAT licensing guidelines, what happens if fees and charges are not paid on time?"
+TG-369,T4,no,VSAT,16,document,VSAT,,Can a VSAT license be transferred to another party?
+TG-370,T4,no,VSAT,11,document,VSAT,,Can a VSAT license be cancelled for non-payment of dues?
+TG-374,T4,no,VSAT,18,document,VSAT,,"Under the VSAT licensing guidelines, how are disputes between telecommunication operators resolved under these guidelines?"
+TG-381,T4,no,4G_cellular,5,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can outstanding dues to the regulator disqualify an applicant?"
+TG-392,T4,no,4G_cellular,8,direct,4G_cellular,4G_cellular phys8 (table-start),"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what happens if fees are paid late?"
+TG-396,T4,no,4G_cellular,11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what happens if a rollout phase target is missed?"
+TG-397,T4,no,4G_cellular,11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what happens to the guarantee if the rollout target is met?"
+TG-405,T4,no,4G_cellular,11,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, is there any coverage obligation beyond district headquarters?"
+TG-407,T4,no,4G_cellular,29,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can the license be renewed after it expires?"
+TG-412,T4,no,4G_cellular,37,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what must the licensee do if it fails to meet QoS standards?"
+TG-413,T4,no,4G_cellular,36,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, does the operator need approval before charging customers a tariff?"
+TG-414,T4,no,4G_cellular,36,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can the operator change its tariff whenever it wants?"
+TG-417,T4,no,4G_cellular,"12, 35",document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what happens to spectrum if the license is cancelled?"
+TG-418,T4,no,4G_cellular,"13, 35",document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can an operator get microwave frequency for backhaul?"
+TG-442,T4,no,4G_cellular,44-45,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what can the Government do with the operator's network during a national emergency?"
+TG-447,T4,no,4G_cellular,46,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, can the operator share subscriber information with third parties?"
+TG-449,T4,no,4G_cellular,"14, 54",document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how much notice must be given before discontinuing service in an area?"
+TG-450,T4,no,4G_cellular,49,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, what counts as a Force Majeure event under this license?"
+TG-458,T4,no,4G_cellular,52-53,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, how can the terms of the license be changed after issuance?"
+TG-465,T4,no,4G_cellular,13-14,document,4G_cellular,,"Under the 4G/LTE Cellular Mobile Phone Services licensing guidelines, are questions about the guideline kept confidential?"
+TG-488,T4,no,BWA,8,document,BWA,,How is a BWA license renewed after its initial term?
+TG-492,T4,no,BWA,9,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, when must the Performance Bank Guarantee be submitted?"
+TG-494,T4,no,BWA,9,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what happens if the security deposit is unsuccessful in the auction?"
+TG-495,T4,no,BWA,9,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what is the late fee if annual license fee or revenue share is paid after the due date?"
+TG-496,T4,no,BWA,11,document,BWA,,What are the coverage obligations for the first year of a BWA license?
+TG-499,T4,no,BWA,13,document,BWA,,Are BWA operators required to share infrastructure with other operators?
+TG-500,T4,no,BWA,14,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, what must a licensee do before it can start providing services?"
+TG-506,T4,no,BWA,6,document,BWA,,"Under the BWA (Broadband Wireless Access) licensing guidelines, is there a requirement to file for an Initial Public Offering (IPO)?"
+TG-508,T4,no,BWA,8,document,BWA,,What happens to an existing ISP license if the ISP wins a BWA license?
+RSS-37,T4,no,Submarine_cable,"6-7, 24, 38",none,,,"Under the Submarine Cable (SC) licensing guidelines, the guideline gives the 24-month rollout period two different starting points. What are they and which prevails?"
+RSS-38,T4,no,Submarine_cable,"6, 11",none,,,"Under the Submarine Cable (SC) licensing guidelines, how many months of delay in commencing service will exhaust the whole PBG and what then happens to the licence?"
+RSS-39,T4,no,Submarine_cable,"10, 26",none,,,"Under the Submarine Cable (SC) licensing guidelines, what happens if a selected applicant fails to pay the License Acquisition Fee within 30 days?"
+RSS-40,T4,no,Submarine_cable,"10, 13-14",none,,,"Under the Submarine Cable (SC) licensing guidelines, what are the consequences of paying the annual licence fee or revenue share late?"
+RSS-41,T4,no,Submarine_cable,8,none,,,Under what conditions may the SC licensee interrupt or suspend its network operation?
+RSS-42,T4,no,Submarine_cable,"12, 14",none,,,"Under the Submarine Cable (SC) licensing guidelines, what approvals are needed to change ownership or issue/transfer shares, and what is the penalty for breach?"
+RSS-43,T4,no,Submarine_cable,13,none,,,"May an SC licensee take loans, pledge its licence or shares, or subcontract?"
+RSS-44,T4,no,Submarine_cable,11,none,,,What must a licensee do before selling or leasing SC capacity or providing facilities such as co-location?
+RSS-45,T4,no,Submarine_cable,9,none,,,"Under the Submarine Cable (SC) licensing guidelines, how are disputes under agreements/MOUs resolved if both parties are Bangladeshi versus if either party is foreign?"
+RSS-46,T4,no,Submarine_cable,"7, 26",none,,,How are SC licensees selected after evaluation and who decides how many licences are finally issued?
+RSS-47,T4,no,Submarine_cable,7,none,,,Can an existing licensee of the Commission with unpaid dues or pending cases participate in the SC evaluation?
+RSS-48,T4,no,Submarine_cable,"6, 8",none,,,"Under the Submarine Cable (SC) licensing guidelines, who decides the location of the Domestic Cable Landing Station (DCLS), and what backhaul is required?"
+RSS-49,T4,no,Submarine_cable,12,none,,,"Under the Submarine Cable (SC) licensing guidelines, what redundancy obligation applies to gateway operators, and who may fix the traffic share?"
+RSS-50,T4,no,Submarine_cable,9,none,,,What applies to the existing BSCCL submarine cable and to the new licensee's relationship with SMW4?
+RSS-51,T4,no,Submarine_cable,25,none,,,"Under the Submarine Cable (SC) licensing guidelines, is the 'Total Marks 100' of the offer evaluation table consistent with the later statement that the technical/business score is out of 80?"
+RSS-52,T4,no,Submarine_cable,14-15,none,,,"Under the Submarine Cable (SC) licensing guidelines, what happens to the system and the licensee's revenue rights if the licence is suspended under section 46 of the Act?"
+RSS-93,T4,no,Satelite,4,none,,,"Under the Satellite Operator licensing guidelines, under what conditions can the licensee provide service through rented transponders or launch further satellites?"
+RSS-94,T4,no,Satelite,6,none,,,"Under the Satellite Operator licensing guidelines, may the licensee lease transponder capacity, and what conditions apply to lessees inside and outside Bangladesh?"
+RSS-95,T4,no,Satelite,5-6,none,,,"Under the Satellite Operator licensing guidelines, can the assigned frequency or radio apparatus be sold, pledged or otherwise transferred?"
+RSS-96,T4,no,Satelite,"5, 19",none,,,"Under the Satellite Operator licensing guidelines, what happens to the frequency assignment if the operator licence is cancelled or if the satellite's life ends?"
+RSS-97,T4,no,Satelite,13,none,,,What conditions govern foreign investment and bank loans of a Satellite Operator licensee?
+RSS-98,T4,no,Satelite,"16, 21",none,,,"Under the Satellite Operator licensing guidelines, the guideline gives both a 30-day and a 90-day notice period for ending services. When does each apply?"
+RSS-99,T4,no,Satelite,"6, 8, 19",none,,,"Under the Satellite Operator licensing guidelines, what are the consequences of failing to pay licence fees and charges?"
+RSS-100,T4,no,Satelite,"12, 14, 19",none,,,"Under the Satellite Operator licensing guidelines, what approvals are required for changes in ownership, share issues or share transfers, and is secondary-market trading restricted?"
+RSS-101,T4,no,Satelite,14,none,,,"Under the Satellite Operator licensing guidelines, what powers does the Government have in a national emergency or war situation?"
+RSS-102,T4,no,Satelite,8-9,none,,,"Under the Satellite Operator licensing guidelines, what approvals are required before the licensee offers services or changes its tariff?"
+RSS-103,T4,no,Satelite,"5-6, 22",none,,,"Under the Satellite Operator licensing guidelines, what permissions are needed to import, purchase, use or sell radio equipment?"
+RSS-104,T4,no,Satelite,18-19,none,,,"Under the Satellite Operator licensing guidelines, what restrictions apply to the siting of transmitters and earth stations?"
+RSS-105,T4,no,Satelite,9,none,,,"Under the Satellite Operator licensing guidelines, when may the licensee be excused from QoS standards?"
+RSS-106,T4,no,Satelite,17,none,,,"Under the Satellite Operator licensing guidelines, what prevails if the licence or guideline conflicts with the Act, Rules or Regulations?"
+RSS-107,T4,no,Satelite,21,none,,,"Under the Satellite Operator licensing guidelines, how are disputes between licensees, or between licensees and subscribers, resolved?"
+RSS-148,T4,no,RFC,"3, 8",direct,RFC,RFC phys3 (continued); RFC phys8 (continued),"Under the 2024 Radio Frequency Charges notification, is telemetry, tele-command and tele-approach (TT&C) equipment fully free of charges?"
+RSS-149,T4,no,RFC,"4, 9",direct,RFC,RFC phys4 (continued),"Under the 2024 Radio Frequency Charges notification, are drones exempt from all charges?"
+RSS-150,T4,no,RFC,"3, 8",direct,RFC,RFC phys3 (continued); RFC phys8 (continued),"Under the 2024 Radio Frequency Charges notification, are exempt Citizen Band radios also free of station charges?"
+RSS-151,T4,no,RFC,7-8,direct,RFC,RFC phys7 (continued); RFC phys8 (continued),"Under the 2024 Radio Frequency Charges notification, which partial-charging tier applies to a licence used for exactly three months?"
+RSS-152,T4,no,RFC,"1, 5",direct,RFC,RFC phys1 (table-start); RFC phys5 (continued),"Under the 2024 Radio Frequency Charges notification, which table sets the frequency charge for the two directions of a satellite link?"
+RSS-153,T4,no,RFC,9,document,RFC,,"Under the 2024 Radio Frequency Charges notification, what happened to the earlier memo on spectrum and radio equipment charges, and when did the notification take effect?"
+RSS-154,T4,no,RFC,"6, 8",direct,RFC,RFC phys6 (flagged); RFC phys8 (continued),"Under the 2024 Radio Frequency Charges notification, how do standby or backup equipment charges work?"
+IBC-17,T4,no,ICT_policy,6,none,,,"Under the National ICT Policy (2002), how is BTTB to turn its underutilized resources into a countrywide National Information Infrastructure (NII), who supplies finance and technology, and how does BTTB’s own role change?"
+IBC-18,T4,no,ICT_policy,4,none,,,"How does the ICT Policy address the shortage of trained ICT teachers and trainers, including recruitment requirements?"
+IBC-19,T4,no,ICT_policy,10,none,,,"Under the National ICT Policy (2002), how is ICT literacy to be treated in recruitment to, and evaluation within, public offices?"
+IBC-20,T4,no,ICT_policy,8,none,,,"Under the National ICT Policy (2002), what support will the Government give to the local software industry, and who is encouraged to set up software companies?"
+IBC-42,T4,no,BPO,5; 6,none,,,"May one registered entity run both international and domestic call center services, and may a domestic and an international call center be interconnected?"
+IBC-43,T4,no,BPO,5,none,,,"Under BTRC's Call Center/BPO registration instructions, when may a Disaster Recovery Center (DRC) be used, and where must it be located?"
+IBC-44,T4,no,BPO,5,none,,,"Does an entity that runs a call center only for its own customers within the country need registration, and may a provider use another call center’s infrastructure?"
+IBC-45,T4,no,BPO,6; 7,none,,,Under what conditions is interconnection between call centers permitted?
+IBC-46,T4,no,BPO,8,none,,,"Under BTRC's Call Center/BPO registration instructions, may a registered entity transfer its registration or enter into sub-leasing or partnership arrangements over it?"
+IBC-47,T4,no,BPO,6,none,,,"Under BTRC's Call Center/BPO registration instructions, what must existing Call Center licensees do under the new registration regime, and what is excepted from the Instruction’s terms?"
+IBC-70,T4,no,CMS,9; 10,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, how and when must the 5.5% revenue share be paid, and how are underpayments and overpayments handled?"
+IBC-71,T4,no,CMS,7,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, what must a licensee do to renew the license, and by when?"
+IBC-72,T4,no,CMS,23; 24,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, on what conditions is a licensee excused from its obligations under force majeure?"
+IBC-73,T4,no,CMS,18,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, what approvals are required for changes in direct ownership or shareholding, and for a merger or amalgamation?"
+IBC-74,T4,no,CMS,18,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, may a licensee subcontract part of the Services or the System, and who is liable for subcontractors?"
+RSS-54,T5,yes,Submarine_cable; Fee,Submarine_cable p10; Fee p4,direct,Fee,Fee phys4 (continued),What VAT rate applies to the SC licence acquisition fee and annual licence fee?
+IBC-50,T5,yes,BPO; Fee,"BPO p5; Fee p2, p4",direct,Fee,Fee phys4 (continued),What fee applies to renewal of a Call Center/BPO registration?
+X-01,T5,yes,NTTN; Fee,"NTTN p8, p9; Fee p3, p4",direct,Fee,Fee phys3 (table-start); Fee phys4 (continued),"What gross revenue share and late-payment penalty currently apply to an NTTN licensee, given that the NTTN licensing guidelines and BTRC's 2021 fee circular state different figures?"
+X-02,T5,yes,ISP; Fee,"ISP p9, p10; Fee p1, p2",direct,ISP; Fee,ISP phys9 (table-start); ISP phys10 (continued),"If a Nationwide ISP licensee pays its annual fee late, what late-payment charge applies, and how did this change between the 2020 ISP guidelines and BTRC's 2021 fee circular?"
+X-03,T5,yes,VSAT; Fee,"Fee p2; VSAT p8, p9, p10, p13",document,VSAT; Fee,,"A corporate VSAT User wants to operate over a foreign satellite. What licence acquisition and annual fees apply, and why does the answer differ between BTRC's November 2021 fee circular and the January 2022 VSAT guidelines?"
+X-04,T5,yes,BPO; Fee,"BPO p5, p7; Fee p2, p4",direct,Fee,Fee phys4 (continued),"What does it currently cost to register a domestic call centre with BTRC, how long is the registration valid, and from which licensed operators may the call centre obtain connectivity?"
+X-05,T5,yes,Satelite; RFC,"Satelite p6, p8; RFC p1, p3, p8",direct,RFC,RFC phys1 (table-start); RFC phys3 (continued); RFC phys8 (continued),"What annual station charge applies to a satellite operator's telemetry, tele-command and tele-approach (TT&C) station using 1 MHz of spectrum, under the 2022 Satellite Operator guidelines and under the November 2024 Radio Frequency Charges notification?"
+X-06,T5,yes,IPTSP; ISP; Fee,"IPTSP p6, p8, p12, p21; ISP p9; Fee p1, p3",direct,IPTSP; ISP; Fee,IPTSP phys12 (continued); ISP phys9 (table-start); Fee phys3 (table-start),"Who is eligible for a Nationwide IPTSP licence, how does the IPTSP licence's 15-year validity depend on the underlying ISP licence, and what combined annual licence fees would a Nationwide IPTSP operator pay?"
+X-07,T5,yes,IPTSP; IGW; ICX,"IPTSP p14, p15; IGW p8, p9; ICX p9",document,IPTSP; IGW,,"An IPTSP subscriber makes an international outgoing call billed at Tk 10.00 (excluding VAT), and the settlement amount payable to the overseas carrier is Tk 4.00. How is the revenue distributed among the IPTSP, ICX, IGW and BTRC?"
+X-08,T5,yes,ICX; IGW; IPTSP,"ICX p9, p58, p59, p60; IGW p8, p9; IPTSP p14, p15",document,IGW; IPTSP,,"From which traffic flows does an ICX operator earn revenue, at what rates, and what share of its audited gross revenue must it currently pay BTRC?"
+X-09,T5,yes,IGW; ICX,"IGW p37, p38; ICX p62",document,IGW,,"How must international voice traffic be distributed between IGW and ICX operators, and has this rule changed since the 2018 IGW licence?"
+X-10,T5,yes,IGW; ICX; IIG_Guideline,"IGW p8, p9; ICX p9, p57; IIG_Guideline p8, p9",document,IGW; IIG_Guideline,,"If an IGW, an ICX and an IIG licensee each commence service 2 months and 10 days after their 6-month rollout deadline, how much of each one's performance bank guarantee can BTRC encash?"
+X-11,T5,yes,IGW; NTTN; MNPS; CMS; Telecom_policy,IGW p7; NTTN p5; MNPS p6; CMS p5; Telecom_policy p6,document,IGW; MNPS; CMS,,"A foreign company (not a Non-Resident Bangladeshi) wants a 65% stake in a new Bangladeshi licensee. Would that be permitted for an IGW, an NTTN, an MNPS or a Cellular Mobile Services licence?"
+X-12,T5,yes,Submarine_cable; ITC,"Submarine_cable p6, p7, p9, p10; ITC p7, p10",document,ITC,,"The Submarine Cable and International Terrestrial Cable (ITC) licensing guidelines were both issued on 31-03-2011. How do they differ on licence term, foreign ownership and the main fees?"
+X-13,T5,yes,4G_cellular; CMS,"4G_cellular p4, p7, p29; CMS p4, p5, p6, p9, p27",document,4G_cellular; CMS,,"What did the 2024 Cellular Mobile Services (CMS) guidelines change for an operator licensed under the 2017 4G/LTE guidelines, in licensing structure, fees and spectrum validity?"
+X-14,T5,yes,infra_sharing; 4G_cellular; CMS,infra_sharing p4; 4G_cellular p38; CMS p14,document,4G_cellular; CMS,,"Are Bangladeshi mobile operators allowed to share active network infrastructure such as RAN or spectrum, and how has BTRC's position evolved between 2011 and 2024?"
+X-15,T5,yes,infra_sharing; ISP; NTTN,"infra_sharing p5; ISP p4, p6; NTTN p6",document,ISP,,"Can an ISP build its own optical-fibre backbone, and could an NTTN licensee instead obtain an ISP licence to sell internet directly to end users?"
+X-16,T5,yes,BWA; IPTSP; IIG_Guideline,"BWA p6, p7, p8; IPTSP p6; IIG_Guideline p7",document,BWA; IPTSP; IIG_Guideline,,"Does a BWA licensee need an ISP or IPTSP licence to offer internet and voice services, and what happens to an existing ISP that wins a BWA licence?"
+X-17,T5,yes,IPTSP; VSAT; IIG_Guideline,"IPTSP p6, p14, p21; VSAT p8; IIG_Guideline p7",document,IPTSP; VSAT; IIG_Guideline,,"May an IPTSP carry IP-telephony voice calls over VSAT or directly through an IIG, and do the VSAT and IIG frameworks permit voice traffic?"
+X-18,T5,yes,ISP; VSAT; IIG_Guideline; nix_guide,"ISP p13, p33; VSAT p8, p9; IIG_Guideline p7; nix_guide p7",document,ISP; VSAT; IIG_Guideline,,"Can an ISP use VSAT links, and can a VSAT Hub Operator provide internet service under its VSAT licence?"
+X-19,T5,yes,BWA; NFAP,"BWA p7, p8; NFAP p120, p121, p214 (printed pp. 113, 114)",document,BWA,,The 2008 BWA guidelines assigned unpaired spectrum in the 2.3 GHz and 2.5 GHz bands. How do those assignments line up with the national allocations and designated usage in the 2018 National Frequency Allocation table?
+X-20,T5,yes,Telecom_policy; IGW; IIG_Guideline; IIG_operator; ITC; Submarine_cable,"Telecom_policy p6, p16, p17; IGW p7; IIG_Guideline p8; IIG_operator p1-p3; ITC p7; Submarine_cable p7, p9",direct,IGW; IIG_Guideline; IIG_operator; ITC,IIG_operator phys1 (table-start); IIG_operator phys3 (continued),"The 1998 National Telecommunications Policy reserved international services to the Government through BTTB. Which later licence categories in the corpus open international connectivity to other entities, and which of them allow foreign shareholding?"
+X-21,T5,yes,ICT_policy; nix_guide; ISP; IIG_Guideline; Fee,"ICT_policy p6, p7; nix_guide p5, p6, p7, p8; ISP p4, p12, p13; IIG_Guideline p7; Fee p2, p3",direct,ISP; IIG_Guideline; Fee,Fee phys3 (table-start),"The 2002 ICT Policy noted that Bangladesh had no Internet exchange. How did the later framework set up the National Internet Exchange (NIX), and how must ISPs route domestic and international traffic?"
+X-22,T5,yes,IIG_operator; IIG_Guideline,"IIG_operator p1, p2, p3; IIG_Guideline p8, p9",direct,IIG_operator; IIG_Guideline,IIG_operator phys1 (table-start); IIG_operator phys2 (continued); IIG_operator phys3 (continued),"According to BTRC's list of IIG licensees, how many licences predate the October 2011 IIG guidelines, and are those earlier licensees bound by the guidelines' terms such as the 10% revenue share?"
+X-23,T5,yes,Submarine_cable; Satelite,"Submarine_cable p6, p9, p10, p11; Satelite p4, p7, p14, p23",none,,,"How do the Submarine Cable (SC) licence and the Satellite Operator licence compare on term, application fee, acquisition fee, annual fee, performance bank guarantee and IPO obligation?"
+X-24,T5,yes,Submarine_cable; Satelite,"Submarine_cable p10; p42; Satelite p7, p8",none,,,"An SC licensee and a Satellite Operator licensee each earn audited gross revenue of Tk 200 crore in their 4th year of operation, and later Tk 200 crore in year 6. What revenue share and social obligation payments does each owe to BTRC?"
+X-25,T5,yes,Submarine_cable; Satelite,"Submarine_cable p7, p13, p22; Satelite p13",none,,,Is there a foreign-ownership cap and a restriction on borrowing from Bangladeshi banks for SC and Satellite Operator licensees?
+X-26,T5,yes,Submarine_cable; Satelite,Submarine_cable p9; Satelite p21,none,,,How are disputes resolved under the SC guideline compared with the Satellite Operator guideline?
+X-27,T5,yes,Submarine_cable; Satelite,Submarine_cable p12; Satelite p11,none,,,"To which bodies must an SC licensee and a Satellite Operator licensee connect their monitoring systems for lawful interception, and from when?"
+X-28,T5,yes,Submarine_cable; Satelite,"Submarine_cable p6, p11; Satelite p6, p8, p9",none,,,"To whom may an SC licensee sell capacity, and to whom may a Satellite Operator lease transponder capacity, and what approvals are needed?"
+X-29,T5,yes,Submarine_cable; Satelite,"Submarine_cable p10; Satelite p6, p8, p19",none,,,"Both guidelines allow late payment at 15% per annum for up to 60 days. What happens after 60 days, and what late fee applies to a Tk 3 crore SC annual fee and a BDT 5 crore satellite annual fee each paid 30 days late?"
+X-30,T5,yes,Satelite; RFC,"Satelite p6; RFC p6, p8",direct,RFC,RFC phys6 (flagged); RFC phys8 (continued),"A Bangladeshi satellite TV channel wants to uplink through a licensed satellite operator's transponder. What must happen before the operator can lease it, and what BTRC charges does the channel pay for one fixed uplink and one standby uplink?"
+X-31,T5,yes,Satelite; RFC,"Satelite p5, p6, p7, p19; RFC p1, p3, p5, p8",direct,RFC,RFC phys1 (table-start); RFC phys3 (continued); RFC phys5 (continued); RFC phys8 (continued),"What RFC charge categories can apply to a licensed satellite operator's ground segment, and which are exempt, given the Satellite Operator guideline's rules on spectrum, radio apparatus and earth stations?"
+X-33,T5,yes,Submarine_cable; Satelite,Submarine_cable p8; Satelite p14,none,,,What powers does the Government have over an SC licensee's and a Satellite Operator licensee's assets in war or national emergency?
+X-34,T5,yes,Submarine_cable; Satelite,"Submarine_cable p12, p13; Satelite p9, p12",none,,,How do the periodic reporting obligations of an SC licensee and a Satellite Operator licensee differ?
+X-35,T5,yes,BPO; CMS,BPO p6; CMS p16,document,CMS,,How does the minimum CDR retention period for an international BPO/Call Center compare with the call-record retention period required of a cellular mobile operator?
+X-36,T5,yes,BPO; CMS,BPO p5; CMS p23,document,CMS,,"Which instrument caps the employment of foreign nationals more tightly, and at what percentages?"
+X-37,T5,yes,BPO; CMS,BPO p8; CMS p16,document,CMS,,"Do both the BPO/Call Center instruction and the CMS Guidelines give the State access to monitor or intercept communications, and in what form?"
+X-38,T5,yes,BPO; CMS,BPO p6; CMS p16,document,CMS,,How do the two documents differ in what they require against illegal call termination or origination?
+X-39,T5,yes,BPO; CMS,BPO p5; CMS p6; CMS p9,document,CMS,,Compare the validity term and fee structure of a Call Center/BPO registration with those of a Cellular Mobile Services Operator License.
+X-40,T5,yes,BPO; CMS,BPO p5; CMS p7,document,CMS,,How much earlier must a CMS licensee apply for renewal than a BPO/Call Center registrant?
+X-41,T5,yes,ICT_policy; CMS,ICT_policy p5; CMS p5,document,CMS,,How does the ICT Policy’s stance on private investment in telecommunications relate to the CMS Guidelines’ rule on foreign investment?
+X-42,T5,yes,ICT_policy; BPO,ICT_policy p9; BPO p5,none,,,"Which ICT Policy clause names call centers among ICT-enabled services to be expanded and exported, and what registration fee and initial term does the BTRC BPO instruction set for operating one?"
+X-43,T5,yes,BPO; CMS,BPO p8; CMS p18,document,CMS,,"Do the BPO instruction and the CMS Guidelines both require the Commission’s consent before a registration or license is transferred, and what additional restriction does each add?"
+X-44,T5,yes,BPO; CMS,BPO p8; CMS p17,document,CMS,,How do the inspection powers of the Commission differ between the BPO instruction and the CMS Guidelines?
+X-45,T5,yes,BPO; CMS,BPO p9; CMS p20; CMS p21,document,CMS,,What confidentiality duty does each document impose on handling client or subscriber information?
+X-46,T5,yes,ICT_policy; CMS,ICT_policy p10; CMS p16,document,CMS,,How does the ICT Policy’s call for legislation against computer crimes relate to the cyber-protection duties in the CMS Guidelines?
+TG-469,T6,no,BWA,3,document,BWA,,Can a foreign company apply for the BWA license on its own?
+RSS-53,T6,no,Submarine_cable,42,none,,,What percentage of gross revenue must an SC licensee pay to the Social Obligation Fund (SOF)?
+RSS-55,T6,no,Submarine_cable,8,none,,,What is the exact penalty (in Taka) if an SC licensee fails to meet the QoS standards?
+RSS-56,T6,no,Submarine_cable,6,none,,,Which companies were awarded the two SC licences?
+RSS-108,T6,no,Satelite,7,none,,,What is the amount of the Performance Bank Guarantee a Satellite Operator licensee must furnish?
+RSS-109,T6,no,Satelite,"22, 31",none,,,How many Satellite Operator licences will the Commission issue?
+RSS-110,T6,no,Satelite,13,none,,,By how many months must a Satellite Operator licensee complete its network rollout or launch?
+RSS-111,T6,no,Satelite,5,none,,,"Under the Satellite Operator licensing guidelines, which orbital slot and frequency bands (C/Ku/Ka) is the licensee assigned?"
+RSS-112,T6,no,Satelite,6,none,,,"Under the Satellite Operator licensing guidelines, what is the landing rights charge for a foreign satellite service provider?"
+RSS-155,T6,no,RFC,9,document,RFC,,"Under the 2024 Radio Frequency Charges notification, what were the radio frequency charge rates before this November 2024 re-fixation, and what is the percentage increase?"
+RSS-156,T6,no,RFC,1,direct,RFC,RFC phys1 (table-start),Does the 2024 Radio Frequency Charges notification itself state any late-payment penalty or VAT for its charges?
+RSS-157,T6,no,RFC,7,direct,RFC,RFC phys7 (continued),"Under the 2024 Radio Frequency Charges notification, what spectrum charge applies to a mobile operator's IMT/5G spectrum?"
+RSS-158,T6,no,RFC,5,direct,RFC,RFC phys5 (continued),"Under the 2024 Radio Frequency Charges notification, what charge applies to a submarine cable landing station?"
+RSS-159,T6,no,RFC,1,direct,RFC,RFC phys1 (table-start),"Under the 2024 Radio Frequency Charges notification, what is the frequency charge for spectrum below 3 kHz?"
+IBC-21,T6,no,ICT_policy,10,none,,,What penalty does the ICT Policy prescribe for computer crimes such as hacking?
+IBC-22,T6,no,ICT_policy,,none,,,What does the ICT Policy say about 5G spectrum allocation?
+IBC-23,T6,no,ICT_policy,5,none,,,What customs duty rate applies to cellular mobile telephone handsets under the ICT Policy?
+IBC-24,T6,no,ICT_policy,6,none,,,What numeric teledensity target does the ICT Policy set?
+IBC-48,T6,no,BPO,9,none,,,What is the maximum fine amount payable for violating the BPO/Call Center registration terms?
+IBC-49,T6,no,BPO,6,none,,,"What bandwidth-to-seat ratio (for example, kbps per seat) must an international call center provision?"
+IBC-51,T6,no,BPO,5,none,,,What is the maximum number of seats or agents a call center may have?
+IBC-75,T6,no,CMS,4,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, what annual license fee applied under the separate 3G Cellular Mobile Phone Services Guidelines dated 14-02-2013?"
+IBC-76,T6,no,CMS,12,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, what minimum download speed (in Mbps) must a licensee guarantee?"
+IBC-77,T6,no,CMS,26,document,CMS,,"Under the Cellular Mobile Services (CMS) licensing guidelines, what is the maximum fine amount for violating a condition of the Guidelines?"
+X-32,T6,yes,Submarine_cable; RFC,Submarine_cable p10; RFC p1-p9,direct,RFC,RFC phys1 (table-start),Does the RFC (Nov 2024) charge schedule set any spectrum or station charge for a submarine cable licensee's cable landing station?

@@ -39,7 +39,7 @@ class AnswerRelevanceJudge(BaseJudgeModule):
             query=query,
             response=response or "",
         )
-        result = structured_response(prompt, AnswerRelevanceScore)
+        result = structured_response(prompt, AnswerRelevanceScore, role="judge")
         if result is None:
             return {
                 "answer_relevance": 0,

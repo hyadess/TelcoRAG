@@ -34,7 +34,7 @@ class FaithfulnessJudge(BaseJudgeModule):
             chunks_str=chunks_str,
             response=response or "",
         )
-        result = structured_response(prompt, FaithfulnessScore)
+        result = structured_response(prompt, FaithfulnessScore, role="judge")
         if result is None:
             return {
                 "faithfulness": 0,

@@ -1,0 +1,70 @@
+# =============================================================================
+# Models — the ONE place that says which model is used for what.
+#
+# Every model the system calls is named here and nowhere else in the code.
+# pipeline.yaml chooses the PROVIDER for embedding / reranking
+# (e.g. `embedder: gemini`, `reranker: cohere`); this file says which MODEL
+# that provider uses. LLM calls are listed per role: each role is one real
+# call site, and the code must name its role when it calls the LLM, so every
+# LLM call is traceable to a line below.
+#
+# Loaded into the merged config as SETTINGS.pipeline["models"]; run traces
+# record the resolved models (RunRecorder config -> "models").
+# =============================================================================
+
+# --- Generative LLM (Vertex AI Gemini, system/clients/gemini.py) ---
+llm:
+  # Change this one line to switch every role below; or replace the alias on a
+  # single role to give just that call site a different model.
+  default: &llm_default gemini-3.6-flash
+
+  roles:
+    # Stage 1 — extraction (system/pipeline/stage1_extraction/extractor.py)
+    extraction_metadata:      *llm_default   # document name + summary from the first pages
+    extraction_page_analysis: *llm_default   # per-page structure (chapter / section / subsection / table)
+
+    # Stage 2 — chunking (system/pipeline/stage2_indexing/chunkers/base.py)
+    chunk_context_summary:    *llm_default   # 1-2 sentence context for a split subsection
+
+    # Stage 3 — query reformulation (system/pipeline/stage3_retrieval/query_strategies/)
+    query_decompose:          *llm_default
+    query_diversify:          *llm_default
+    query_abstract:           *llm_default
+    query_hyde:               *llm_default
+
+    # Stage 3 — retrieval / answer (system/pipeline/stage3_retrieval/)
+    gap_analysis:             *llm_default   # two-call: is the context sufficient? (refinement.py)
+    llm_reranker:             *llm_default   # reranker == "llm" (rerankers/llm_reranker.py)
+    answer_generation:        *llm_default   # final answer (generator.py)
+
+    # Evaluation (autoJudge/modules/: faithfulness, answer_relevance,
+    # answer_correctness, context_relevance, context_sufficiency, pairwise).
+    # One judge model for every metric so scores are comparable.
+    judge:                    *llm_default
+
+    # Benchmark curation tools (benchmark/qa_analysis/)
+    benchmark_verify:         *llm_default   # verify_qa_csv.py
+    benchmark_categorize:     *llm_default   # categorize_questions.py
+
+# --- Embedding models, per provider (pipeline.yaml -> embedder picks one) ---
+# Each provider has its own Pinecone index (system/config/settings.py,
+# EMBEDDING_INDEXES); changing a model here requires re-ingesting that index.
+embedding:
+  gemini:     gemini-embedding-001
+  openai:     text-embedding-3-large
+  cohere:     embed-multilingual-v3.0
+  voyage:     voyage-law-2
+  perplexity: pplx-embed-v1-4b
+
+# --- Cross-encoder rerankers (pipeline.yaml -> reranker: cohere | voyage) ---
+# reranker: llm uses llm.roles.llm_reranker; rrf / none use no model.
+reranking:
+  cohere: rerank-v3.5
+  voyage: rerank-2.5
+
+# --- PDF parsing (system/pipeline/stage1_extraction/parser.py) ---
+parsing:
+  service: llamaparse
+  # LlamaParse parse_mode; null = the service's default mode (what all current
+  # markdown was produced with). Set e.g. "parse_page_with_llm" to pin one.
+  parse_mode: null

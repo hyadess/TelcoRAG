@@ -11,7 +11,7 @@ this. This retriever exploits the hierarchy in three modular stages:
   2. MULTI-LEVEL FILTERING (modular) — filter the pool down the hierarchy:
      keep the top documents, then the top chapters within them, then the top
      sections within those. The levels (and how many to keep at each) are fully
-     configurable; drop or reorder them in ``pipeline.yaml -> hierarchical.levels``.
+     configurable; drop or reorder them in ``thresholds.yaml -> hierarchical.levels``.
 
   3. EXPANSION — two independent, configurable mechanisms:
        * SIBLING expansion: per surviving section, run a metadata-filtered query
@@ -21,30 +21,32 @@ this. This retriever exploits the hierarchy in three modular stages:
          (prev/next, up to N hops) and splice the contiguous ones that clear a
          moderate threshold into the hit (standard continuation). High-scoring
          hits already contain the answer; very low ones don't, so neither is
-         expanded.
+         expanded. All three thresholds are RATIOS of the mean score of this
+         query's hits (not fixed cosine values), and a neighbour that is itself
+         one of the hits ends the continuation, so no text is duplicated.
 
 All scoring/grouping/decision logic lives in ``hierarchical_ops`` as pure
 functions; this class only adds the embedder/Pinecone I/O.
 
-Config (pipeline.yaml -> hierarchical):
-    pool_factor          : broad-pool size = pool_factor * top_k
+Config — switches in pipeline.yaml, numbers in thresholds.yaml (-> hierarchical):
+    pool_factor, min_pool_size : broad pool = max(pool_factor * top_k, min_pool_size)
     count_bonus          : weight on a group's mean member score when ranking
     level_bonus          : score bonus added to chunks in a kept group (decays by rank)
     levels               : ordered list of {field, top_n} (outermost first)
-    expand_siblings      : run filtered per-section queries
-    sibling_level        : metadata field siblings are filtered on (default 'section')
+    expand_siblings      : run filtered per-group queries            (pipeline.yaml)
+    sibling_level        : metadata level siblings are grouped on    (pipeline.yaml)
     siblings_per_section : cap on siblings pulled per group
-    expand_neighbors     : enable neighbour expansion
-    neighbor_high        : >= -> answer already present, skip expansion
-    neighbor_low         : <= -> answer absent, skip expansion
-    neighbor_moderate    : neighbour must clear this to be spliced in
+    expand_neighbors     : enable neighbour expansion                (pipeline.yaml)
+    neighbor_high_ratio  : hit >= ratio * mean -> answer already present, skip
+    neighbor_low_ratio   : hit <= ratio * mean -> answer absent, skip
+    neighbor_moderate_ratio : neighbour cosine must be >= ratio * mean to be spliced
     neighbor_max_hops    : expand at most this many neighbours each side (prev/next)
 """
 
 import logging
 from typing import Any, Dict, List, Optional
 
-from system.config.settings import SETTINGS
+from system.config.settings import setting
 from system.core.registry import EMBEDDERS, RETRIEVERS
 
 from .base import BaseRetriever
@@ -56,7 +58,9 @@ from .hierarchical_ops import (
     cosine,
     group_by,
     rank_groups,
+    relative_thresholds,
     select_passing_neighbors,
+    sibling_filter,
 )
 # Back-compat re-exports (older imports / docs referenced these names).
 from .hierarchical_ops import (  # noqa: F401
@@ -68,13 +72,6 @@ from .hierarchical_ops import (  # noqa: F401
 
 logger = logging.getLogger("HierarchicalRetriever")
 
-_DEFAULT_LEVELS = [
-    {"field": "doc_name", "top_n": 3},
-    {"field": "chapter", "top_n": 4},
-    {"field": "section", "top_n": 5},
-]
-
-
 @RETRIEVERS.register("hierarchical")
 class HierarchicalRetriever(BaseRetriever):
     """Coarse-to-fine, structure-aware dense retriever with sibling + neighbour expansion."""
@@ -85,23 +82,24 @@ class HierarchicalRetriever(BaseRetriever):
         chunker: Optional[str] = None,
         local_store: Optional[LocalChunkStore] = None,
     ):
-        cfg = SETTINGS.pipeline.get("hierarchical", {})
-        self.pool_factor = int(cfg.get("pool_factor", 3))
-        self.count_bonus = float(cfg.get("count_bonus", 0.25))
-        self.level_bonus = float(cfg.get("level_bonus", cfg.get("section_bonus", 0.10)))
-        self.levels = cfg.get("levels", _DEFAULT_LEVELS)
+        h = "hierarchical."
+        self.pool_factor = int(setting(h + "pool_factor"))
+        self.min_pool_size = int(setting(h + "min_pool_size"))
+        self.count_bonus = float(setting(h + "count_bonus"))
+        self.level_bonus = float(setting(h + "level_bonus"))
+        self.levels = list(setting(h + "levels"))
 
         # Sibling expansion
-        self.expand_siblings = bool(cfg.get("expand_siblings", True))
-        self.sibling_level = str(cfg.get("sibling_level", "section"))
-        self.siblings_per_section = int(cfg.get("siblings_per_section", 5))
+        self.expand_siblings = bool(setting(h + "expand_siblings"))
+        self.sibling_level = str(setting(h + "sibling_level"))
+        self.siblings_per_section = int(setting(h + "siblings_per_section"))
 
-        # Neighbour expansion
-        self.expand_neighbors = bool(cfg.get("expand_neighbors", True))
-        self.neighbor_high = float(cfg.get("neighbor_high", 0.65))
-        self.neighbor_low = float(cfg.get("neighbor_low", 0.30))
-        self.neighbor_moderate = float(cfg.get("neighbor_moderate", 0.40))
-        self.neighbor_max_hops = int(cfg.get("neighbor_max_hops", 2))
+        # Neighbour expansion — thresholds are ratios of the mean hit score.
+        self.expand_neighbors = bool(setting(h + "expand_neighbors"))
+        self.neighbor_high_ratio = float(setting(h + "neighbor_high_ratio"))
+        self.neighbor_low_ratio = float(setting(h + "neighbor_low_ratio"))
+        self.neighbor_moderate_ratio = float(setting(h + "neighbor_moderate_ratio"))
+        self.neighbor_max_hops = int(setting(h + "neighbor_max_hops"))
 
         self._embedder = None
         self.local_store = local_store or LocalChunkStore(chunker=chunker)
@@ -139,23 +137,20 @@ class HierarchicalRetriever(BaseRetriever):
         """Pull missed subsections from each surviving group via a filtered query."""
         added: List[Dict[str, Any]] = []
         seen_ids = {c.get("id") for c in pool if c.get("id")}
-        field = self.sibling_level
-        # The kept-group keys are cumulative tuples; the filter value is the
-        # innermost field component.
         for key in top_keys:
-            value = key[-1] if isinstance(key, tuple) else key
-            if not value:
+            filters = sibling_filter(key, self.sibling_level)
+            if not filters:
                 continue
             try:
                 sibs = self._matches_to_dicts(
                     self._embedder.search_by_vector(
                         query_vec,
                         top_k=self.siblings_per_section,
-                        filters={field: {"$eq": value}},
+                        filters=filters,
                     )
                 )
             except Exception as e:
-                logger.debug(f"Sibling expansion failed for {field}='{value}': {e}")
+                logger.debug(f"Sibling expansion failed for {filters}: {e}")
                 continue
             for s in sibs:
                 sid = s.get("id")
@@ -170,16 +165,33 @@ class HierarchicalRetriever(BaseRetriever):
     # ------------------------------------------------------------------
     # Neighbour expansion (modular)
     # ------------------------------------------------------------------
-    def _expand_one_neighbor(self, chunk: Dict[str, Any], query_vec) -> Dict[str, Any]:
-        """Splice contiguous, moderately-relevant prev/next chunks into a medium hit."""
+    def _expand_one_neighbor(
+        self,
+        chunk: Dict[str, Any],
+        query_vec,
+        thresholds: Dict[str, float],
+        hit_ids: set,
+    ) -> Dict[str, Any]:
+        """Splice contiguous, moderately-relevant prev/next chunks into a medium hit.
+
+        ``thresholds`` are absolute cosine values derived (per query) from the
+        configured ratios and the mean hit score. Walking outwards from the
+        hit, a side stops at the first neighbour that is missing, that is
+        itself one of this query's hits (its text is already in the results),
+        or that scores below ``thresholds["moderate"]``.
+        """
         base = float(chunk.get("base_score", chunk.get("score", 0.0)))
-        bucket = classify_relevance(base, self.neighbor_high, self.neighbor_low)
+        bucket = classify_relevance(base, thresholds["high"], thresholds["low"])
         chunk["neighbor_decision"] = bucket
+        chunk["neighbor_thresholds"] = {k: round(v, 4) for k, v in thresholds.items()}
         if bucket != "medium":
             return chunk
 
         prev_ids = list(chunk.get("prev_ids", []) or [])[: self.neighbor_max_hops]
         next_ids = list(chunk.get("next_ids", []) or [])[: self.neighbor_max_hops]
+        # Only fetch up to the first neighbour that is already a hit.
+        prev_ids = _until_hit(prev_ids, hit_ids)
+        next_ids = _until_hit(next_ids, hit_ids)
         if not prev_ids and not next_ids:
             return chunk
 
@@ -205,34 +217,38 @@ class HierarchicalRetriever(BaseRetriever):
         prev_scores, prev_texts = score_side(prev_ids)
         next_scores, next_texts = score_side(next_ids)
 
-        n_prev = select_passing_neighbors(prev_scores, self.neighbor_moderate)
-        n_next = select_passing_neighbors(next_scores, self.neighbor_moderate)
+        moderate = thresholds["moderate"]
+        n_prev = select_passing_neighbors(prev_scores, moderate)
+        n_next = select_passing_neighbors(next_scores, moderate)
         if n_prev == 0 and n_next == 0:
             return chunk
 
-        merged = build_continuation(
-            chunk.get("subsection_text", ""),
-            prev_texts[:n_prev],
-            next_texts[:n_next],
-        )
+        original = chunk.get("subsection_text", "")
+        merged = build_continuation(original, prev_texts[:n_prev], next_texts[:n_next])
         out = dict(chunk)
         out["subsection_text"] = merged
+        # The hit's own text, so consumers that must truncate (gap analysis)
+        # can show the hit rather than its preceding neighbours.
+        out["core_text"] = original
         out["neighbor_expanded"] = True
         out["neighbor_added"] = {
             "prev": prev_scores[:n_prev],
             "next": next_scores[:n_next],
+            "prev_ids": prev_ids[:n_prev],
+            "next_ids": next_ids[:n_next],
         }
         return out
 
     # ------------------------------------------------------------------
-    def search(self, query: str, top_k: int = 30) -> List[Dict[str, Any]]:
+    def search(self, query: str, top_k: Optional[int] = None) -> List[Dict[str, Any]]:
+        top_k = self._resolve_top_k(top_k)
         if self._embedder is None:
             raise RuntimeError(
                 "HierarchicalRetriever has no embedder. Pass `embedder_name` or call `set_embedder()`."
             )
 
         # 1. COARSE POOL
-        pool_size = max(top_k * self.pool_factor, 60)
+        pool_size = max(top_k * self.pool_factor, self.min_pool_size)
         query_vec = self._embedder.embed_query(query)
         pool = self._matches_to_dicts(
             self._embedder.search_by_vector(query_vec, top_k=pool_size)
@@ -240,12 +256,14 @@ class HierarchicalRetriever(BaseRetriever):
         if not pool:
             return []
 
-        # 2. SIBLING expansion — needs the surviving innermost-level group keys.
+        # 2. SIBLING expansion — top groups at `sibling_level`, so the group
+        #    key and the metadata filter built from it describe the same level.
         if self.expand_siblings:
-            innermost = self.levels[-1]["field"] if self.levels else "section"
-            ranked = rank_groups(group_by(pool, innermost), count_bonus=self.count_bonus)
+            ranked = rank_groups(
+                group_by(pool, self.sibling_level), count_bonus=self.count_bonus
+            )
             keep_n = next(
-                (lvl["top_n"] for lvl in self.levels if lvl["field"] == innermost),
+                (lvl["top_n"] for lvl in self.levels if lvl["field"] == self.sibling_level),
                 5,
             )
             top_keys = [k for k, _ in ranked[:keep_n]]
@@ -260,8 +278,29 @@ class HierarchicalRetriever(BaseRetriever):
         )
         ordered = ordered[:top_k]
 
-        # 4. NEIGHBOUR expansion on the surviving hits
-        if self.expand_neighbors:
-            ordered = [self._expand_one_neighbor(c, query_vec) for c in ordered]
+        # 4. NEIGHBOUR expansion on the surviving hits. Thresholds are ratios
+        #    of THIS query's mean hit score (see thresholds.yaml).
+        if self.expand_neighbors and ordered:
+            thresholds = relative_thresholds(
+                [float(c.get("base_score", c.get("score", 0.0))) for c in ordered],
+                self.neighbor_high_ratio,
+                self.neighbor_low_ratio,
+                self.neighbor_moderate_ratio,
+            )
+            hit_ids = {c.get("id") for c in ordered if c.get("id")}
+            ordered = [
+                self._expand_one_neighbor(c, query_vec, thresholds, hit_ids)
+                for c in ordered
+            ]
 
         return ordered
+
+
+def _until_hit(ids: List[str], hit_ids: set) -> List[str]:
+    """Neighbour ids up to (not including) the first one that is already a hit."""
+    out = []
+    for nid in ids:
+        if nid in hit_ids:
+            break
+        out.append(nid)
+    return out

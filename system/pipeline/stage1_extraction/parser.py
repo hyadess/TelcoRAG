@@ -11,6 +11,7 @@ import os
 from PyPDF2 import PdfReader, PdfWriter
 from llama_cloud_services import LlamaParse
 
+from system.config.settings import setting
 from system.utils.key_rotator import rotate_llamaparse_key
 
 logger = logging.getLogger("PDFParser")
@@ -22,7 +23,12 @@ class Parser:
 
     def _get_llama_parser(self) -> LlamaParse:
         api_key = rotate_llamaparse_key()
-        return LlamaParse(api_key=api_key, num_workers=4, verbose=True, language="en")
+        # Parsing model/mode: models.yaml -> parsing.parse_mode (null = service default).
+        kwargs = {}
+        parse_mode = setting("models.parsing.parse_mode")
+        if parse_mode:
+            kwargs["parse_mode"] = parse_mode
+        return LlamaParse(api_key=api_key, num_workers=4, verbose=True, language="en", **kwargs)
 
     def _split_pdf(self, file_path: str, pdf_output_folder: str) -> int:
         """Split a PDF into per-page PDFs. Returns total page count."""

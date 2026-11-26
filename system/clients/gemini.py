@@ -14,7 +14,7 @@ from google.genai import types
 from pydantic import BaseModel, ValidationError
 
 from system.clients.llm_retry import DEFAULT_LLM_RETRY_POLICY, call_with_retry
-from system.config.settings import GEMINI_MODEL
+from system.config.settings import get_llm_model
 
 load_dotenv()
 
@@ -192,22 +192,29 @@ def _get_client() -> genai.Client:
     return _client
 
 
-def structured_response(prompt: str, schema_class: type[BaseModel]) -> Optional[BaseModel]:
+def structured_response(
+    prompt: str, schema_class: type[BaseModel], *, role: str
+) -> Optional[BaseModel]:
     """
     Ask Gemini for JSON conforming to a Pydantic schema.
-    Returns None if the API errors or the response fails validation.
+
+    ``role`` names the call site; the model comes from models.yaml ->
+    llm.roles.<role>. Returns None if the API errors or the response fails
+    validation.
     """
+    model = get_llm_model(role)
+    logger.debug("LLM call role=%s model=%s (structured %s)", role, model, schema_class.__name__)
     try:
         response = call_with_retry(
             lambda: _get_client().models.generate_content(
-                model=GEMINI_MODEL,
+                model=model,
                 contents=prompt,
                 config={
                     "response_mime_type": "application/json",
                     "response_schema": schema_class.model_json_schema(),
                 },
             ),
-            operation=f"Gemini structured response ({schema_class.__name__})",
+            operation=f"Gemini structured response ({schema_class.__name__}, role={role}, model={model})",
             logger=logger,
         )
         if not response.text:
@@ -221,15 +228,21 @@ def structured_response(prompt: str, schema_class: type[BaseModel]) -> Optional[
         return None
 
 
-def general_response(prompt: str) -> str:
-    """Free-form text completion. Returns empty string on failure."""
+def general_response(prompt: str, *, role: str) -> str:
+    """Free-form text completion. Returns empty string on failure.
+
+    ``role`` names the call site; the model comes from models.yaml ->
+    llm.roles.<role>.
+    """
+    model = get_llm_model(role)
+    logger.debug("LLM call role=%s model=%s (text)", role, model)
     try:
         response = call_with_retry(
             lambda: _get_client().models.generate_content(
-                model=GEMINI_MODEL,
+                model=model,
                 contents=prompt,
             ),
-            operation="Gemini text response",
+            operation=f"Gemini text response (role={role}, model={model})",
             logger=logger,
         )
         return (response.text or "").strip()

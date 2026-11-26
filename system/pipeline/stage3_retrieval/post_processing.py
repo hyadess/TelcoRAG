@@ -17,7 +17,9 @@ you see redundant chunks in your top results.
 
 import logging
 import re
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
+
+from system.config.settings import setting
 
 logger = logging.getLogger("PostProcessing")
 
@@ -56,9 +58,12 @@ def dedupe_by_text(chunks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 def filter_by_relevance(
     chunks: List[Dict[str, Any]],
-    threshold: float = 0.01,
+    threshold: Optional[float] = None,
 ) -> List[Dict[str, Any]]:
-    """Drop chunks whose `relevance_score` is below `threshold`."""
+    """Drop chunks whose `relevance_score` is below `threshold`
+    (default: thresholds.yaml -> retrieval.relevance_threshold)."""
+    if threshold is None:
+        threshold = float(setting("retrieval.relevance_threshold"))
     if threshold <= 0:
         return chunks
     filtered = [c for c in chunks if c.get("relevance_score", 0) >= threshold]
@@ -90,8 +95,8 @@ def _jaccard(a: set, b: set) -> float:
 
 def maximal_marginal_relevance(
     chunks: List[Dict[str, Any]],
-    lambda_: float = 0.7,
-    top_k: int = None,
+    lambda_: Optional[float] = None,
+    top_k: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
     """
     Greedy MMR re-selection using token-Jaccard similarity for the diversity term.
@@ -108,6 +113,8 @@ def maximal_marginal_relevance(
     """
     if not chunks:
         return chunks
+    if lambda_ is None:
+        lambda_ = float(setting("retrieval.mmr_lambda"))
     if top_k is None or top_k > len(chunks):
         top_k = len(chunks)
 
@@ -147,9 +154,9 @@ def maximal_marginal_relevance(
 def run_post_processing(
     chunks: List[Dict[str, Any]],
     steps: List[str],
-    relevance_threshold: float = 0.01,
-    mmr_lambda: float = 0.7,
-    mmr_top_k: int = None,
+    relevance_threshold: Optional[float] = None,
+    mmr_lambda: Optional[float] = None,
+    mmr_top_k: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
     """
     Run the configured post-processing steps in order.

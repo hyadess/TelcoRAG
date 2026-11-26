@@ -21,12 +21,13 @@ class CohereReranker(BaseReranker):
         self,
         query: str,
         documents: List[Dict[str, Any]] = None,
-        top_k: int = 5,
+        top_k: Optional[int] = None,
     ) -> List[Dict[str, Any]]:
+        top_k = self._resolve_top_k(top_k)
         if not documents:
             return []
 
-        cached = self.cache.get(query, documents)
+        cached = self.cache.get(query, documents, top_k=top_k, model=self.model)
         if cached:
             return cached
 
@@ -40,9 +41,11 @@ class CohereReranker(BaseReranker):
             top_n=top_k,
         )
 
+        # r.index is the position in the INPUT list; the output `index` is the
+        # output rank, consistent with every other reranker.
         results = [
-            self._carry_fields(doc_map[r.index], r.relevance_score, r.index)
-            for r in response.results
+            self._carry_fields(doc_map[r.index], r.relevance_score, rank)
+            for rank, r in enumerate(response.results)
         ]
-        self.cache.set(query, documents, results)
+        self.cache.set(query, documents, results, top_k=top_k, model=self.model)
         return results

@@ -3,7 +3,7 @@
 Spec: https://docs.cohere.com/reference/embed
 
 - Cohere v3+ caps each call at 96 texts. The base class auto-chunks because
-  we set `batch_size = 96`.
+  thresholds.yaml sets `embedding.batch_size.cohere: 96`.
 - `input_type` is required for v3+ ("search_document" for indexed chunks,
   "search_query" for retrieval-time queries).
 - `embedding_types=["float"]` is set explicitly so we always get raw floats
@@ -16,7 +16,6 @@ from typing import List
 from dotenv import load_dotenv
 
 from system.config.settings import (
-    EMBED_BATCH_SIZE,
     get_embedding_index,
     get_embedding_model,
 )
@@ -41,7 +40,7 @@ _MODEL_DIMS = {
 
 @EMBEDDERS.register("cohere")
 class CohereEmbedder(BaseEmbedder):
-    batch_size = EMBED_BATCH_SIZE["cohere"]
+    provider = "cohere"  # batch size: thresholds.yaml -> embedding.batch_size.cohere
 
     def __init__(self):
         super().__init__(

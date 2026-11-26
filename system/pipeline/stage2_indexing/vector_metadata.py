@@ -3,8 +3,9 @@
 import json
 from typing import Any, Dict
 
+from system.config.settings import setting
 
-PINECONE_METADATA_LIMIT_BYTES = 40 * 1024
+
 LOCAL_ONLY_METADATA_FIELDS = frozenset(
     {"subsection_text", "full_subsection_text", "bm25_text"}
 )
@@ -20,9 +21,10 @@ def pinecone_metadata(chunk: Dict[str, Any]) -> Dict[str, Any]:
     size = len(
         json.dumps(metadata, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     )
-    if size > PINECONE_METADATA_LIMIT_BYTES:
+    limit = int(setting("pinecone.metadata_limit_bytes"))
+    if size > limit:
         raise ValueError(
             f"Compact Pinecone metadata for chunk {chunk.get('id', '')!r} is "
-            f"{size} bytes; limit is {PINECONE_METADATA_LIMIT_BYTES} bytes"
+            f"{size} bytes; limit is {limit} bytes"
         )
     return metadata

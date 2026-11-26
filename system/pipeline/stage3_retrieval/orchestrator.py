@@ -3,17 +3,25 @@ Stage 3 orchestrator — the end-to-end retrieval pipeline.
 
 Single-call flow per query:
   1. Reformulate via the chosen operator (1..N query variants).
-  2. Run the chosen retriever for each variant; collect candidates.
-  3. Pre-rerank dedupe (keep best score per unique subsection_text).
-  4. Rerank the merged candidates against the MAIN query.
+  2. Run the chosen retriever for each variant; one ranked list per variant.
+  3. FAIR MERGE: interleave the per-variant lists round-robin by rank and
+     dedupe by subsection_text (see ``candidate_merge.fair_merge``), so every
+     sub-query is equally represented at the top of the candidate list. An
+     optional cap (``retrieval.rerank_candidates``) is applied to this list,
+     and is therefore shared evenly across all variants.
+  4. Rerank the merged candidates against the MAIN query (every reranker
+     scores every candidate it is handed).
   5. Apply configured post-processing (dedupe / filter / MMR).
 
 Two-call (corrective) flow, enabled via pipeline.yaml -> two_call.enabled:
-  1-3. Run round 1 exactly as above to get a merged candidate set.
-  4.   Ask the gap-analysis LLM whether those candidates cover the MAIN query.
+  1-3. Run round 1 exactly as above to get a fairly merged candidate set.
+  4.   Ask the gap-analysis LLM whether those candidates cover the MAIN query
+       (it sees the head of the fair merge, i.e. top hits of every variant).
   5.   If not, run a second retrieval round on the LLM's follow-up queries
-       (themselves reformulated, so multi-query operators fan out again), merge
-       the new candidates in, then rerank everything against the MAIN query.
+       (themselves reformulated, so multi-query operators fan out again). Round
+       2's ranked lists join round 1's, and the candidate list is re-built by
+       fair merge over ALL lists, so follow-up hits are interleaved with round 1
+       rather than appended at the end. Then rerank against the MAIN query.
 
 Every step is recorded into a ``QueryTrace`` so a run can be saved as one JSON
 and inspected later. ``process_query`` returns that trace (use ``.final_chunks``
@@ -26,7 +34,13 @@ import logging
 import time
 from typing import Any, Dict, List, Optional
 
-from system.config.settings import SETTINGS, chunk_namespace, get_chunker_name
+from system.config.settings import (
+    SETTINGS,
+    chunk_namespace,
+    get_chunker_name,
+    resolved_models,
+    setting,
+)
 from system.core.registry import (
     EMBEDDERS,
     QUERY_STRATEGIES,
@@ -35,6 +49,7 @@ from system.core.registry import (
     discover_plugins,
 )
 
+from .candidate_merge import fair_merge
 from .post_processing import run_post_processing
 from .refinement import analyze_gap
 from ..tracing import QueryTrace
@@ -64,9 +79,10 @@ class RetrievalPipeline:
         self.chunker_name = (chunker_name or get_chunker_name()).strip().lower()
 
         # Two-call config
-        tc = cfg.get("two_call", {}) or {}
-        self.two_call_enabled = tc.get("enabled", False) if two_call is None else bool(two_call)
-        self.two_call_max_rounds = int(tc.get("max_rounds", 1))  # extra rounds after round 1
+        self.two_call_enabled = (
+            bool(setting("two_call.enabled")) if two_call is None else bool(two_call)
+        )
+        self.two_call_max_rounds = int(setting("two_call.max_rounds"))  # extra rounds after round 1
 
         # Build embedder once, pointed at this chunker's namespace.
         self.embedder = EMBEDDERS.build(self.embedder_name)
@@ -81,9 +97,15 @@ class RetrievalPipeline:
         self.reranker = RERANKERS.build(self.reranker_name)
 
         self.post_steps: List[str] = cfg.get("post_processing", [])
-        retrieval_cfg = cfg.get("retrieval", {})
-        self.relevance_threshold = retrieval_cfg.get("relevance_threshold", 0.01)
-        self.mmr_lambda = retrieval_cfg.get("mmr_lambda", 0.7)
+        # All numbers: thresholds.yaml -> retrieval
+        self.relevance_threshold = float(setting("retrieval.relevance_threshold"))
+        # Optional cap on how many fairly-merged candidates reach the reranker
+        # (None / 0 = all). Shared evenly across query variants by fair_merge.
+        cap = setting("retrieval.rerank_candidates")
+        self.rerank_candidates = int(cap) if cap else None
+        self.mmr_lambda = float(setting("retrieval.mmr_lambda"))
+        mmr_k = setting("retrieval.mmr_top_k")
+        self.mmr_top_k = int(mmr_k) if mmr_k else None
 
         logger.info(
             f"Pipeline ready: embedder={self.embedder_name}, chunker={self.chunker_name}, "
@@ -103,7 +125,10 @@ class RetrievalPipeline:
             "two_call_max_rounds": self.two_call_max_rounds,
             "post_processing": list(self.post_steps),
             "retrieval": dict(SETTINGS.pipeline.get("retrieval", {})),
+            "llm_reranker": dict(SETTINGS.pipeline.get("llm_reranker", {}) or {}),
             "hierarchical": dict(SETTINGS.pipeline.get("hierarchical", {})),
+            # Exact models used by this run (from models.yaml), for traceability.
+            "models": resolved_models(self.embedder_name, self.reranker_name),
         }
 
     # ---------- one round: reformulate -> retrieve -> record ----------
@@ -132,26 +157,33 @@ class RetrievalPipeline:
     def process_query(
         self,
         query: str,
-        retrieval_top_k: int = 30,
-        rerank_top_k: int = 20,
+        retrieval_top_k: Optional[int] = None,
+        rerank_top_k: Optional[int] = None,
     ) -> QueryTrace:
+        # Defaults: thresholds.yaml -> retrieval.top_k / retrieval.rerank_top_k
+        if retrieval_top_k is None:
+            retrieval_top_k = int(setting("retrieval.top_k"))
+        if rerank_top_k is None:
+            rerank_top_k = int(setting("retrieval.rerank_top_k"))
         t0 = time.time()
         trace = QueryTrace(query=query, two_call_enabled=self.two_call_enabled)
 
         # --- Round 1 ---
         round1_records: List[Dict[str, Any]] = []
         rankings: List[List[Dict[str, Any]]] = []
-        candidates = self._retrieve_round(
+        raw = self._retrieve_round(
             query, retrieval_top_k, round1_records, rankings=rankings
         )
         trace.round1_variants = round1_records
         trace.reformulated_queries = [r["variant_query"] for r in round1_records]
-        trace.merged_candidates = len(candidates)
+        trace.merged_candidates = len(raw)
 
-        candidates = _dedupe_by_text_keep_best(candidates)
+        # Round-robin across variants so no sub-query is starved downstream.
+        candidates = fair_merge(rankings)
         trace.deduped_candidates = len(candidates)
         logger.info(
-            f"Round 1: {trace.merged_candidates} candidates -> {len(candidates)} unique"
+            f"Round 1: {trace.merged_candidates} candidates from {len(rankings)} "
+            f"variant(s) -> {len(candidates)} unique (fair-merged)"
         )
 
         # --- Two-call: gap analysis + round 2 (against the MAIN query) ---
@@ -159,6 +191,8 @@ class RetrievalPipeline:
             rounds_done = 0
             current = candidates
             while rounds_done < self.two_call_max_rounds:
+                # `current` is fair-merged, so the gap analysis sees the top
+                # hits of every variant, not just the first sub-query's.
                 gap = analyze_gap(query, current)
                 trace.gap_analysis = gap.model_dump()
                 logger.info(
@@ -169,19 +203,15 @@ class RetrievalPipeline:
                     break
 
                 before = len(current)
-                seen = {c.get("subsection_text", "") for c in current}
                 for fq in gap.followup_queries:
                     r2_records: List[Dict[str, Any]] = []
-                    new_cands = self._retrieve_round(
+                    self._retrieve_round(
                         fq, retrieval_top_k, r2_records, rankings=rankings
                     )
                     trace.round2_variants.extend(r2_records)
-                    for c in new_cands:
-                        txt = c.get("subsection_text", "")
-                        if txt and txt not in seen:
-                            seen.add(txt)
-                            current.append(c)
-                current = _dedupe_by_text_keep_best(current)
+                # Rebuild from ALL rankings (round 1 + round 2) so follow-up
+                # hits are interleaved, not appended after round 1.
+                current = fair_merge(rankings)
                 trace.round2_added = len(current) - before
                 rounds_done += 1
             candidates = current
@@ -189,6 +219,12 @@ class RetrievalPipeline:
         if not candidates:
             trace.elapsed_seconds = time.time() - t0
             return trace
+
+        # --- Optional, fairly-shared cap on reranker input ---
+        if self.rerank_candidates and len(candidates) > self.rerank_candidates:
+            candidates = fair_merge(rankings, limit=self.rerank_candidates)
+        trace.rerank_input = len(candidates)
+        logger.info(f"Reranker input: {len(candidates)} candidates")
 
         # --- Rerank against the MAIN query ---
         if hasattr(self.reranker, "rerank_multi"):
@@ -204,29 +240,17 @@ class RetrievalPipeline:
             steps=self.post_steps,
             relevance_threshold=self.relevance_threshold,
             mmr_lambda=self.mmr_lambda,
+            mmr_top_k=self.mmr_top_k,
         )
         trace.final_chunks = final
         trace.elapsed_seconds = time.time() - t0
         return trace
 
-    def retrieve(self, query: str, retrieval_top_k: int = 30, rerank_top_k: int = 20) -> List[Dict[str, Any]]:
+    def retrieve(
+        self,
+        query: str,
+        retrieval_top_k: Optional[int] = None,
+        rerank_top_k: Optional[int] = None,
+    ) -> List[Dict[str, Any]]:
         """Convenience wrapper: return only the final chunks."""
         return self.process_query(query, retrieval_top_k, rerank_top_k).final_chunks
-
-
-# =============================================================================
-# Internal: pre-rerank dedup
-# =============================================================================
-
-def _dedupe_by_text_keep_best(chunks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    best: Dict[str, Dict[str, Any]] = {}
-    for c in chunks:
-        text = c.get("subsection_text", "")
-        if not text:
-            continue
-        score = c.get("score", c.get("relevance_score", 0))
-        existing = best.get(text)
-        existing_score = existing and existing.get("score", existing.get("relevance_score", 0))
-        if existing is None or score > existing_score:
-            best[text] = c
-    return list(best.values())

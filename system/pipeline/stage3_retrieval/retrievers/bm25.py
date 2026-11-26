@@ -59,6 +59,7 @@ class BM25Retriever(BaseRetriever):
                 )
             self._index = idx
 
-    def search(self, query: str, top_k: int = 30) -> List[Dict[str, Any]]:
+    def search(self, query: str, top_k: Optional[int] = None) -> List[Dict[str, Any]]:
+        top_k = self._resolve_top_k(top_k)
         self._ensure_loaded()
         return self._index.search(query, top_k=top_k)

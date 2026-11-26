@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from system.config.settings import (
+    setting,
     SETTINGS,
     bm25_index_path,
     chunk_namespace,
@@ -50,7 +51,7 @@ def chunk_document(
     json_path: str,
     chunker,
     chunker_name: str,
-    neighbor_window: int = 2,
+    neighbor_window: Optional[int] = None,
 ) -> List[Dict]:
     """
     Chunk a single document with the given chunker, then assign reading-order
@@ -111,11 +112,10 @@ def run_ingestion(
     """
     discover_plugins()
     pipeline_cfg = SETTINGS.pipeline
-    chunk_cfg = pipeline_cfg.get("chunking", {})
     embedder_name = embedder_name or pipeline_cfg["embedder"]
     chunker_name = (chunker_name or get_chunker_name()).strip().lower()
     namespace = chunk_namespace(chunker_name)
-    neighbor_window = int(chunk_cfg.get("neighbor_window", 2))
+    neighbor_window = int(setting("chunking.neighbor_window"))
 
     logger.info(
         f"Stage 2 ingestion: {json_path} | embedder=[{embedder_name}] "
@@ -139,8 +139,8 @@ def run_ingestion(
 
     chunker = CHUNKERS.build(
         chunker_name,
-        max_chunk_size=chunk_cfg.get("max_size", 2048),
-        overlap=chunk_cfg.get("overlap", 204),
+        max_chunk_size=int(setting("chunking.max_size")),
+        overlap=int(setting("chunking.overlap")),
     )
     chunks = chunk_document(json_path, chunker, chunker_name, neighbor_window=neighbor_window)
     if not chunks:

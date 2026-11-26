@@ -41,7 +41,7 @@ class AnswerCorrectnessJudge(BaseJudgeModule):
             response=response or "",
             document_type=SETTINGS.domain.get("document_type", "legal documents"),
         )
-        result = structured_response(prompt, AnswerCorrectnessScore)
+        result = structured_response(prompt, AnswerCorrectnessScore, role="judge")
         if result is None:
             return {
                 "correctness": 0,

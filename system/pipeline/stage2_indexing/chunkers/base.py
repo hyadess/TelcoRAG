@@ -20,10 +20,13 @@ registered in the plugin registry; see ``baseline.py``.
 
 import logging
 import uuid
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from system.clients.gemini import general_response
+from system.config.settings import setting
 from system.core.prompt_loader import get_loader
+
+from .table_split import has_table, split_with_table_headers
 
 logger = logging.getLogger("Chunker")
 
@@ -31,9 +34,12 @@ logger = logging.getLogger("Chunker")
 class BaseChunker:
     """Shared chunking machinery used by the registered chunker(s)."""
 
-    def __init__(self, max_chunk_size: int = 2048, overlap: int = 204):
-        self.max_chunk_size = max_chunk_size
-        self.overlap = overlap
+    def __init__(self, max_chunk_size: Optional[int] = None, overlap: Optional[int] = None):
+        # Defaults: thresholds.yaml -> chunking.max_size / chunking.overlap
+        self.max_chunk_size = int(
+            max_chunk_size if max_chunk_size is not None else setting("chunking.max_size")
+        )
+        self.overlap = int(overlap if overlap is not None else setting("chunking.overlap"))
         self.prompts = get_loader()
         self._splitter = None  # lazy — only built when a large subsection appears
 
@@ -52,6 +58,22 @@ class BaseChunker:
             )
         return self._splitter
 
+    def _split_text(self, text: str) -> List[str]:
+        """Split an oversized subsection.
+
+        Text with a markdown table is split on row boundaries, repeating the
+        table's caption + header row on every piece (``table_split``). Other
+        text keeps the original character splitter, unchanged.
+        """
+        if not has_table(text):
+            return self.splitter.split_text(text)
+        return split_with_table_headers(
+            text,
+            max_size=self.max_chunk_size,
+            caption_max_chars=int(setting("chunking.table_caption_max_chars")),
+            split_prose=self.splitter.split_text,
+        )
+
     def _generate_context_summary(self, subsection_text: str, document_summary: str) -> str:
         """Use the LLM to summarize what this subsection is about (1-2 sentences)."""
         prompt = self.prompts.render(
@@ -59,7 +81,7 @@ class BaseChunker:
             document_summary=document_summary,
             subsection_text=subsection_text,
         )
-        return general_response(prompt)
+        return general_response(prompt, role="chunk_context_summary")
 
     def _build_metadata(
         self,
@@ -115,7 +137,7 @@ class BaseChunker:
             f"({len(subsection_text)} chars). Splitting..."
         )
         local_context = self._generate_context_summary(subsection_text, document_summary)
-        raw_chunks = self.splitter.split_text(subsection_text)
+        raw_chunks = self._split_text(subsection_text)
 
         result = []
         for idx, chunk_text in enumerate(raw_chunks):

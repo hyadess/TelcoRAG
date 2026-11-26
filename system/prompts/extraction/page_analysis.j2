@@ -1,31 +1,51 @@
 You are an expert document parser.
 
+### CONTEXT FROM THE PREVIOUS PAGE (orientation only — do NOT output items for it)
+- Current chapter: {{ current_chapter | default("none") }}
+- Current section: {{ current_section | default("none") }}
+- Open subsection (the one the previous page ended inside): {{ open_subsection_id | default("none") }}
+- End of the previous page:
+"""
+{{ previous_tail | default("(this is the first page)") }}
+"""
+
 ### INSTRUCTIONS
-Identify structural elements in the text below. Classify them into these categories:
+Identify structural elements in the PAGE TEXT below. Classify them into these categories:
 
 1. **chapter_header**: Major sections WITHOUT numbers (e.g., "APPENDIX-1", "PREAMBLE"). Usually Bold/All-Caps, single-clause text.
 2. **section_header**: Topics WITH numbers (e.g., "1. INTRODUCTION", "2. DEFINITIONS"). Usually Bold/All-Caps, single-clause text.
 3. **new_subsection**: The **primary clause** of a section.
    - **CRITICAL**: Only trigger a new subsection for the **root-level** identifier (e.g., "1.01", "2.3", "4.0").
    - **DO NOT** create a new object for nested items like "1.01.01", "1.2.1", "(a)", "(i)". These belong to the parent subsection's content.
-   - A table or application form is also a subsection. Use the table or form number as the id, otherwise use "table" or "form".
    - *Example:* If the text is "1.01 General. (a) Scope...", the entire text is one `new_subsection` with id "1.01".
-4. **continuation**: Text at the very top of the page that belongs to the subsection starting on the previous page.
+4. **continuation**: Text at the very top of the page that belongs to the open subsection from the previous page (use the CONTEXT above to decide).
+
+### TABLES
+- A table or application form is its own subsection.
+- A title line directly above a markdown table (a heading such as "## Satellite Operating in Bangladesh", a bold line, or a short plain line naming the table) is that table's **TITLE** — it is NOT a chapter_header or section_header. Emit ONE `new_subsection` for the table:
+    - "id": the table's number if it has one (e.g. "Table I", "Schedule-2"), otherwise the title text itself.
+    - "content": the title line first, then the full table.
+- Only if a table has no title at all, use the id "table" (or "form" for a form).
+- If the page begins with a line like `<!-- table continued from page N ... -->`, the rows below it continue the table of the open subsection: output them as a `continuation` and keep the "(continued)" title line and the header row in the content.
 
 ### GROUPING LOGIC
-- **Start** a `new_subsection` ONLY when you encounter a root identifier (e.g., "1.01").
+- **Start** a `new_subsection` ONLY when you encounter a root identifier (e.g., "1.01") or a new table/form.
 - **Continue** including text into that subsection (including nested points "1.01.01", "a.", "i." and table/form continuations).
 - **Stop** adding to a subsection when you encounter:
     1. A `chapter_header`
     2. A `section_header`
     3. The next root identifier (e.g., "1.02")
-    4. A new table or form
+    4. A new table or form (with or without a title)
+
+### FIDELITY
+- Copy content VERBATIM. Never summarize, shorten, translate or drop text, headings, titles or table rows.
+- Keep every markdown table row on its own line (rows separated by newlines), exactly as in the page text.
 
 ### OUTPUT FORMAT
 For each identified element, output a JSON object with:
    - "type": one of ["chapter_header", "section_header", "new_subsection", "continuation"]
-   - "content": the full text (including all nested sub-paragraphs and lists)
-   - "id": (only for new_subsection) the root identifier (e.g., "1.01", "table", "form")
+   - "content": the full text (including all nested sub-paragraphs, lists and table rows)
+   - "id": (only for new_subsection) the root identifier (e.g., "1.01"), or the table id described above
 
 ### PAGE TEXT
 {{ page_text }}

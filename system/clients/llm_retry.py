@@ -1,8 +1,10 @@
 """Shared retry policy for synchronous LLM calls."""
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable, TypeVar
+
+from system.config.settings import setting
 
 
 T = TypeVar("T")
@@ -10,10 +12,10 @@ T = TypeVar("T")
 
 @dataclass(frozen=True)
 class LLMRetryPolicy:
-    """Limits applied to one logical LLM request."""
+    """Limits applied to one logical LLM request (defaults: thresholds.yaml -> llm)."""
 
-    timeout_seconds: int = 180
-    max_attempts: int = 2
+    timeout_seconds: int = field(default_factory=lambda: int(setting("llm.timeout_seconds")))
+    max_attempts: int = field(default_factory=lambda: int(setting("llm.max_attempts")))
 
     def __post_init__(self):
         if self.timeout_seconds <= 0:

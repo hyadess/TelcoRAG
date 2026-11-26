@@ -277,7 +277,7 @@ def llm_judge(doc: Document, row: dict, phys_pages: list[int]) -> Optional[Verdi
         clause=row["Section / Clause / Heading"],
         context=context[:60000],
     )
-    return structured_response(prompt, Verdict)
+    return structured_response(prompt, Verdict, role="benchmark_verify")
 
 
 # --------------------------------------------------------------------------- per-row verification

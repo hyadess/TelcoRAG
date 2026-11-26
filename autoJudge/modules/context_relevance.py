@@ -36,7 +36,7 @@ class ContextRelevanceJudge(BaseJudgeModule):
             n_chunks=len(chunks),
             document_type=SETTINGS.domain.get("document_type", "legal documents"),
         )
-        result = structured_response(prompt, ContextRelevanceScore)
+        result = structured_response(prompt, ContextRelevanceScore, role="judge")
         if result is None:
             return {
                 "ctx_precision": 0,

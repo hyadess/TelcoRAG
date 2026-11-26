@@ -2,18 +2,23 @@
 Internal settings — code-level constants that rarely change.
 
 User-facing strategy choices live in `system/config/pipeline.yaml`.
+Every numeric threshold / constant lives in `system/config/thresholds.yaml`.
+Every model name lives in `system/config/models.yaml` (as `models.*`).
+All three are deep-merged into one dict exposed as `SETTINGS.pipeline`.
 Domain-specific wording lives in `system/config/domain.yaml`.
 
 This file holds:
-  - default model identifiers and Pinecone index names (overridable from YAML)
+  - Pinecone index names per embedding provider
   - file paths
   - cache file locations
-  - helpers `get_embedding_model()` / `get_reranker_model()` that look up the
-    YAML override first and fall back to the defaults here.
+  - helpers `get_llm_model(role)` / `get_embedding_model()` /
+    `get_reranker_model()` that read models.yaml (strict: no fallbacks).
 
 Settings are loaded once at import time and exposed as a singleton `SETTINGS`.
 """
 
+import copy
+import logging
 import os
 import tempfile
 from pathlib import Path
@@ -41,62 +46,18 @@ CACHE_DIR.mkdir(exist_ok=True)
 
 
 # =============================================================================
-# Default model identifiers (overridable from pipeline.yaml -> models.*)
+# Pinecone index per embedding provider
 # =============================================================================
-
-# Vertex AI model ID used for extraction, generation, reformulation, and judges.
-GEMINI_MODEL = "gemini-3.6-flash"
-
-# Default embedding models + matching Pinecone indexes.
-# The `model` here is a fallback when pipeline.yaml's `models.embedding.<name>`
-# is unset. The index name is NOT overridable from YAML — it stays here so a
-# model swap doesn't accidentally point at the wrong Pinecone index.
-EMBEDDING_CONFIGS: Dict[str, Dict[str, str]] = {
-    "openai": {
-        "model": "text-embedding-3-large",
-        "index": "telco-openai-index",
-    },
-    "gemini": {
-        "model": "gemini-embedding-001",
-        "index": "telco-gemini-index",
-    },
-    "cohere": {
-        "model": "embed-multilingual-v3.0",
-        "index": "telco-cohere-index",
-    },
-    "voyage": {
-        "model": "voyage-law-2",
-        "index": "telco-voyage-index",
-    },
-    "perplexity": {
-        "model": "pplx-embed-v1-4b",
-        "index": "telco-perplexity-index",
-    },
-}
-
-# Default reranker models.
-RERANKER_CONFIGS: Dict[str, str] = {
-    "cohere": "rerank-v3.5",
-    "voyage": "rerank-2.5",
-}
-
-
-# =============================================================================
-# Provider-specific batch sizes (each vendor has different per-call caps)
-# =============================================================================
-
-# These match the per-call limits documented at:
-#   OpenAI:     up to 2048 inputs per request; 100 keeps tokens-per-request safe.
-#   Cohere:     hard cap of 96 texts per call for embed v3+.
-#   Voyage:    1000-text list cap; total tokens vary by model — 64 is safe.
-#   Gemini:     64 lowers per-call token pressure; adaptive fallback shrinks it.
-#   Perplexity: max 512 texts per call, 120k total tokens.
-EMBED_BATCH_SIZE: Dict[str, int] = {
-    "openai": 100,
-    "cohere": 96,
-    "voyage": 64,
-    "gemini": 64,
-    "perplexity": 100,
+# Models are NOT defined here — every model name lives in config/models.yaml.
+# The index name stays in code on purpose: it is tied to the vectors already
+# stored, so swapping a model in models.yaml never silently points the system
+# at a different index (re-ingest that index after changing its model).
+EMBEDDING_INDEXES: Dict[str, str] = {
+    "openai": "telco-openai-index",
+    "gemini": "telco-gemini-index",
+    "cohere": "telco-cohere-index",
+    "voyage": "telco-voyage-index",
+    "perplexity": "telco-perplexity-index",
 }
 
 
@@ -152,11 +113,40 @@ VOYAGE_CACHE_FILE = CACHE_DIR / "cache_voyage.pkl"
 # Pipeline & domain config — loaded from YAML
 # =============================================================================
 
+_log = logging.getLogger("Settings")
+
+PIPELINE_FILE = CONFIG_DIR / "pipeline.yaml"
+THRESHOLDS_FILE = CONFIG_DIR / "thresholds.yaml"
+MODELS_FILE = CONFIG_DIR / "models.yaml"
+DOMAIN_FILE = CONFIG_DIR / "domain.yaml"
+
+
 def _load_yaml(path: Path) -> Dict[str, Any]:
     if not path.exists():
         raise FileNotFoundError(f"Config file missing: {path}")
     with open(path, "r", encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
+
+
+def _deep_merge(base: Dict[str, Any], overlay: Dict[str, Any], _path: str = "") -> Dict[str, Any]:
+    """Recursively merge ``overlay`` onto a copy of ``base`` (overlay wins).
+
+    Logs a warning for every leaf set in both, so a number duplicated in
+    pipeline.yaml and thresholds.yaml is never silently ambiguous.
+    """
+    out = copy.deepcopy(base)
+    for key, value in (overlay or {}).items():
+        path = f"{_path}{key}"
+        if isinstance(value, dict) and isinstance(out.get(key), dict):
+            out[key] = _deep_merge(out[key], value, f"{path}.")
+        else:
+            if key in out:
+                _log.warning(
+                    "Config key '%s' is set in both thresholds.yaml and pipeline.yaml; "
+                    "using pipeline.yaml's value (%r)", path, value,
+                )
+            out[key] = copy.deepcopy(value)
+    return out
 
 
 class Settings:
@@ -169,8 +159,11 @@ class Settings:
 
     def _ensure_loaded(self):
         if not self._loaded:
-            self._pipeline = _load_yaml(CONFIG_DIR / "pipeline.yaml")
-            self._domain = _load_yaml(CONFIG_DIR / "domain.yaml")
+            base = _deep_merge(
+                _load_yaml(THRESHOLDS_FILE), {"models": _load_yaml(MODELS_FILE)}
+            )
+            self._pipeline = _deep_merge(base, _load_yaml(PIPELINE_FILE))
+            self._domain = _load_yaml(DOMAIN_FILE)
             self._loaded = True
 
     @property
@@ -192,25 +185,56 @@ class Settings:
 SETTINGS = Settings()
 
 
+_MISSING = object()
+
+
+def setting(path: str, default: Any = _MISSING) -> Any:
+    """Strict dotted-path lookup into the merged config, e.g.
+    ``setting("hierarchical.neighbor_moderate_ratio")``.
+
+    Raises ``KeyError`` naming thresholds.yaml when the key is missing (unless
+    an explicit ``default`` is given), so numbers can't silently fall back to
+    values hard-coded in Python.
+    """
+    node: Any = SETTINGS.pipeline
+    for part in path.split("."):
+        if not isinstance(node, dict) or part not in node:
+            if default is not _MISSING:
+                return default
+            raise KeyError(
+                f"Config key '{path}' is missing — add it to "
+                f"{THRESHOLDS_FILE.name} (numbers), {MODELS_FILE.name} (models, as "
+                f"models.*) or {PIPELINE_FILE.name} (choices)."
+            )
+        node = node[part]
+    return node
+
+
+def get_embed_batch_size(provider: str) -> int:
+    """Texts per embedding call for a provider (thresholds.yaml -> embedding)."""
+    sizes = setting("embedding.batch_size") or {}
+    return int(sizes.get(provider, setting("embedding.default_batch_size")))
+
+
 # =============================================================================
 # Public helpers — embedders/rerankers call these instead of reading dicts
 # directly, so a YAML override transparently wins over the defaults above.
 # =============================================================================
 
-def get_embedding_model(provider: str) -> str:
-    """Return the active model name for an embedding provider.
+def get_llm_model(role: str) -> str:
+    """Model for one LLM call site: models.yaml -> llm.roles.<role> (strict)."""
+    roles = setting("models.llm.roles")
+    if role not in roles:
+        raise KeyError(
+            f"Unknown LLM role {role!r}. Add it to {MODELS_FILE.name} -> llm.roles "
+            f"(known: {sorted(roles)})."
+        )
+    return str(roles[role]).strip()
 
-    Resolution order:
-      1. pipeline.yaml -> models.embedding.<provider>   (if non-empty)
-      2. EMBEDDING_CONFIGS[<provider>]["model"]          (default fallback)
-    """
-    yaml_models = SETTINGS.pipeline.get("models", {}).get("embedding", {}) or {}
-    override = yaml_models.get(provider)
-    if override:
-        return str(override).strip()
-    if provider not in EMBEDDING_CONFIGS:
-        raise KeyError(f"Unknown embedding provider: {provider!r}")
-    return EMBEDDING_CONFIGS[provider]["model"]
+
+def get_embedding_model(provider: str) -> str:
+    """Embedding model for a provider: models.yaml -> embedding.<provider> (strict)."""
+    return str(setting(f"models.embedding.{provider}")).strip()
 
 
 def get_chunker_name() -> str:
@@ -219,14 +243,24 @@ def get_chunker_name() -> str:
 
 
 def get_reranker_model(provider: str) -> str:
-    """Same idea as get_embedding_model() but for rerankers."""
-    yaml_models = SETTINGS.pipeline.get("models", {}).get("reranking", {}) or {}
-    override = yaml_models.get(provider)
-    if override:
-        return str(override).strip()
-    if provider not in RERANKER_CONFIGS:
-        raise KeyError(f"Unknown reranker provider: {provider!r}")
-    return RERANKER_CONFIGS[provider]
+    """Cross-encoder reranker model: models.yaml -> reranking.<provider> (strict)."""
+    return str(setting(f"models.reranking.{provider}")).strip()
+
+
+def resolved_models(embedder: Optional[str] = None, reranker: Optional[str] = None) -> Dict[str, Any]:
+    """Every model a run uses, resolved from models.yaml — for run traces."""
+    out: Dict[str, Any] = {"llm_roles": dict(setting("models.llm.roles"))}
+    if embedder:
+        out["embedding"] = {"provider": embedder, "model": get_embedding_model(embedder)}
+    if reranker:
+        if reranker in (setting("models.reranking") or {}):
+            model = get_reranker_model(reranker)
+        elif reranker == "llm":
+            model = get_llm_model("llm_reranker")
+        else:
+            model = None  # rrf / none: no model
+        out["reranker"] = {"name": reranker, "model": model}
+    return out
 
 
 def get_embedding_dimensions() -> Optional[int]:
@@ -253,6 +287,6 @@ def get_embedding_request_delay(provider: str) -> float:
 
 def get_embedding_index(provider: str) -> str:
     """Pinecone index name for a provider — not YAML-overridable on purpose."""
-    if provider not in EMBEDDING_CONFIGS:
+    if provider not in EMBEDDING_INDEXES:
         raise KeyError(f"Unknown embedding provider: {provider!r}")
-    return EMBEDDING_CONFIGS[provider]["index"]
+    return EMBEDDING_INDEXES[provider]

@@ -14,16 +14,20 @@ Neighbours never cross a document boundary. The function is pure and operates
 in place on the chunk metadata, so it is trivially unit-testable offline.
 """
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
+
+from system.config.settings import setting
 
 
-def assign_neighbors(chunks: List[Dict[str, Any]], window: int = 2) -> List[Dict[str, Any]]:
+def assign_neighbors(chunks: List[Dict[str, Any]], window: Optional[int] = None) -> List[Dict[str, Any]]:
     """Populate seq / prev_ids / next_ids on each chunk's metadata.
 
     Chunks are grouped by ``metadata['doc_name']`` and ordered as given (the
     ingestion pipeline produces them in reading order). Returns the same list
     (mutated in place) for convenience.
     """
+    if window is None:
+        window = int(setting("chunking.neighbor_window"))
     # Stable grouping by document, preserving input order within each doc.
     by_doc: Dict[str, List[Dict[str, Any]]] = {}
     for c in chunks:

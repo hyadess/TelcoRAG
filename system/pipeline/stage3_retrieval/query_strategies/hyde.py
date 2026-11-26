@@ -30,7 +30,7 @@ class HydeStrategy(BaseQueryStrategy):
             query=query,
             expert_role=self.domain.get("expert_role", "domain expert"),
         )
-        hypothetical = general_response(prompt)
+        hypothetical = general_response(prompt, role="query_hyde")
         # Combining the original query with the hypothetical answer gives the
         # embedding both literal terms and elaborated context.
         combined = f"{query}\n\n{hypothetical}" if hypothetical else query

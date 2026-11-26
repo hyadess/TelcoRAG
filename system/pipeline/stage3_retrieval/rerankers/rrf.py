@@ -7,9 +7,9 @@ This is faster and free, and works particularly well when query reformulation
 already produces high-quality rankings — the cross-encoder has less to add.
 """
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
-from system.config.settings import SETTINGS
+from system.config.settings import setting
 from system.core.registry import RERANKERS
 from system.pipeline.stage3_retrieval.retrievers.hybrid import reciprocal_rank_fusion
 
@@ -23,16 +23,17 @@ class RRFReranker(BaseReranker):
     For multi-ranking RRF, the orchestrator must pass them in via `rerank_multi`.
     """
 
-    def __init__(self, k: int = None):
-        cfg = SETTINGS.pipeline.get("hybrid", {})
-        self.k = k if k is not None else cfg.get("rrf_k", 60)
+    def __init__(self, k: Optional[int] = None):
+        # Default: thresholds.yaml -> hybrid.rrf_k
+        self.k = int(k if k is not None else setting("hybrid.rrf_k"))
 
     def rerank(
         self,
         query: str,
         documents: List[Dict[str, Any]] = None,
-        top_k: int = 5,
+        top_k: Optional[int] = None,
     ) -> List[Dict[str, Any]]:
+        top_k = self._resolve_top_k(top_k)
         if not documents:
             return []
 
@@ -49,7 +50,7 @@ class RRFReranker(BaseReranker):
     def rerank_multi(
         self,
         rankings: List[List[Dict[str, Any]]],
-        top_k: int = 5,
+        top_k: Optional[int] = None,
     ) -> List[Dict[str, Any]]:
         """
         Multi-ranking RRF (preferred entry point).
@@ -57,6 +58,7 @@ class RRFReranker(BaseReranker):
         Args:
             rankings: list of ranked candidate lists.
         """
+        top_k = self._resolve_top_k(top_k)
         fused = reciprocal_rank_fusion(rankings, k=self.k)
         out = [self._carry_fields(d, d["score"], i) for i, d in enumerate(fused[:top_k])]
         return out

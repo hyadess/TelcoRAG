@@ -10,7 +10,7 @@ Prefer building from the registry instead:
 
     from system.core.registry import CHUNKERS, discover_plugins
     discover_plugins()
-    chunker = CHUNKERS.build("baseline", max_chunk_size=2048, overlap=204)
+    chunker = CHUNKERS.build("baseline")  # sizes from thresholds.yaml -> chunking
 """
 
 from .chunkers.base import BaseChunker  # noqa: F401

@@ -19,7 +19,9 @@ Two independent concerns:
 """
 
 import math
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
+
+from system.config.settings import setting
 
 # Canonical containment order. A level key is always qualified by its parents
 # so that, e.g., "Licensing" in two different chapters are distinct sections.
@@ -55,10 +57,15 @@ def group_by(chunks: List[Dict[str, Any]], field: str) -> Dict[Tuple[str, ...], 
 
 def rank_groups(
     groups: Dict[Tuple[str, ...], List[Dict[str, Any]]],
-    count_bonus: float = 0.25,
+    count_bonus: Optional[float] = None,
     score_field: str = "score",
 ) -> List[Tuple[Tuple[str, ...], float]]:
-    """Rank groups by ``max(member) + count_bonus * mean(member)`` descending."""
+    """Rank groups by ``max(member) + count_bonus * mean(member)`` descending.
+
+    ``count_bonus`` default: thresholds.yaml -> hierarchical.count_bonus.
+    """
+    if count_bonus is None:
+        count_bonus = float(setting("hierarchical.count_bonus"))
     ranked = []
     for key, members in groups.items():
         scores = [float(m.get(score_field, 0.0)) for m in members]
@@ -70,11 +77,30 @@ def rank_groups(
     return ranked
 
 
+def sibling_filter(key: Tuple[str, ...], field: str) -> Dict[str, Any]:
+    """Metadata filter that pins a sibling query to ONE group of the hierarchy.
+
+    ``key`` is the cumulative group key from ``level_key`` (e.g.
+    ``(doc_name, chapter, section)``). Every non-empty component becomes an
+    ``$eq`` condition (Pinecone ANDs them), so a generic section name such as
+    "General" only matches inside its own document and chapter rather than in
+    every document that has a "General" section.
+    """
+    if not isinstance(key, tuple):
+        key = (key,)
+    fields = (
+        HIERARCHY_ORDER[: HIERARCHY_ORDER.index(field) + 1]
+        if field in HIERARCHY_ORDER
+        else [field]
+    )
+    return {f: {"$eq": v} for f, v in zip(fields, key) if v}
+
+
 def apply_levels(
     candidates: List[Dict[str, Any]],
     levels: List[Dict[str, Any]],
-    count_bonus: float = 0.25,
-    level_bonus: float = 0.10,
+    count_bonus: Optional[float] = None,
+    level_bonus: Optional[float] = None,
     score_field: str = "score",
 ) -> List[Dict[str, Any]]:
     """Coarse-to-fine filtering across a configurable list of levels.
@@ -93,6 +119,10 @@ def apply_levels(
     """
     if not candidates:
         return []
+    if count_bonus is None:
+        count_bonus = float(setting("hierarchical.count_bonus"))
+    if level_bonus is None:
+        level_bonus = float(setting("hierarchical.level_bonus"))
 
     survivors = list(candidates)
     # Preserve the raw retrieval score before we start boosting.
@@ -100,8 +130,8 @@ def apply_levels(
         c.setdefault("base_score", float(c.get(score_field, 0.0)))
 
     for level in levels:
-        field = level.get("field", "section")
-        top_n = int(level.get("top_n", 5))
+        field = level["field"]
+        top_n = int(level["top_n"])
         groups = group_by(survivors, field)
         ranked = rank_groups(groups, count_bonus=count_bonus, score_field="base_score")
         keep = ranked[:top_n]
@@ -133,11 +163,16 @@ def group_by_section(chunks):
     return group_by(chunks, "section")
 
 
-def rank_sections(groups, count_bonus: float = 0.25):
+def rank_sections(groups, count_bonus: Optional[float] = None):
     return rank_groups(groups, count_bonus=count_bonus, score_field="score")
 
 
-def apply_hierarchy(candidates, top_sections: int = 5, count_bonus: float = 0.25, section_bonus: float = 0.10):
+def apply_hierarchy(
+    candidates,
+    top_sections: int,
+    count_bonus: Optional[float] = None,
+    section_bonus: Optional[float] = None,
+):
     return apply_levels(
         candidates,
         levels=[{"field": "section", "top_n": top_sections}],
@@ -160,6 +195,27 @@ def cosine(a: List[float], b: List[float]) -> float:
     if na == 0.0 or nb == 0.0:
         return 0.0
     return dot / (na * nb)
+
+
+def relative_thresholds(
+    hit_scores: List[float],
+    high_ratio: float,
+    low_ratio: float,
+    moderate_ratio: float,
+) -> Dict[str, float]:
+    """Turn ratios into absolute cosine thresholds for ONE query's hits.
+
+    The reference is the mean retrieval score of the hits being expanded, so
+    the thresholds follow each query's (and each embedder's) score scale
+    instead of being fixed cosine values.
+    """
+    mean = sum(hit_scores) / len(hit_scores) if hit_scores else 0.0
+    return {
+        "mean": mean,
+        "high": high_ratio * mean,
+        "low": low_ratio * mean,
+        "moderate": moderate_ratio * mean,
+    }
 
 
 def classify_relevance(score: float, high: float, low: float) -> str:
