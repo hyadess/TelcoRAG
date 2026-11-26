@@ -11,8 +11,8 @@ from sqlalchemy import MetaData, delete, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from config.settings import bm25_index_path
-from tool.backend.chunk_tables import chunk_table, chunker_slug
+from system.config.settings import bm25_index_path
+from system.utils.chunk_tables import chunk_table, chunker_slug
 from tool.backend.database import Base, engine
 from tool.backend.models import ChunkArtifact, ChunkUploadTracker
 

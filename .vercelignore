@@ -3,9 +3,9 @@
 .git
 .streamlit
 data
-evaluation
+autoJudge
 knowledge_base
 resources
 tests_*.py
 tool/frontend
-utils/keyconfig.json
+system/utils/keyconfig.json

@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional
 
 import streamlit as st
 
-from config.settings import PROJECT_ROOT
+from system.config.settings import PROJECT_ROOT
 
 from . import evidence as ev
 

@@ -33,7 +33,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from config.settings import QUERIES_FILE, REFERENCE_FILE, RUNS_DIR  # noqa: E402
+from system.config.settings import QUERIES_FILE, REFERENCE_FILE, RUNS_DIR  # noqa: E402
 from authorTool import (  # noqa: E402
     compare,
     config_panel,

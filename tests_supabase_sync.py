@@ -5,10 +5,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.stage3_retrieval.local_chunks import LocalChunkStore
+from system.pipeline.stage3_retrieval.local_chunks import LocalChunkStore
 from scripts.sync_supabase_chunks import discover_chunkers, file_sha256, rows_from_file
-from tool.backend.chunk_tables import chunk_table_name
-from utils.database_url import psycopg_database_url, sqlalchemy_database_url
+from system.utils.chunk_tables import chunk_table_name
+from system.utils.database_url import psycopg_database_url, sqlalchemy_database_url
 
 
 class SupabaseSyncTests(unittest.TestCase):

@@ -30,7 +30,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import streamlit as st
 
-from config.settings import KNOWLEDGE_BASE_DIR, PROJECT_ROOT
+from system.config.settings import KNOWLEDGE_BASE_DIR, PROJECT_ROOT
 
 from . import evidence as ev
 from . import viewer

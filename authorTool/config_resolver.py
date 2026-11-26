@@ -31,7 +31,7 @@ import json
 from contextlib import contextmanager
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
-from config.settings import SETTINGS
+from system.config.settings import SETTINGS
 
 
 # =============================================================================

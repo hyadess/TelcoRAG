@@ -181,7 +181,7 @@ Five things this schema gets right that a naive one would not:
 
 1. **`h1`/`h2` are NULL-able with an explicit `*_na` flag.** `paper/guideline.md` §7.4.2: H1 and H2 are *undefined* on C1, and "coding an undefined item as the lowest score manufactures an enormous artificial condition effect and poisons every mean, every reliability coefficient and every model fit." A NULL plus a flag distinguishes *not applicable* from *not answered* — and only the flag makes that distinction auditable. `tool/backend/models.py` makes `retrieval_relevance` a non-null `Integer` **[VERIFIED]**, which is exactly the trap being avoided.
 2. **`bank_sha256` on every rating row.** If the item bank is ever re-frozen, ratings against the old hash are detectable rather than silently pooled.
-3. **`left_condition`/`right_condition` stored server-side** for Phase 2, so randomised A/B can be un-blinded at analysis time — the human analogue of the position swap in `evaluation/judge/modules/pairwise.py` **[VERIFIED]**.
+3. **`left_condition`/`right_condition` stored server-side** for Phase 2, so randomised A/B can be un-blinded at analysis time — the human analogue of the position swap in `autoJudge/modules/pairwise.py` **[VERIFIED]**.
 4. **`reference_revealed` telemetry** — see §7, where it earns its place.
 5. **`UNIQUE (assignment_id)` on ratings.** One rating per assigned task, revisable. This is the meaningful version of the `(response_id, rater_id)` constraint already in `tool/` **[VERIFIED]**, which is undermined there by unstable rater ids.
 
@@ -283,7 +283,7 @@ C1 items carry `chunks: []`. The screen must then:
 
 ### 7.4 Conditional fields
 
-- **H2 follow-up:** when H2 ≤ 4, *"Quote the unsupported statement"* is **required**. This produces machine-comparable evidence against the judge's `hallucinated_claims` field **[VERIFIED — `core/schemas.py`]**.
+- **H2 follow-up:** when H2 ≤ 4, *"Quote the unsupported statement"* is **required**. This produces machine-comparable evidence against the judge's `hallucinated_claims` field **[VERIFIED — `system/core/schemas.py`]**.
 - **H7 and H8:** shown when any of H2–H5 ≤ 3; H8 required in that case, optional otherwise.
 - **H6** is shown on every item but only *analysed* on the T6 stratum.
 - H7 tag list, seeded from `paper/guideline.md` §7.6 and extensible after the pilot:

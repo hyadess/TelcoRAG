@@ -25,16 +25,16 @@ import csv
 import json
 import logging
 
-from config.settings import (
+from system.config.settings import (
     CHUNKS_DUMP_FILE,
     QUERIES_FILE,
     REFERENCE_FILE,
     RESPONSES_FILE,
     SETTINGS,
 )
-from pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
+from system.pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
 from scripts.common import load_queries, load_references, run_queries
-from utils.logging_setup import setup_logging
+from system.utils.logging_setup import setup_logging
 
 setup_logging()
 logger = logging.getLogger("RetrievalScript")

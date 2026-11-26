@@ -13,7 +13,7 @@ from tool.settings import (
 )
 
 if TYPE_CHECKING:
-    from pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
+    from system.pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
 
 
 _pipeline: "RetrievalPipeline | None" = None
@@ -26,7 +26,7 @@ def get_pipeline() -> "RetrievalPipeline":
     if _pipeline is None:
         with _pipeline_lock:
             if _pipeline is None:
-                from pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
+                from system.pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
 
                 _pipeline = RetrievalPipeline(
                     embedder_name=EMBEDDER_NAME,
@@ -68,8 +68,8 @@ def serialize_subsections(chunks: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def answer_question(
     question: str, *, vercel_token: str | None = None
 ) -> tuple[str, list[dict[str, Any]]]:
-    from clients.gemini import vercel_oidc_token
-    from pipeline.stage3_retrieval.generator import generate_response
+    from system.clients.gemini import vercel_oidc_token
+    from system.pipeline.stage3_retrieval.generator import generate_response
 
     # Several provider SDK clients are not guaranteed to be thread-safe. The
     # lock keeps a multi-threaded ASGI worker from interleaving pipeline calls.

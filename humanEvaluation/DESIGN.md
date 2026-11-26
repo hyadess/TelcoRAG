@@ -201,7 +201,7 @@ The guideline's design was 30 questions, 6 expert raters, two sets of 15 with a 
 
 **Authorship rules, from `paper/guideline.md` §7.3.3.** They are cheap to follow and expensive to retrofit:
 
-- Questions must be authored by someone who **did not tune the retrieval configuration** — in this team, the person who did not set `config/pipeline.yaml`.
+- Questions must be authored by someone who **did not tune the retrieval configuration** — in this team, the person who did not set `system/config/pipeline.yaml`.
 - Author them **from the documents, not from system outputs**. Never write a question by looking at what the system answered well.
 - **Author a surplus.** Aim for ~32 and select 24. The surplus absorbs questions dropped in provenance verification, supplies catch items (§5.5), and replaces any question the pilot shows to be ambiguous.
 - The 28 existing questions in `data/good_queries.csv` **[VERIFIED]** are a legitimate starting pool — they were written *before* this design and so are uncontaminated by it. Say that in the paper. But they are not stratified and contain no T5 or T6 items, so expect to keep roughly half.
@@ -227,12 +227,12 @@ Columns `Question,Answer`, matching `data/reference_answers_template.csv` **[VER
 Requirements from `paper/guideline.md` §7.3.4:
 
 - Written by a domain expert, quoting or closely paraphrasing the governing subsection.
-- **Include conditions, exceptions, units, and currency.** The `answer_correctness` rubric explicitly penalises dropping these **[VERIFIED — `prompts/judge/answer_correctness.j2`]**.
+- **Include conditions, exceptions, units, and currency.** The `answer_correctness` rubric explicitly penalises dropping these **[VERIFIED — `autoJudge/prompts/answer_correctness.j2`]**.
 - Independently checked by a second expert; report agreement and how conflicts were resolved.
 - **The reference-answer authors must not be the people who wrote the system prompts.** Otherwise `correctness` measures prompt-reference alignment rather than truth.
 - **T6 questions still need a reference row**, whose text states that the corpus does not contain the answer and why. Both the judge and — in this study — the evaluator (§5.4) need something to compare against.
 
-**The exact-match trap.** `README.md` records **[VERIFIED]** that reference matching trims surrounding whitespace but otherwise compares the question text **exactly**. A single stray character silently yields `correctness = 0`, which `_safe_avg` in `evaluation/judge/orchestrator.py` then drops as "not evaluated" **[VERIFIED]** — so the metric disappears rather than failing loudly. `01_validate_pool.py` must assert a 24/24 match and **fail the build** on any miss. This is the single cheapest catastrophic-bug prevention in the project.
+**The exact-match trap.** `README.md` records **[VERIFIED]** that reference matching trims surrounding whitespace but otherwise compares the question text **exactly**. A single stray character silently yields `correctness = 0`, which `_safe_avg` in `autoJudge/orchestrator.py` then drops as "not evaluated" **[VERIFIED]** — so the metric disappears rather than failing loudly. `01_validate_pool.py` must assert a 24/24 match and **fail the build** on any miss. This is the single cheapest catastrophic-bug prevention in the project.
 
 ### 4.4 Condition definitions — `conditions.yaml`
 
@@ -244,12 +244,12 @@ From `paper/guideline.md` §7.4.
 | **C2** | `simple` | `vector` | `voyage` | `false` | Flat dense retrieval + reranking. A credible field default, not a strawman |
 | **C3** | `decompose` | `hierarchical` | `voyage` | `true` | Reformulation + hierarchical retrieval with sibling/neighbour expansion + corrective second round |
 
-Held constant across all three **[VERIFIED from `config/pipeline.yaml`]**: `embedder: gemini`, `response_model: gemini`, `retrieval.top_k: 30`, `rerank_top_k: 20`, `relevance_threshold: 0.01`, `post_processing: [dedupe, relevance_filter]`, all `hierarchical.*` thresholds.
+Held constant across all three **[VERIFIED from `system/config/pipeline.yaml`]**: `embedder: gemini`, `response_model: gemini`, `retrieval.top_k: 30`, `rerank_top_k: 20`, `relevance_threshold: 0.01`, `post_processing: [dedupe, relevance_filter]`, all `hierarchical.*` thresholds.
 
 Three traps, all of which will silently corrupt the study if missed:
 
-1. **The reranker is held constant across C2 and C3 — assert it.** This converts reranking from a confound into a control and removes the strongest objection a reviewer has: *"your gain came from an off-the-shelf reranker, not your retriever."* Note that `config/pipeline.yaml` currently ships `reranker: none` **[VERIFIED]**, so both conditions must set it explicitly. `03_build_item_bank.py` must assert equality rather than trusting the YAML.
-2. **C1 needs its own prompt.** `prompts/generation/answer.j2` instruction 5 forces abstention when no context is present **[VERIFIED]**, so C1 run through it abstains on 100% of queries and the grounding comparison inverts. `prompts/generation/answer_no_context.j2` **does not exist yet [VERIFIED]** and must be written per `paper/guideline.md` §7.4.1. The build script must refuse to proceed without it.
+1. **The reranker is held constant across C2 and C3 — assert it.** This converts reranking from a confound into a control and removes the strongest objection a reviewer has: *"your gain came from an off-the-shelf reranker, not your retriever."* Note that `system/config/pipeline.yaml` currently ships `reranker: none` **[VERIFIED]**, so both conditions must set it explicitly. `03_build_item_bank.py` must assert equality rather than trusting the YAML.
+2. **C1 needs its own prompt.** `system/prompts/generation/answer.j2` instruction 5 forces abstention when no context is present **[VERIFIED]**, so C1 run through it abstains on 100% of queries and the grounding comparison inverts. `system/prompts/generation/answer_no_context.j2` **does not exist yet [VERIFIED]** and must be written per `paper/guideline.md` §7.4.1. The build script must refuse to proceed without it.
 3. **Disclose the reranker's input asymmetry.** The reranker *model* is identical in C2 and C3, but in C3 it operates over a larger merged candidate pool by design, because `decompose` fans out into multiple variants and two-call merges a second round before reranking **[VERIFIED — `README.md`]**. Volunteered, this reads as precision; discovered by a reviewer, it reads as a hidden confound.
 
 ---
@@ -270,7 +270,7 @@ Three traps, all of which will silently corrupt the study if missed:
         → humanEvaluation/build/item_bank.sha256
 ```
 
-`run.json` is written by `RunRecorder` **[VERIFIED — `pipeline/tracing.py`]** and per-query holds `query, reformulated_queries, round1_variants, merged_candidates, deduped_candidates, two_call_enabled, gap_analysis, round2_variants, round2_added, reranked_chunks, final_chunks, answer, reference, elapsed_seconds` **[VERIFIED]**. `final_chunks` is exactly what the generator saw, which is what makes H1 and H2 answerable from the item alone.
+`run.json` is written by `RunRecorder` **[VERIFIED — `system/pipeline/tracing.py`]** and per-query holds `query, reformulated_queries, round1_variants, merged_candidates, deduped_candidates, two_call_enabled, gap_analysis, round2_variants, round2_added, reranked_chunks, final_chunks, answer, reference, elapsed_seconds` **[VERIFIED]**. `final_chunks` is exactly what the generator saw, which is what makes H1 and H2 answerable from the item alone.
 
 **Run the automatic judge on the same frozen outputs.** `paper/guideline.md` §7.10 is emphatic: if the judge scores one generation and the humans see another, **RQ2 is meaningless**. The judge run must read the frozen bank, not re-generate.
 
@@ -350,7 +350,7 @@ Full anchors are in `paper/guideline.md` §7.6 and must be reproduced verbatim i
 | **H7** | Failure tags | multi-select, shown when any of H2–H5 ≤ 3 | — | scored |
 | **H8** | Free-text comment | required when any of H2–H5 ≤ 3 | — | scored |
 
-H1, H2 and H4 anchors are deliberately copied from `prompts/judge/context_relevance.j2`, `faithfulness.j2` and `answer_correctness.j2` **[VERIFIED — those files exist]**. Do not paraphrase them loosely: identical anchors are the *only* thing that makes the RQ2 agreement analysis interpretable. If the human item and the machine metric measure slightly different constructs, their disagreement is uninterpretable.
+H1, H2 and H4 anchors are deliberately copied from `autoJudge/prompts/context_relevance.j2`, `faithfulness.j2` and `answer_correctness.j2` **[VERIFIED — those files exist]**. Do not paraphrase them loosely: identical anchors are the *only* thing that makes the RQ2 agreement analysis interpretable. If the human item and the machine metric measure slightly different constructs, their disagreement is uninterpretable.
 
 H6 values: `correct_abstention` · `over_abstention` · `confabulation` · `not_applicable`.
 
@@ -411,7 +411,7 @@ One JSON per evaluator, at `build/assignments/<evaluator_code>.json`:
 `paper/guideline.md` §7.2 pre-specifies the contrast as **C2 vs C3**, fixed in advance rather than chosen from Phase 1 results — picking the Phase 1 winner would be a post-hoc selection a reviewer would rightly flag.
 
 - Run **after** Phase 1 is complete.
-- **Left/right assignment randomised per item and recorded** — this is the human analogue of the position-swap already implemented in `evaluation/judge/modules/pairwise.py`, which runs each comparison twice with positions swapped and flags `pairwise_position_bias` on disagreement **[VERIFIED]**.
+- **Left/right assignment randomised per item and recorded** — this is the human analogue of the position-swap already implemented in `autoJudge/modules/pairwise.py`, which runs each comparison twice with positions swapped and flags `pairwise_position_bias` on disagreement **[VERIFIED]**.
 - Response: A / B / "no meaningful difference", plus one line of reasoning.
 - **Default: all 15 of the evaluator's questions** (~25 min). If time is short, cut to the 6 shared questions — never cut Phase 2 entirely. A forced choice takes roughly half the time of an absolute rating and discriminates smaller differences, so at this sample size it buys more condition-comparison sensitivity per minute than anything else in the design.
 
@@ -484,7 +484,7 @@ Report ≈ 0.57 as an **upper bound on the resolution limit, not as the analysis
 Two filters that must be applied explicitly and reported:
 
 1. **Drop C1 before any H1/H2 comparison** (48 items, not 72). Do not rely on `_safe_avg` to do it — it drops zeros, so C1's retrieval composite arrives *empty* rather than *low*, which is easy to misread as a data-collection failure.
-2. **Drop machine rows where the metric is 0.** Zero means "not evaluated", not a low score **[VERIFIED — `_safe_avg` in `evaluation/judge/orchestrator.py` and `stats.compute_summary` both skip zeros]**. Report how many items were dropped and why (`NO_REFERENCE`, `JUDGE_ERROR`). Silently dropping them is a reproducibility hole, and this convention is unusual enough that the manuscript must state it outright.
+2. **Drop machine rows where the metric is 0.** Zero means "not evaluated", not a low score **[VERIFIED — `_safe_avg` in `autoJudge/orchestrator.py` and `stats.compute_summary` both skip zeros]**. Report how many items were dropped and why (`NO_REFERENCE`, `JUDGE_ERROR`). Silently dropping them is a reproducibility hole, and this convention is unusual enough that the manuscript must state it outright.
 
 The Bland–Altman plot does double duty: `paper/guideline.md` §7.4.3 notes that the study validates the judge at three widely-separated quality levels and then applies it to fine-grained contrasts between adjacent configurations — an extrapolation. If judge bias varies with quality level, that plot will show it. Report it as evidence for or against the extrapolation, not as a generic calibration check.
 
@@ -501,7 +501,7 @@ The Bland–Altman plot does double duty: `paper/guideline.md` §7.4.3 notes tha
 
 - H7 tag frequencies by condition and by type.
 - Thematic analysis of H8 comments and debrief transcripts: two coders, open coding on a 20% subsample, codebook agreed, then full coding, with Cohen's κ on the double-coded portion reported.
-- **Cross-reference against the judge's own free-text fields**, all already stored **[VERIFIED]**: `hallucinated_claims` and `factual_errors` are declared on the response models in `core/schemas.py`; `ctx_noise_analysis` and `ctx_missing_info` are emitted as output keys by `evaluation/judge/modules/context_relevance.py` and `context_sufficiency.py`, which also emit `ctx_relevance_reasoning` and `ctx_sufficiency_reasoning`. Reporting *what the judge said it found* next to *what the expert found* is a strong figure and costs nothing extra to produce.
+- **Cross-reference against the judge's own free-text fields**, all already stored **[VERIFIED]**: `hallucinated_claims` and `factual_errors` are declared on the response models in `system/core/schemas.py`; `ctx_noise_analysis` and `ctx_missing_info` are emitted as output keys by `autoJudge/modules/context_relevance.py` and `context_sufficiency.py`, which also emit `ctx_relevance_reasoning` and `ctx_sufficiency_reasoning`. Reporting *what the judge said it found* next to *what the expert found* is a strong figure and costs nothing extra to produce.
 
   Note the sentinel these modules write on failure: `"JUDGE_ERROR"` in the free-text field alongside a score of `0` **[VERIFIED]**. That is the other source of the zeros §7.4 filters out, distinct from `"NO_REFERENCE"`, and the two should be counted separately when reporting dropped items.
 
@@ -595,7 +595,7 @@ Non-negotiable for an Elsevier journal with human participants. Full detail in `
 | 1 | Ethics approval | **Everything** |
 | 2 | Author ~32 questions; select 24; verify provenance twice (§4.1, §4.2) | 3 |
 | 3 | Write 24 reference answers; two experts; assert 24/24 exact match (§4.3) | 5 |
-| 4 | Write `prompts/generation/answer_no_context.j2` (§4.4 trap 2) | 5 |
+| 4 | Write `system/prompts/generation/answer_no_context.j2` (§4.4 trap 2) | 5 |
 | 5 | `01_validate_pool.py`, `02_split_sets.py` | 6 |
 | 6 | Run the sweep; `03_build_item_bank.py`; run the judge on the frozen bank | 7 |
 | 7 | `04_assign_evaluators.py`, `05_freeze.py`; commit the hash | 8 |

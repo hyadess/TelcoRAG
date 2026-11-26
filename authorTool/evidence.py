@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from config.settings import KNOWLEDGE_BASE_DIR, PROJECT_ROOT, get_chunker_name
+from system.config.settings import KNOWLEDGE_BASE_DIR, PROJECT_ROOT, get_chunker_name
 
 logger = logging.getLogger("authorTool.evidence")
 

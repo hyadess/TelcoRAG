@@ -11,9 +11,9 @@ import csv
 import logging
 from typing import Dict, List, Optional
 
-from pipeline.stage3_retrieval.generator import generate_response
-from pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
-from pipeline.tracing import RunRecorder
+from system.pipeline.stage3_retrieval.generator import generate_response
+from system.pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
+from system.pipeline.tracing import RunRecorder
 
 logger = logging.getLogger("scripts.common")
 

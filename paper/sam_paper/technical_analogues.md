@@ -68,7 +68,7 @@
 
 > Shahul Es, Jithin James, Luis Espinosa Anke, Steven Schockaert. Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations. 2024.
 
-**Why it matters for us.** RAGAS defines the reference-free triad — faithfulness, answer relevance, context relevance — that your `evaluation/judge/` modules mirror. Cite it as the origin of your automatic metrics. The `answer_relevance` module in this repo describes itself as 'RAGAS-style' in its own docstring.
+**Why it matters for us.** RAGAS defines the reference-free triad — faithfulness, answer relevance, context relevance — that your `autoJudge/` modules mirror. Cite it as the origin of your automatic metrics. The `answer_relevance` module in this repo describes itself as 'RAGAS-style' in its own docstring.
 
 **What to take from it.** The precise definitions of each metric. Quote them when you define your automatic metrics, so the mapping table in guideline.md §8 rests on published definitions rather than local ones.
 
@@ -112,7 +112,7 @@
 
 > Evaluating large language model (LLM) based chat assistants is challenging due to their broad capabilities and the inadequacy of existing benchmarks in measuring human preferences. To address this, we explore using strong LLMs as judges to evaluate these models on more open-ended questions. We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and self-enhancement biases, as well as limited reasoning ability, and propose solutions to mitigate some of them. We then verify the agreement between LLM judges and human preferences by introducing two benchmarks: MT-bench, a multi-turn question set; and Chatbot Arena, a crowdsourced battle platform. Our results reveal that strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement, the same level of agreement between humans. Hence, LLM-as-a-judge is a scalable and explainable way to approximate human preferences, which are otherwise very expensive to obtain. Additionally, we show our benchmark and traditional benchmarks complement each other by evaluating several variants of LLaMA and Vicuna. The MT-bench questions, 3K expert votes, and 30K conversations with human preferences are publicly available at https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge.
 
-**Why it matters for us.** The canonical study of LLM-as-a-judge, including position bias, verbosity bias and self-enhancement bias, with agreement rates against human preference. **`evaluation/judge/modules/pairwise.py` already cites this paper in its docstring** as the reason for the position-swapped double pass. Cite it in the manuscript for the same reason, and again in Limitations for self-preference bias (guideline.md §9.1).
+**Why it matters for us.** The canonical study of LLM-as-a-judge, including position bias, verbosity bias and self-enhancement bias, with agreement rates against human preference. **`autoJudge/modules/pairwise.py` already cites this paper in its docstring** as the reason for the position-swapped double pass. Cite it in the manuscript for the same reason, and again in Limitations for self-preference bias (guideline.md §9.1).
 
 **What to take from it.** The human-agreement methodology, and how they report agreement rates as the headline number. Your Table 7 should be recognisable to anyone who has read this paper.
 

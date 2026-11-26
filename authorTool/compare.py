@@ -11,7 +11,7 @@ Two properties worth keeping:
   * **Runs are sequential.** The Gemini embedder is throttled through
     ``embedding_request_delay_seconds``; parallel runs would fight that.
   * **No quality verdict.** No judge scores, no winner marking. Scoring answers
-    is ``evaluation/judge/``'s job, and a verdict here would invite choosing a
+    is ``autoJudge/``'s job, and a verdict here would invite choosing a
     configuration by eyeballing a handful of questions.
 """
 

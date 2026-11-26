@@ -1,0 +1,7 @@
+source,T1,T2,T3,T4,T5,T6,total
+"RFC,Satellite&submarine - Cross.csv",0,0,0,0,11,1,12
+"RFC,Satellite&submarine - General  ques.csv",58,27,22,38,1,13,159
+TelecomRAG - GenralQuestion.csv,16,14,21,15,1,10,77
+TelecomRAG - cross_document_sheet.csv,0,0,0,0,12,0,12
+cross_document_questions.csv,0,0,0,0,22,0,22
+telecom-general.csv,292,57,81,87,0,1,518

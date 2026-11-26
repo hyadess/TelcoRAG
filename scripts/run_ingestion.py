@@ -19,16 +19,16 @@ import argparse
 import logging
 import os
 
-from config.settings import (
+from system.config.settings import (
     KNOWLEDGE_BASE_DIR,
     SETTINGS,
     get_chunker_name,
     get_embedding_index,
 )
-from pipeline.stage1_extraction.orchestrator import DocumentProcessor
-from pipeline.stage2_indexing.ingestion_tracker import IngestionTracker
-from pipeline.stage2_indexing.orchestrator import run_ingestion
-from utils.logging_setup import setup_logging
+from system.pipeline.stage1_extraction.orchestrator import DocumentProcessor
+from system.pipeline.stage2_indexing.ingestion_tracker import IngestionTracker
+from system.pipeline.stage2_indexing.orchestrator import run_ingestion
+from system.utils.logging_setup import setup_logging
 
 setup_logging()
 logger = logging.getLogger("IngestionScript")

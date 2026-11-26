@@ -13,4 +13,5 @@ __pycache__/
 knowledge_base/
 resources/
 todo.txt
-data/
+data/runs/
+raw/

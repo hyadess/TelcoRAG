@@ -80,7 +80,7 @@ python -m scripts.run_experiments --pairwise    # also print pairwise Δ tables
 ```
 
 **Hierarchical expansion ablation** — this one is tuned in
-`config/pipeline.yaml → hierarchical`, not as a sweep axis. Toggle
+`system/config/pipeline.yaml → hierarchical`, not as a sweep axis. Toggle
 `expand_siblings` / `expand_neighbors` and adjust `levels` and the neighbour
 thresholds, re-running `run_retrieval`/`run_experiments` between settings.
 

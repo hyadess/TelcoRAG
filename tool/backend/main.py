@@ -9,8 +9,8 @@ from fastapi import Depends, FastAPI, Header, HTTPException, status
 from sqlalchemy import MetaData, distinct, func, select, text
 from sqlalchemy.orm import Session
 
-from config.settings import get_chunker_name
-from tool.backend.chunk_tables import chunk_table
+from system.config.settings import get_chunker_name
+from system.utils.chunk_tables import chunk_table
 from tool.settings import CHUNKER_NAME, RETRIEVER_NAME, SETTINGS
 
 from .database import Base, engine, get_db

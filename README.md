@@ -6,7 +6,7 @@ component — embedder, query operator, retriever, reranker, judge module — is
 single file you swap by editing one line of YAML.
 
 The system ships preconfigured for Bangladesh telecom regulations, but the
-domain is fully decoupled from code: change `config/domain.yaml` and the prompts
+domain is fully decoupled from code: change `system/config/domain.yaml` and the prompts
 adapt.
 
 ---
@@ -14,8 +14,8 @@ adapt.
 ## Why use this
 
 - **Plugin-first.** Adding a strategy is one decorated class + one YAML edit.
-- **Prompts are files.** Every prompt is a Jinja template in `prompts/`; few-shot
-  examples are YAML in `prompt_examples/`. Edit either without touching code.
+- **Prompts are files.** Every prompt is a Jinja template in `system/prompts/`; few-shot
+  examples are YAML in `system/prompt_examples/`. Edit either without touching code.
 - **One clean indexing convention.** A single `baseline` chunker: the dense
   vector embeds *document summary + chapter/section headers + subsection text*;
   BM25 indexes the *subsection text only*. No enrichment step.
@@ -44,48 +44,54 @@ adapt.
 TelcoRAG/
 ├── .env.example               # documented environment variables (copy to .env)
 ├── app.py                     # ← Streamlit run/trace viewer (streamlit run app.py)
-├── config/
-│   ├── pipeline.yaml          # ← STRATEGY CHOICES (edit me)
-│   ├── domain.yaml            # ← DOMAIN WORDING (edit me for non-telecom)
-│   └── settings.py            # internal constants + path/namespace helpers
 │
-├── prompts/                   # ALL prompts as .j2 files
-│   ├── extraction/   document_metadata, page_analysis, subsection_summary
-│   ├── query/        decompose, diversify, abstract, hyde, gap_analysis
-│   ├── generation/   answer.j2
-│   └── judge/        context_relevance, context_sufficiency, faithfulness,
-│                     answer_correctness, answer_relevance, pairwise
+├── system/                    # THE RAG SYSTEM — tools import from here (system.*)
+│   ├── config/
+│   │   ├── pipeline.yaml      # ← STRATEGY CHOICES (edit me)
+│   │   ├── domain.yaml        # ← DOMAIN WORDING (edit me for non-telecom)
+│   │   └── settings.py        # internal constants + path/namespace helpers
+│   ├── prompts/               # system prompts as .j2 files
+│   │   ├── extraction/   document_metadata, page_analysis, subsection_summary
+│   │   ├── query/        decompose, diversify, abstract, hyde, gap_analysis
+│   │   └── generation/   answer.j2
+│   ├── prompt_examples/       # ← FEW-SHOT EXAMPLES as YAML (edit me)
+│   ├── core/                  # plugin registry + prompt loader + schemas
+│   ├── clients/               # gemini, pinecone, cohere, voyage
+│   ├── utils/                 # batching, caching, key rotation, logging, chunk-table names
+│   └── pipeline/
+│       ├── tracing.py         # QueryTrace + RunRecorder (full intermediate logs)
+│       ├── stage1_extraction/ # parser → extractor → orchestrator (no enrichment)
+│       ├── stage2_indexing/
+│       │   ├── chunkers/      # baseline chunker (+ base)
+│       │   ├── sequencing.py  # assigns reading-order neighbour ids per chunk
+│       │   ├── bm25_index.py
+│       │   ├── embedders/
+│       │   └── orchestrator.py
+│       └── stage3_retrieval/
+│           ├── query_strategies/  # simple, decompose, diversify, abstract, hyde
+│           ├── retrievers/        # vector, bm25, hybrid, hierarchical (+ hierarchical_ops)
+│           ├── rerankers/         # voyage, cohere, rrf, llm, none
+│           ├── refinement.py      # two-call gap analysis
+│           ├── post_processing.py # dedupe, MMR, relevance filter
+│           ├── generator.py       # final answer LLM call
+│           └── orchestrator.py    # the pipeline (single-call + two-call, traced)
 │
-├── prompt_examples/           # ← FEW-SHOT EXAMPLES as YAML (edit me)
+├── autoJudge/                 # AUTOMATIC JUDGE (LLM-as-a-judge), separate from system/
+│   ├── prompts/               # context_relevance, context_sufficiency, faithfulness,
+│   │                          # answer_correctness, answer_relevance, pairwise (.j2)
+│   ├── modules/               # one file per metric
+│   ├── registry.py            # JUDGE_MODULES + judge prompt loader
+│   ├── orchestrator.py        # evaluate_batch, composite scores
+│   ├── io.py · stats.py
 │
-├── core/                      # plugin registry + prompt loader + schemas
-│
-├── clients/                   # gemini, pinecone, cohere, voyage
-│
-├── pipeline/
-│   ├── tracing.py             # QueryTrace + RunRecorder (full intermediate logs)
-│   ├── stage1_extraction/     # parser → extractor → orchestrator (no enrichment)
-│   ├── stage2_indexing/
-│   │   ├── chunkers/          # baseline chunker (+ base)
-│   │   ├── sequencing.py      # assigns reading-order neighbour ids per chunk
-│   │   ├── bm25_index.py
-│   │   ├── embedders/
-│   │   └── orchestrator.py
-│   └── stage3_retrieval/
-│       ├── query_strategies/  # simple, decompose, diversify, abstract, hyde
-│       ├── retrievers/        # vector, bm25, hybrid, hierarchical (+ hierarchical_ops)
-│       ├── rerankers/         # voyage, cohere, rrf, llm, none
-│       ├── refinement.py      # two-call gap analysis
-│       ├── post_processing.py # dedupe, MMR, relevance filter
-│       ├── generator.py       # final answer LLM call
-│       └── orchestrator.py    # the pipeline (single-call + two-call, traced)
-│
-├── evaluation/judge/          # LLM-as-a-judge (one file per metric)
+├── authorTool/                # benchmark authoring UI (calls into system/)
+├── benchmark/                 # the benchmark questions + curation scripts
+├── tool/                      # deployed chat app (backend + frontend)
 ├── scripts/
 │   ├── common.py              # shared query-loading + run loop
 │   ├── run_ingestion.py
 │   ├── run_retrieval.py       # → data/runs/run_<ts>.json (viewable in app.py)
-│   └── run_experiments.py     # modular sweep + leaderboard
+│   └── run_experiments.py     # modular sweep + leaderboard (system + autoJudge)
 ├── tests_offline.py           # offline smoke test (no keys/network)
 └── experiment.md
 ```
@@ -128,7 +134,7 @@ names and placeholders only.
 
 1. Put source PDFs in `resources/` (or pass a different folder with
    `--pdf-dir`).
-2. Review `config/pipeline.yaml` and ensure its provider keys are present.
+2. Review `system/config/pipeline.yaml` and ensure its provider keys are present.
 3. Run ingestion once, then retrieval:
 
 ```bash
@@ -163,7 +169,7 @@ stale tracker entries are cleared.
 
 ## Configuring the pipeline
 
-Open `config/pipeline.yaml`:
+Open `system/config/pipeline.yaml`:
 
 ```yaml
 embedder:        voyage        # openai | gemini | cohere | voyage | perplexity
@@ -183,8 +189,8 @@ post_processing:
 List what's available for any field:
 
 ```python
-from core.registry import (EMBEDDERS, CHUNKERS, QUERY_STRATEGIES,
-                            RETRIEVERS, RERANKERS, discover_plugins)
+from system.core.registry import (EMBEDDERS, CHUNKERS, QUERY_STRATEGIES,
+                                   RETRIEVERS, RERANKERS, discover_plugins)
 discover_plugins()
 print(CHUNKERS.list())         # ['baseline']
 print(QUERY_STRATEGIES.list()) # ['abstract', 'decompose', 'diversify', 'hyde', 'simple']
@@ -207,8 +213,8 @@ control). Selected via `query_strategy:`.
 | `abstract` | abstraction | overly specific queries → recover the governing rule |
 | `hyde` | hypothetical expansion | weak semantic signal → embed a synthetic answer |
 
-Each operator's prompt lives in `prompts/query/<name>.j2` and its few-shot
-examples in `prompt_examples/<name>.yaml`. The operators emit 1..N query
+Each operator's prompt lives in `system/prompts/query/<name>.j2` and its few-shot
+examples in `system/prompt_examples/<name>.yaml`. The operators emit 1..N query
 variants; the retriever runs all of them and the results are merged.
 
 ---
@@ -258,7 +264,7 @@ and unit-tested in `tests_offline.py`.
 ## Two-call (corrective) retrieval
 
 Set `two_call.enabled: true`. After the normal round-1 retrieval, the
-gap-analysis LLM (`prompts/query/gap_analysis.j2`) judges the **main** query
+gap-analysis LLM (`system/prompts/query/gap_analysis.j2`) judges the **main** query
 against the retrieved chunks. If it reports missing information, it returns
 focused follow-up queries; each is reformulated by the chosen operator (so
 multi-query operators fan out again), retrieved, merged in, and the whole set is
@@ -288,7 +294,7 @@ running anything.
 
 ## Switching domains
 
-Edit `config/domain.yaml` (`domain`, `expert_role`, `document_type`,
+Edit `system/config/domain.yaml` (`domain`, `expert_role`, `document_type`,
 `terminology_hints`). The values flow into every prompt. No code change.
 
 ---
@@ -338,7 +344,7 @@ without API keys or network.
   `bm25` or `hybrid` retrieval.
 - **Pinecone dimension mismatch:** a changed embedding model or
   `embedding_dimensions` value needs an index with matching dimensions. Index
-  names are defined in `config/settings.py` to prevent accidental cross-model
+  names are defined in `system/config/settings.py` to prevent accidental cross-model
   reuse.
 - **No correctness score:** add a query-matched row to
   `data/reference_answers.csv`; matching trims surrounding whitespace but

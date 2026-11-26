@@ -39,7 +39,7 @@ Nothing paywalled was scraped or redistributed here.
 
 **Before finalising the evaluation design:**
 6. `pdfs/04_ARES_SaadFalcon2024.pdf` — why automated judges need human anchoring.
-7. `pdfs/05_LLMasJudge_MTBench_Zheng2023.pdf` — judge biases; already cited inside `evaluation/judge/modules/pairwise.py`.
+7. `pdfs/05_LLMasJudge_MTBench_Zheng2023.pdf` — judge biases; already cited inside `autoJudge/modules/pairwise.py`.
 8. `pdfs/03_RAGAS_EsMagdy2024.pdf` — the published definitions of the metrics this repo implements.
 9. `pdfs/08_Benchmarking_LLMs_in_RAG_Chen2024.pdf` — "negative rejection", the published name for the unanswerable stratum in `../guideline.md` §7.3.2.
 

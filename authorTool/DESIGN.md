@@ -29,7 +29,7 @@ One sentence: **let an author drive the whole pipeline from a UI, and see precis
 
 Three jobs it has to do well.
 
-1. **Configure.** Expose every pipeline axis — embedder, query strategy, retriever, reranker, two-call, top-k, thresholds, hierarchical parameters — without editing `config/pipeline.yaml` and without restarting.
+1. **Configure.** Expose every pipeline axis — embedder, query strategy, retriever, reranker, two-call, top-k, thresholds, hierarchical parameters — without editing `system/config/pipeline.yaml` and without restarting.
 2. **Ask.** Type a question, run it, read the answer, see latency and cost.
 3. **Verify.** For every retrieved chunk, open an overlay showing the chunk text **and the actual PDF page it came from**, and walk pages with `←` / `→`.
 
@@ -38,7 +38,7 @@ Three jobs it has to do well.
 Three concrete needs, all of which the current repository leaves unserved.
 
 - **Authoring the question pool.** [`humanEvaluation/DESIGN.md`](../humanEvaluation/DESIGN.md) requires 24 questions with verified **gold provenance** — document, chapter, section, subsection id, page numbers. Verifying provenance means reading the source page. Today that means opening a 217-page PDF by hand.
-- **Choosing a configuration.** Every axis in `config/pipeline.yaml` is a choice, and the combinations are not obvious from the YAML. Authors need to feel what each one returns — including the condition triples `humanEvaluation/` will later freeze — before committing to it.
+- **Choosing a configuration.** Every axis in `system/config/pipeline.yaml` is a choice, and the combinations are not obvious from the YAML. Authors need to feel what each one returns — including the condition triples `humanEvaluation/` will later freeze — before committing to it.
 - **Qualitative failure analysis (RQ5).** `paper/guideline.md` §7.12 step 7 asks for a disagreement case analysis. That is chunk-level reading work, and it needs a chunk-level reader.
 
 ### 1.2 Non-goals
@@ -48,7 +48,7 @@ Stating these prevents scope creep, and one of them is a hard constraint.
 - **Not an evaluator interface.** It captures no ratings and has no evaluator accounts. That is [`evaluatorTool/`](../evaluatorTool/DESIGN.md).
 - **Never deployed.** It runs on an author's machine, against the local `knowledge_base/`, with the author's own API keys. It has no authentication **by design**, so it must not be exposed to a network.
 - **Does not replace `tool/`.** `tool/` is the public-facing deployed demo. Leave it alone.
-- **Does not write to `config/pipeline.yaml`.** Configuration chosen in the UI is an **overlay** over the YAML, never a mutation of it. A tool that rewrites the file that defines the experiment is a reproducibility hazard.
+- **Does not write to `system/config/pipeline.yaml`.** Configuration chosen in the UI is an **overlay** over the YAML, never a mutation of it. A tool that rewrites the file that defines the experiment is a reproducibility hazard.
 
 ---
 
@@ -60,18 +60,18 @@ Verified inventory. The tool is mostly assembly, not new machinery.
 
 | Need | Existing code |
 | --- | --- |
-| Discover available plugins | `core/registry.py` — `EMBEDDERS`, `QUERY_STRATEGIES`, `RETRIEVERS`, `RERANKERS`, `discover_plugins()` |
-| Run retrieval | `pipeline/stage3_retrieval/orchestrator.py` — `RetrievalPipeline` |
-| Generate an answer | `pipeline/stage3_retrieval/generator.py` — `generate_response` |
-| Record everything that happened | `pipeline/tracing.py` — `QueryTrace`, `RunRecorder` |
-| Resolve config | `config/settings.py` — `SETTINGS`, `KNOWLEDGE_BASE_DIR`, `RUNS_DIR`, `QUERIES_FILE`, `REFERENCE_FILE`, `get_chunker_name()`, `bm25_index_path()` |
-| Domain wording | `config/domain.yaml` |
+| Discover available plugins | `system/core/registry.py` — `EMBEDDERS`, `QUERY_STRATEGIES`, `RETRIEVERS`, `RERANKERS`, `discover_plugins()` |
+| Run retrieval | `system/pipeline/stage3_retrieval/orchestrator.py` — `RetrievalPipeline` |
+| Generate an answer | `system/pipeline/stage3_retrieval/generator.py` — `generate_response` |
+| Record everything that happened | `system/pipeline/tracing.py` — `QueryTrace`, `RunRecorder` |
+| Resolve config | `system/config/settings.py` — `SETTINGS`, `KNOWLEDGE_BASE_DIR`, `RUNS_DIR`, `QUERIES_FILE`, `REFERENCE_FILE`, `get_chunker_name()`, `bm25_index_path()` |
+| Domain wording | `system/config/domain.yaml` |
 
 `scripts/run_retrieval.py` and `scripts/run_experiments.py` already wire these together for the CLI. The authorTool is the interactive sibling of `run_retrieval.py`, and should call the same functions rather than reimplementing them.
 
 ### 2.2 The configuration surface **[VERIFIED]**
 
-From `config/pipeline.yaml`, the full set of knobs the UI must expose:
+From `system/config/pipeline.yaml`, the full set of knobs the UI must expose:
 
 | Group | Keys |
 | --- | --- |
@@ -86,7 +86,7 @@ From `config/pipeline.yaml`, the full set of knobs the UI must expose:
 | Throttling | `embedding_request_delay_seconds.<provider>` |
 | Chunking (ingestion-time, read-only here) | `chunking.max_size`, `chunking.overlap`, `chunking.neighbor_window` |
 
-Plugin values currently registered **[VERIFIED]** from `pipeline/stage*/`:
+Plugin values currently registered **[VERIFIED]** from `system/pipeline/stage*/`:
 `embedder` ∈ {openai, gemini, cohere, voyage, perplexity} · `chunker` ∈ {baseline} · `query_strategy` ∈ {simple, decompose, diversify, abstract, hyde} · `retriever` ∈ {vector, bm25, hybrid, hierarchical} · `reranker` ∈ {voyage, cohere, rrf, llm, none}.
 
 **These lists must not be hardcoded in the UI.** §4.1 explains why and how.
@@ -215,22 +215,22 @@ Clicking **[Inspect]** opens the overlay described in §5.
 
 "Make sure the tool is flexible" is the requirement most easily lost during implementation. It has one definition and four rules.
 
-**The definition.** A configuration is *any combination of the keys in `config/pipeline.yaml`* — nothing more and nothing less. The tool ships **no presets and no named conditions**: naming a few blessed combinations would quietly make them the default thing to try, which is the opposite of what a workbench is for. Condition definitions belong to [`humanEvaluation/`](../humanEvaluation/DESIGN.md) and `paper/guideline.md`, which own the experiment; this tool's job is to make every combination equally reachable and to hash whatever you land on.
+**The definition.** A configuration is *any combination of the keys in `system/config/pipeline.yaml`* — nothing more and nothing less. The tool ships **no presets and no named conditions**: naming a few blessed combinations would quietly make them the default thing to try, which is the opposite of what a workbench is for. Condition definitions belong to [`humanEvaluation/`](../humanEvaluation/DESIGN.md) and `paper/guideline.md`, which own the experiment; this tool's job is to make every combination equally reachable and to hash whatever you land on.
 
 ### 4.1 Rule 1 — enumerate choices from the registry, never from a literal
 
 The plugin lists in §2.2 must be read at runtime:
 
 ```
-core.registry.discover_plugins()
+system.core.registry.discover_plugins()
 options = sorted(RETRIEVERS.keys())      # and EMBEDDERS, QUERY_STRATEGIES, RERANKERS
 ```
 
-**Consequence, and the point of the rule:** when someone adds `pipeline/stage3_retrieval/retrievers/graph.py`, it appears in the dropdown with **zero edits to `authorTool/`**. A hardcoded `["vector", "bm25", "hybrid", "hierarchical"]` silently makes the tool wrong the day the pipeline grows, and the failure is invisible — the new retriever simply never appears.
+**Consequence, and the point of the rule:** when someone adds `system/pipeline/stage3_retrieval/retrievers/graph.py`, it appears in the dropdown with **zero edits to `authorTool/`**. A hardcoded `["vector", "bm25", "hybrid", "hierarchical"]` silently makes the tool wrong the day the pipeline grows, and the failure is invisible — the new retriever simply never appears.
 
 ### 4.2 Rule 2 — render scalars generically from the YAML, not from a hand-written form
 
-Do not hand-write a widget per key. Walk the parsed `config/pipeline.yaml` tree and map by type:
+Do not hand-write a widget per key. Walk the parsed `system/config/pipeline.yaml` tree and map by type:
 
 | YAML type | Widget |
 | --- | --- |
@@ -250,7 +250,7 @@ A new scalar in `pipeline.yaml` then gets a widget for free. Only `hierarchical.
 ### 4.3 Rule 3 — the effective config is a layered merge, and the layers stay visible
 
 ```
-  config/pipeline.yaml        (base — read from disk, never written)
+  system/config/pipeline.yaml        (base — read from disk, never written)
         ↓ deep merge
   UI overrides                (only keys the author actually touched)
         =
@@ -287,7 +287,7 @@ What replaces them: the **effective-config hash** is shown next to every answer 
 Two facts an author will still hit, recorded here because the YAML does not state them:
 
 - **`reranker: none` is a real registry value [VERIFIED]** — `RERANKERS` contains `none`, so "no reranking" is a legal combination like any other.
-- **"No retrieval at all" is not a configuration.** `RETRIEVERS` contains `vector, bm25, hybrid, hierarchical` **[VERIFIED]** and nothing else; generating with an empty context is a separate code path, which this tool does not implement. It also needs its own prompt — `prompts/generation/answer.j2` instruction 5 forces abstention when the context does not answer the question **[VERIFIED]**, so running an empty context through it would abstain every time. If that condition is needed, it belongs in the pipeline (and in `prompts/generation/`), not in a UI checkbox here.
+- **"No retrieval at all" is not a configuration.** `RETRIEVERS` contains `vector, bm25, hybrid, hierarchical` **[VERIFIED]** and nothing else; generating with an empty context is a separate code path, which this tool does not implement. It also needs its own prompt — `system/prompts/generation/answer.j2` instruction 5 forces abstention when the context does not answer the question **[VERIFIED]**, so running an empty context through it would abstain every time. If that condition is needed, it belongs in the pipeline (and in `system/prompts/generation/`), not in a UI checkbox here.
 
 ## 5. The evidence overlay
 
@@ -407,7 +407,7 @@ Streamlit has no built-in key binding. Buttons are the contract; keyboard is a c
 
 1. Resolve the effective config (§4.3) and hash it.
 2. Get or build a `RetrievalPipeline` for that hash — **cache by hash** (`st.cache_resource`). Rebuilding the pipeline per query would re-open the Pinecone index and reload the BM25 artifact on every keystroke-triggered rerun.
-3. Run retrieval with tracing on, producing a `QueryTrace` **[VERIFIED — `pipeline/tracing.py`]**.
+3. Run retrieval with tracing on, producing a `QueryTrace` **[VERIFIED — `system/pipeline/tracing.py`]**.
 4. Call `generate_response`.
 5. Fill `trace.answer`; if the question matches a row in `data/reference_answers.csv`, fill `trace.reference` too.
 6. Render answer, chunks, and the trace panel.
@@ -441,7 +441,7 @@ With no presets, a comparison is defined the way a run is: take the configuratio
 - All the runs are written into **one** `RunRecorder` file with distinct labels (`retriever=hybrid`, …), so the comparison is a single reproducible artifact.
 - The tool states up front how many full pipeline runs the sweep will perform, because each one spends API credit.
 
-**Do not show a quality verdict.** No judge scores, no winner marking, no ranking. Comparison mode is for authoring; scoring answers is `evaluation/judge/`'s job, and putting a verdict here would invite authors to select configurations by eyeballing a handful of questions.
+**Do not show a quality verdict.** No judge scores, no winner marking, no ranking. Comparison mode is for authoring; scoring answers is `autoJudge/`'s job, and putting a verdict here would invite authors to select configurations by eyeballing a handful of questions.
 
 ### 6.4 Saved runs
 
@@ -531,7 +531,7 @@ Step 1 before step 2 was deliberate: if page resolution had not held across all 
 | D2 | PDF highlighting (§5.5) | Deferred; the markdown view highlights by line match, no `pymupdf` dependency |
 | D3 | Keyboard shortcuts (§5.6) | Deferred until buttons are shown to be slow |
 | D4 | Whether comparison mode may show judge scores (§6.3) | **No** |
-| D5 | Whether the tool may write `config/pipeline.yaml` | **No** — overlay only (§1.2) |
+| D5 | Whether the tool may write `system/config/pipeline.yaml` | **No** — overlay only (§1.2) |
 | D6 | Where author run traces are written | `data/runs/<timestamp>__author.json`, same schema as experiments |
 | D7 | Whether to ship presets / named conditions | **No** — a configuration is any combination of `pipeline.yaml` keys, identified by its hash (§4.5) |
 | D8 | How comparison mode is specified without presets | Vary **one** key of the current config; one axis keeps the difference attributable (§6.3) |

@@ -27,10 +27,10 @@ from typing import Any, Dict, List, Optional
 
 import streamlit as st
 
-from config.settings import RUNS_DIR
-from pipeline.stage3_retrieval.generator import generate_response
-from pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
-from pipeline.tracing import QueryTrace, RunRecorder
+from system.config.settings import RUNS_DIR
+from system.pipeline.stage3_retrieval.generator import generate_response
+from system.pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
+from system.pipeline.tracing import QueryTrace, RunRecorder
 
 from . import config_resolver as cr
 
@@ -49,7 +49,7 @@ def _count_llm_calls(counter: Dict[str, int]):
     each holds its own binding; patching ``clients.gemini`` alone would miss
     them. Every module-level binding is wrapped instead, and restored after.
     """
-    import clients.gemini as gemini
+    import system.clients.gemini as gemini
 
     originals: List[tuple] = []
 

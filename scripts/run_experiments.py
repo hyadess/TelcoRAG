@@ -47,7 +47,7 @@ import logging
 import os
 from typing import Dict, List, Optional
 
-from config.settings import (
+from system.config.settings import (
     DATA_DIR,
     QUERIES_FILE,
     REFERENCE_FILE,
@@ -55,20 +55,20 @@ from config.settings import (
     bm25_index_path,
     get_chunker_name,
 )
-from core.registry import (
+from system.core.registry import (
     EMBEDDERS,
     QUERY_STRATEGIES,
     RERANKERS,
     RETRIEVERS,
     discover_plugins,
 )
-from evaluation.judge.orchestrator import FULL_MODULES, evaluate_batch
-from evaluation.judge.io import load_reference_csv, save_results
-from evaluation.judge.stats import compare_experiments, compute_summary
-from pipeline.stage3_retrieval.generator import generate_response
-from pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
-from pipeline.tracing import RunRecorder
-from utils.logging_setup import setup_logging
+from autoJudge.orchestrator import FULL_MODULES, evaluate_batch
+from autoJudge.io import load_reference_csv, save_results
+from autoJudge.stats import compare_experiments, compute_summary
+from system.pipeline.stage3_retrieval.generator import generate_response
+from system.pipeline.stage3_retrieval.orchestrator import RetrievalPipeline
+from system.pipeline.tracing import RunRecorder
+from system.utils.logging_setup import setup_logging
 
 setup_logging()
 logger = logging.getLogger("Experiments")
@@ -261,7 +261,7 @@ def main():
         done = OUTPUT_DIR / label / "judge_results.csv"
         if args.resume and done.exists():
             logger.info(f"[resume] skipping completed: {label}")
-            from evaluation.judge.io import load_results_csv
+            from autoJudge.io import load_results_csv
             all_results[label] = load_results_csv(done)
             continue
         reason = can_run(combo)

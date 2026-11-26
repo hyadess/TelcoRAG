@@ -7,7 +7,7 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from sqlalchemy.pool import NullPool
 
 from tool.settings import SETTINGS
-from utils.database_url import sqlalchemy_database_url
+from system.utils.database_url import sqlalchemy_database_url
 
 
 class Base(DeclarativeBase):

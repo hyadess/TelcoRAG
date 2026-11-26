@@ -41,7 +41,7 @@ GCP_WORKLOAD_IDENTITY_POOL_ID=vercel
 GCP_WORKLOAD_IDENTITY_POOL_PROVIDER_ID=vercel
 ```
 
-Also add any provider key required by `config/pipeline.yaml`. Do not set
+Also add any provider key required by `system/config/pipeline.yaml`. Do not set
 `GOOGLE_APPLICATION_CREDENTIALS` on Vercel. As a fallback to OIDC, set the full
 service-account JSON in the protected `GOOGLE_SERVICE_ACCOUNT_JSON` variable.
 

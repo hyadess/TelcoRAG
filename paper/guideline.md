@@ -196,38 +196,38 @@ The document set spans ISP, IIG, ICX, IGW, NTTN, IPTSP, BWA, VSAT, VTS, TVAS, BP
 
 ### 5.2 Pipeline **[VERIFIED]**
 
-Three stages, plugin-registered, selected by YAML (`config/pipeline.yaml`):
+Three stages, plugin-registered, selected by YAML (`system/config/pipeline.yaml`):
 
-- **Stage 1, extraction** (`pipeline/stage1_extraction/`): PDF → page markdown (LlamaParse) → LLM page analysis into typed items (`chapter_header`, `section_header`, `new_subsection`, `continuation`, see `core/schemas.py`) → structured subsections.
-- **Stage 2, indexing** (`pipeline/stage2_indexing/`): one `baseline` chunker; dense vector embeds *document summary + chapter/section headers + subsection text*, BM25 indexes *subsection text only*; `sequencing.py` records reading-order neighbour IDs; embedders available: `openai`, `gemini`, `cohere`, `voyage`, `perplexity`.
-- **Stage 3, retrieval** (`pipeline/stage3_retrieval/`):
+- **Stage 1, extraction** (`system/pipeline/stage1_extraction/`): PDF → page markdown (LlamaParse) → LLM page analysis into typed items (`chapter_header`, `section_header`, `new_subsection`, `continuation`, see `system/core/schemas.py`) → structured subsections.
+- **Stage 2, indexing** (`system/pipeline/stage2_indexing/`): one `baseline` chunker; dense vector embeds *document summary + chapter/section headers + subsection text*, BM25 indexes *subsection text only*; `sequencing.py` records reading-order neighbour IDs; embedders available: `openai`, `gemini`, `cohere`, `voyage`, `perplexity`.
+- **Stage 3, retrieval** (`system/pipeline/stage3_retrieval/`):
   - query operators: `simple` (control), `decompose`, `diversify`, `abstract`, `hyde` — each mapped in `README.md` to one retrieval failure mode;
   - retrievers: `vector`, `bm25`, `hybrid` (RRF), `hierarchical`;
   - the `hierarchical` retriever does multi-level coarse-to-fine filtering (`doc_name` top-3 → `chapter` top-4 → `section` top-5, configurable), then **sibling expansion** (metadata-filtered query for missed subsections) and **neighbour expansion** (splice in reading-order prev/next chunks for medium-relevance hits, thresholds `neighbor_high 0.65 / neighbor_low 0.30 / neighbor_moderate 0.40`, `max_hops 2`);
   - rerankers: `voyage`, `cohere`, `rrf`, `llm`, `none`;
-  - **two-call corrective retrieval**: after round 1 an LLM gap analysis (`prompts/query/gap_analysis.j2`, schema `GapAnalysis`) decides sufficiency and emits follow-up queries for round 2.
+  - **two-call corrective retrieval**: after round 1 an LLM gap analysis (`system/prompts/query/gap_analysis.j2`, schema `GapAnalysis`) decides sufficiency and emits follow-up queries for round 2.
 
 **The neighbour/sibling expansion is the most novel engineering element**, because it is specific to the structure of legal text (an obligation and its exception often live in adjacent subsections). Frame it as a domain-motivated design choice, not as a generic trick.
 
 ### 5.3 Automatic evaluation, as it exists today **[VERIFIED]**
 
-`evaluation/judge/` — five registered metrics, each a separate module and prompt, each scored **1–5 integer** with a reasoning field (`core/schemas.py`):
+`autoJudge/` — five registered metrics, each a separate module and prompt, each scored **1–5 integer** with a reasoning field (`system/core/schemas.py`):
 
 | Metric | Module | Prompt | Needs reference? | Output keys |
 | --- | --- | --- | --- | --- |
-| Context relevance (precision) | `modules/context_relevance.py` | `prompts/judge/context_relevance.j2` | no | `ctx_precision`, `ctx_relevant_chunks`, `ctx_total_chunks`, `ctx_noise_analysis` |
-| Context sufficiency | `modules/context_sufficiency.py` | `prompts/judge/context_sufficiency.j2` | no | `ctx_sufficiency`, `ctx_missing_info` |
-| Faithfulness | `modules/faithfulness.py` | `prompts/judge/faithfulness.j2` | no | `faithfulness`, `hallucinated_claims` |
-| Answer correctness | `modules/answer_correctness.py` | `prompts/judge/answer_correctness.j2` | **yes** | `correctness`, `factual_errors` |
-| Answer relevance | `modules/answer_relevance.py` | `prompts/judge/answer_relevance.j2` | no | `answer_relevance`, `off_topic_content` |
+| Context relevance (precision) | `modules/context_relevance.py` | `autoJudge/prompts/context_relevance.j2` | no | `ctx_precision`, `ctx_relevant_chunks`, `ctx_total_chunks`, `ctx_noise_analysis` |
+| Context sufficiency | `modules/context_sufficiency.py` | `autoJudge/prompts/context_sufficiency.j2` | no | `ctx_sufficiency`, `ctx_missing_info` |
+| Faithfulness | `modules/faithfulness.py` | `autoJudge/prompts/faithfulness.j2` | no | `faithfulness`, `hallucinated_claims` |
+| Answer correctness | `modules/answer_correctness.py` | `autoJudge/prompts/answer_correctness.j2` | **yes** | `correctness`, `factual_errors` |
+| Answer relevance | `modules/answer_relevance.py` | `autoJudge/prompts/answer_relevance.j2` | no | `answer_relevance`, `off_topic_content` |
 
 Plus `modules/pairwise.py`: head-to-head A/B comparison run **twice with positions swapped**; if the two passes disagree it returns `tie`, confidence 1, and sets `pairwise_position_bias = True`. The docstring cites Zheng et al. (MT-Bench) as the motivation. **[VERIFIED]** This is good practice and should be reported in the paper as a methodological safeguard.
 
-Composites in `evaluation/judge/orchestrator.py`: `retrieval_score` = mean of (`ctx_precision`, `ctx_sufficiency`); `generation_score` = mean of (`faithfulness`, `correctness`, `answer_relevance`); `overall_score` = mean of the two. **A score of 0 means "not evaluated" and is excluded from every average** (`_safe_avg`, and `stats.compute_summary` skips zeros). You must state this convention explicitly in the paper — it is unusual and a reviewer will otherwise read 0 as a valid low score.
+Composites in `autoJudge/orchestrator.py`: `retrieval_score` = mean of (`ctx_precision`, `ctx_sufficiency`); `generation_score` = mean of (`faithfulness`, `correctness`, `answer_relevance`); `overall_score` = mean of the two. **A score of 0 means "not evaluated" and is excluded from every average** (`_safe_avg`, and `stats.compute_summary` skips zeros). You must state this convention explicitly in the paper — it is unusual and a reviewer will otherwise read 0 as a valid low score.
 
 ### 5.4 Run tracing **[VERIFIED]**
 
-`pipeline/tracing.py` writes one self-contained JSON per run. From `data/runs/sample_demo.json`, a run record holds `run_id, label, created_at, elapsed_seconds, config, n_queries, queries`, and each query trace holds:
+`system/pipeline/tracing.py` writes one self-contained JSON per run. From `data/runs/sample_demo.json`, a run record holds `run_id, label, created_at, elapsed_seconds, config, n_queries, queries`, and each query trace holds:
 
 ```
 query, reformulated_queries, round1_variants, merged_candidates,
@@ -270,7 +270,7 @@ Be honest with yourselves about this; the timeline in §14 depends on it.
 | G2 | No human evaluation | Fatal for Framing A | §7 |
 | G3 | Query set too small (28) and not stratified; no unanswerable queries | Major | §7.3 |
 | G4 | No expert reference answers, so `correctness` cannot run | Major | §7.3.4 |
-| G5 | Generator and judge are the **same model family** (`response_model: gemini`, `judge_model: gemini` in `config/pipeline.yaml`) → self-preference bias | Major, and a reviewer *will* catch it | §9.1 |
+| G5 | Generator and judge are the **same model family** (`response_model: gemini`, `judge_model: gemini` in `system/config/pipeline.yaml`) → self-preference bias | Major, and a reviewer *will* catch it | §9.1 |
 | G6 | `tool/` does not record which pipeline configuration produced an answer (`ChatResponse` has `retriever` only) | Blocks comparative human eval | §7.9 |
 | G7 | `rater_id` is a fresh `uuid4` per browser session (`tool/frontend/app.py`) → no stable rater identity, no inter-rater reliability | Blocks IRR | §7.9 |
 | G8 | No blinding, no randomisation, no fixed item order; raters type their own questions | Blocks causal comparison | §7.7, §7.9 |
@@ -306,7 +306,7 @@ RQ4 and RQ5 are the ones that make it a *Telematics and Informatics* paper. RQ4 
 
 **Why Phase 2 matters more in the reduced design.** A forced choice takes roughly half the time of a full absolute rating and discriminates smaller differences, because the rater compares two texts directly instead of mapping each onto a 5-point scale. With 3 conditions and a 45-task budget, adding ~10 pairwise judgements per rater (~20 minutes) buys more condition-comparison sensitivity than adding 10 more absolute ratings would. Phase 1 is still required — RQ2 needs absolute human scores to compare against the judge's absolute scores — but do not let Phase 2 be the part that gets cut for time.
 
-Phase 2 exists for one reason: `evaluation/judge/modules/pairwise.py` already produces machine pairwise verdicts with a position-bias flag. Running the human analogue lets you compute **human–machine preference agreement** and check whether the machine's position bias coincides with disagreement. That is a clean, publishable result and costs little extra rater time.
+Phase 2 exists for one reason: `autoJudge/modules/pairwise.py` already produces machine pairwise verdicts with a position-bias flag. Running the human analogue lets you compute **human–machine preference agreement** and check whether the machine's position bias coincides with disagreement. That is a clean, publishable result and costs little extra rater time.
 
 ### 7.3 Query set
 
@@ -346,7 +346,7 @@ Note honestly that **no current automatic metric scores abstention.** `faithfuln
 
 #### 7.3.3 Query authorship and contamination control
 
-- Queries must be authored by someone who did **not** tune the retrieval configuration. In this team, that means the person who did not set `config/pipeline.yaml`.
+- Queries must be authored by someone who did **not** tune the retrieval configuration. In this team, that means the person who did not set `system/config/pipeline.yaml`.
 - Author them from the *documents*, not from system outputs. Never write a query by looking at what the system answered well.
 - Record, per query, the **gold provenance**: document, chapter, section, subsection ID(s), page number(s). You already have all of these in chunk metadata, so this is cheap and it gives you a retrieval ground truth for free — enabling classical **recall@k / MRR / nDCG** alongside the LLM-judged `ctx_precision`. Reviewers trust those.
 - Have a second person independently verify each gold provenance. Report the disagreement rate.
@@ -356,7 +356,7 @@ Note honestly that **no current automatic metric scores abstention.** `faithfuln
 Create `data/reference_answers.csv` with columns `Question,Answer`, matching the template. Requirements:
 
 - Written by a domain expert, quoting or closely paraphrasing the governing subsection.
-- Include conditions, exceptions, units, and currency — the `answer_correctness` rubric explicitly penalises dropping these (`prompts/judge/answer_correctness.j2`).
+- Include conditions, exceptions, units, and currency — the `answer_correctness` rubric explicitly penalises dropping these (`autoJudge/prompts/answer_correctness.j2`).
 - Independently checked by a second expert; report agreement and how conflicts were resolved.
 - **The reference-answer authors must not be the people who wrote the system prompts.** Otherwise correctness measures prompt-reference alignment, not truth.
 - Note the matching rule from `README.md`: matching trims surrounding whitespace but otherwise uses the query text **exactly**. A single stray character silently yields a 0. Add an assertion to the pipeline that every query has a matched reference before a scored run.
@@ -373,9 +373,9 @@ Create `data/reference_answers.csv` with columns `Question,Answer`, matching the
 
 **The reranker is held constant across C2 and C3.** This is deliberate and it is the most important structural decision in the design: it converts reranking from a confound into a control, and it removes the strongest objection available to a reviewer — *"your gain came from an off-the-shelf reranker, not from your retriever."* C3's remaining delta over C2 is exactly three things, and all three are contributions of this work rather than commodity components.
 
-**[TO VERIFY]** Fix the reranker plugin and keep it identical in both arms — `voyage` (`rerank-2.5`) or `cohere` (`rerank-v3.5`), per the `models.reranking` block in `config/pipeline.yaml` **[VERIFIED]**. The table above assumes `voyage`; correct it if you choose otherwise.
+**[TO VERIFY]** Fix the reranker plugin and keep it identical in both arms — `voyage` (`rerank-2.5`) or `cohere` (`rerank-v3.5`), per the `models.reranking` block in `system/config/pipeline.yaml` **[VERIFIED]**. The table above assumes `voyage`; correct it if you choose otherwise.
 
-**Held constant across all three conditions** (and reported in an appendix table dumped from `config/pipeline.yaml`):
+**Held constant across all three conditions** (and reported in an appendix table dumped from `system/config/pipeline.yaml`):
 
 | Parameter | Value in the repo **[VERIFIED]** |
 | --- | --- |
@@ -395,15 +395,15 @@ Any silent drift in `post_processing` or `relevance_threshold` between C2 and C3
 
 #### 7.4.1 C1 needs its own generation prompt — otherwise the condition is rigged
 
-**[VERIFIED — this will break the study if missed.]** `prompts/generation/answer.j2` instructs the model to *"Answer the following question using ONLY the information provided in the context chunks below"*, and instruction 5 reads:
+**[VERIFIED — this will break the study if missed.]** `system/prompts/generation/answer.j2` instructs the model to *"Answer the following question using ONLY the information provided in the context chunks below"*, and instruction 5 reads:
 
 > *"If the chunks do not contain relevant information at all, respond with: 'The available documents do not contain sufficient information to answer this question.'"*
 
 Run C1 through this prompt with an empty `context_window` and **instruction 5 fires on every query**. C1 abstains 100% of the time, scores a perfect confabulation rate, and the entire grounding comparison inverts.
 
-Write a second prompt, `prompts/generation/answer_no_context.j2`:
+Write a second prompt, `system/prompts/generation/answer_no_context.j2`:
 
-- same `{{ domain }}` expert role, drawn from `config/domain.yaml`;
+- same `{{ domain }}` expert role, drawn from `system/config/domain.yaml`;
 - same output conventions (instructions 3, 6, 7, 8 — exact figures, bullets, no source references, precision);
 - **no** context-grounding clause, **no** forced-abstention clause;
 - the model answers from its own knowledge and abstains only if it genuinely does not know.
@@ -430,7 +430,7 @@ C1 shows the rater no passages. Therefore:
 
 **Record H1 and H2 as *not applicable*, never as 1.** Coding an undefined item as the lowest score manufactures an enormous artificial condition effect and poisons every mean, every reliability coefficient and every model fit.
 
-The same applies on the machine side: `ctx_precision`, `ctx_sufficiency` and `faithfulness` are meaningless with zero chunks. Note that `_safe_avg` in `evaluation/judge/orchestrator.py` treats 0 as "not evaluated" **[VERIFIED]**, so C1's `retrieval_score` will come out *empty* rather than *low* — a silent gap, not a visible zero. Filter C1 out of those metrics explicitly and report that you did.
+The same applies on the machine side: `ctx_precision`, `ctx_sufficiency` and `faithfulness` are meaningless with zero chunks. Note that `_safe_avg` in `autoJudge/orchestrator.py` treats 0 as "not evaluated" **[VERIFIED]**, so C1's `retrieval_score` will come out *empty* rather than *low* — a silent gap, not a visible zero. Filter C1 out of those metrics explicitly and report that you did.
 
 **Consequence for power:** the RQ2 agreement analysis for H1 and H2 runs on **60 items (C2, C3), not 90**. Those two dimensions therefore have less resolution than H3/H4/H5. State it in §7.11.3 rather than letting a reader discover it in a table footnote.
 
@@ -485,7 +485,7 @@ This is nearly free to produce: run traces already record `elapsed_seconds` per 
 - operator family: `simple` / `decompose` / `diversify` / `abstract` / `hyde`
 - retriever: `vector` / `bm25` / `hybrid` / `hierarchical`
 - two-call: on / off
-- sibling and neighbour expansion: on / off (tuned in `config/pipeline.yaml → hierarchical`, not as a sweep axis)
+- sibling and neighbour expansion: on / off (tuned in `system/config/pipeline.yaml → hierarchical`, not as a sweep axis)
 
 State this division of labour explicitly in the Method section: *the automatic sweep maps the design space; the human study validates the judge and anchors the three headline conditions.* Written that way it reads as deliberate design. Left unexplained, it reads as a corner cut.
 
@@ -596,7 +596,7 @@ Present to the rater, per item: **the query**, **the generated answer**, and **t
 | 2 | Only one or two relevant; mostly noise. |
 | 1 | None relevant. |
 
-*(Anchors deliberately mirror `prompts/judge/context_relevance.j2` so that H1 and `ctx_precision` are measuring the same construct. Do not paraphrase them loosely — identical anchors are what makes the agreement analysis in RQ2 interpretable.)*
+*(Anchors deliberately mirror `autoJudge/prompts/context_relevance.j2` so that H1 and `ctx_precision` are measuring the same construct. Do not paraphrase them loosely — identical anchors are what makes the agreement analysis in RQ2 interpretable.)*
 
 ---
 
@@ -633,7 +633,7 @@ Add a required follow-up when H2 ≤ 4: *"Quote the unsupported statement."* Thi
 | 2 | Major errors or contradictions substantially undermine the answer. |
 | 1 | The central answer is false or not meaningfully assessable. |
 
-*(Anchors taken from `prompts/judge/answer_correctness.j2` so H4 and `correctness` are commensurable.)*
+*(Anchors taken from `autoJudge/prompts/answer_correctness.j2` so H4 and `correctness` are commensurable.)*
 
 **[DECISION]** Whether experts judge H4 against their own knowledge (**unaided**) or against the reference answer (**aided**). Unaided is a stronger test of real-world usefulness and avoids anchoring; aided is faster and more reliable. **Recommendation: unaided for tier E, aided for tier N**, and report the difference — it is itself an RQ4 finding. Whichever you choose, state it and keep it constant within tier.
 
@@ -711,7 +711,7 @@ The existing tool is close but cannot produce study-grade data as written. These
 condition_label: Mapped[str] = mapped_column(String(64), index=True)   # "C3"
 pipeline_config: Mapped[dict] = mapped_column(JSON)                    # full resolved config
 ```
-Populate `pipeline_config` from the same dict that `pipeline/tracing.py` writes into `run.json`, so the tool's records and the offline traces are joinable.
+Populate `pipeline_config` from the same dict that `system/pipeline/tracing.py` writes into `run.json`, so the tool's records and the offline traces are joinable.
 
 **(b) Give raters stable identities — closes G7.**
 `tool/frontend/app.py` line ~50 does `st.session_state.setdefault("rater_id", uuid.uuid4().hex)`. Replace with an assigned rater code entered at login (e.g. `E03`, `N01`) and validated against a roster. The `(response_id, rater_id)` unique constraint in `models.py` then becomes meaningful, and re-rating after a browser reload stops creating phantom raters.
@@ -894,7 +894,7 @@ This table is the spine of the paper. Build it early; it will become **Table 3**
 **Three things to take from this table:**
 
 1. Three of your automatic metrics have **no** human counterpart, and one human criterion has **no** automatic counterpart. Saying this plainly in the paper is a contribution, not an admission — it is the operational meaning of "automated evaluation is not a substitute".
-2. For RQ2 to be interpretable, the paired items must share rubric wording. Copy the anchors from `prompts/judge/*.j2` into the human instrument verbatim. Do not improve the wording on one side only.
+2. For RQ2 to be interpretable, the paired items must share rubric wording. Copy the anchors from `autoJudge/prompts/*.j2` into the human instrument verbatim. Do not improve the wording on one side only.
 3. The pairwise comparison is the cleanest human–machine contrast you have, because both sides already control for position. Do not skip Phase 2.
 
 ---
@@ -904,7 +904,7 @@ This table is the spine of the paper. Build it early; it will become **Table 3**
 Write these into a dedicated Limitations subsection. Reviewers forgive acknowledged limitations; they do not forgive discovering one you hid.
 
 **9.1 Self-preference bias in the judge (G5) — the most serious.**
-`config/pipeline.yaml` sets `response_model: gemini` **and** `judge_model: gemini` **[VERIFIED]**. The same model family generates and grades. Published work on LLM judges documents self-preference. Mitigations, in order of strength:
+`system/config/pipeline.yaml` sets `response_model: gemini` **and** `judge_model: gemini` **[VERIFIED]**. The same model family generates and grades. Published work on LLM judges documents self-preference. Mitigations, in order of strength:
 1. Re-run the judge with a **different model family** on the full set, and report both, plus their agreement. This is the strongest answer and costs one extra pass.
 2. If budget forbids a full re-run, do it on a **random 30% subsample** and report the agreement between the two judges alongside the human agreement. A three-way comparison (human vs. judge A vs. judge B) is a better figure than a two-way one.
 3. At minimum, name the issue explicitly in Limitations with a citation. Do not leave it unmentioned.
@@ -979,13 +979,13 @@ Plan these now; they drive what your analysis scripts must output.
 | --- | --- | --- | --- |
 | T1 | Table | The 25 corpus documents: title, issuing authority, date, pages, chunks | `knowledge_base/documents/`, plus manual provenance |
 | T2 | Table | Query set: strata × counts, with one example per cell | expanded `data/good_queries.csv` |
-| T3 | Table | System conditions and every held-constant parameter | `config/pipeline.yaml` |
+| T3 | Table | System conditions and every held-constant parameter | `system/config/pipeline.yaml` |
 | T4 | Table | The human rubric with full anchors | §7.6 |
 | T5 | Table | Automatic metrics by condition: mean ± SD, n | `data/experiments/leaderboard.csv`, `judge_results.csv` |
 | T6 | Table | Inter-rater reliability per criterion, per tier, with CIs | ratings export |
 | T7 | Table | **Human–machine agreement per dimension**: weighted κ, ρ, τ-b, mean signed difference with CI | joined export |
 | T8 | Table | Failure-tag frequencies by condition and stratum | H7 |
-| F1 | Diagram | Three-stage pipeline | hand-drawn from `pipeline/` |
+| F1 | Diagram | Three-stage pipeline | hand-drawn from `system/pipeline/` |
 | F2 | Diagram | Worked example of hierarchical filtering + sibling/neighbour expansion on a real subsection | a `run.json` trace |
 | F3 | Chart | Automatic scores by condition | `judge_results.csv` |
 | F4 | Chart | Human rating **distributions** by condition and tier (stacked 1–5 or violin) | ratings |
@@ -1022,7 +1022,7 @@ Plan these now; they drive what your analysis scripts must output.
 
 **Supplementary**
 - [ ] Full corpus provenance table
-- [ ] Full prompt templates (`prompts/`) and resolved configs
+- [ ] Full prompt templates (`system/prompts/`) and resolved configs
 - [ ] Query set, gold provenance, reference answers
 - [ ] Anonymised rating export
 - [ ] Analysis scripts
@@ -1097,7 +1097,7 @@ Full bibliographic detail and abstracts are in `sam_paper/`. The PDFs of everyth
 - Maatouk et al. (2023), *TeleQnA* — telecom QA benchmark
 - Zou et al. (2024), *TelecomGPT*; Erak et al. (2024), 3GPP fine-tuned RAG; Lee et al. (2024), *TelBench*
 - Es, James, Espinosa-Anke & Schockaert (2024), *RAGAS*; Saad-Falcon, Khattab, Potts & Zaharia (2024), *ARES*
-- Zheng et al. (2023), *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena* — **already cited in `evaluation/judge/modules/pairwise.py`; cite it in the paper too**
+- Zheng et al. (2023), *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena* — **already cited in `autoJudge/modules/pairwise.py`; cite it in the paper too**
 - Gao et al. (2023), *RAG for LLMs: A Survey*; Chen, Lin, Han & Sun (2024), *Benchmarking LLMs in RAG*; Wang et al. (2024), *Searching for Best Practices in RAG*
 - Louis, van Dijck & Spanakis (2024), *Interpretable Long-Form Legal QA with Retrieval-Augmented LLMs*
 

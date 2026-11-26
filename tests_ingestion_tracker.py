@@ -10,15 +10,15 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from clients.pinecone_client import PineconeDB
-from config.settings import EMBED_BATCH_SIZE
-from pipeline.stage2_indexing.ingestion_tracker import IngestionTracker, chunk_fingerprint
-from pipeline.stage2_indexing import orchestrator
-from pipeline.stage2_indexing.vector_metadata import pinecone_metadata
-from pipeline.stage3_retrieval.local_chunks import LocalChunkStore
-from pipeline.stage3_retrieval.retrievers.hierarchical import HierarchicalRetriever
-from pipeline.stage3_retrieval.retrievers.vector import VectorRetriever
-from utils.adaptive_batch import (
+from system.clients.pinecone_client import PineconeDB
+from system.config.settings import EMBED_BATCH_SIZE
+from system.pipeline.stage2_indexing.ingestion_tracker import IngestionTracker, chunk_fingerprint
+from system.pipeline.stage2_indexing import orchestrator
+from system.pipeline.stage2_indexing.vector_metadata import pinecone_metadata
+from system.pipeline.stage3_retrieval.local_chunks import LocalChunkStore
+from system.pipeline.stage3_retrieval.retrievers.hierarchical import HierarchicalRetriever
+from system.pipeline.stage3_retrieval.retrievers.vector import VectorRetriever
+from system.utils.adaptive_batch import (
     AdaptiveBatchPolicy,
     is_capacity_error,
     run_adaptive_batches,
@@ -178,7 +178,7 @@ class IngestionTrackerTests(unittest.TestCase):
         db.index = SimpleNamespace(upsert=upsert)
         vectors = [{"id": str(i)} for i in range(55)]
 
-        with patch("utils.adaptive_batch.time.sleep") as sleep:
+        with patch("system.utils.adaptive_batch.time.sleep") as sleep:
             db.upsert_vectors(vectors, namespace="baseline")
 
         self.assertEqual([40, 20, 20, 15], attempted_sizes)

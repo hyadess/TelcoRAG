@@ -26,7 +26,7 @@ from typing import Any, Dict, List, Optional
 
 import streamlit as st
 
-from core.registry import (
+from system.core.registry import (
     CHUNKERS,
     EMBEDDERS,
     QUERY_STRATEGIES,
@@ -65,7 +65,7 @@ WIDGET_PREFIX = "cfg::"
 @st.cache_data(show_spinner=False)
 def registry_options() -> Dict[str, List[str]]:
     """Plugin names per component family, read from the registry at runtime."""
-    discover_plugins(include_judges=False)
+    discover_plugins()
     return {field: registry.list() for field, registry in REGISTRY_FIELDS.items()}
 
 
@@ -77,7 +77,7 @@ def post_processing_options() -> List[str]:
     — so the names are read out of that function's source. A step added there
     shows up here; if the shape ever changes, the fallback keeps the UI usable.
     """
-    from pipeline.stage3_retrieval import post_processing
+    from system.pipeline.stage3_retrieval import post_processing
 
     try:
         source = inspect.getsource(post_processing.run_post_processing)

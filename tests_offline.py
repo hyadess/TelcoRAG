@@ -58,13 +58,13 @@ sys.modules["dotenv"].load_dotenv = lambda *a, **k: None
 
 
 # --- imports ---------------------------------------------------------------
-from core.registry import CHUNKERS, QUERY_STRATEGIES, RERANKERS, RETRIEVERS, discover_plugins
-from core.schemas import AnswerCorrectnessScore, GapAnalysis
-from clients.llm_retry import LLMRetryPolicy, call_with_retry
-from pipeline.stage2_indexing.bm25_index import BM25Index
-from pipeline.stage2_indexing.sequencing import assign_neighbors
-from pipeline.stage3_retrieval.refinement import analyze_gap
-from pipeline.stage3_retrieval.retrievers.hierarchical_ops import (
+from system.core.registry import CHUNKERS, QUERY_STRATEGIES, RERANKERS, RETRIEVERS, discover_plugins
+from system.core.schemas import AnswerCorrectnessScore, GapAnalysis
+from system.clients.llm_retry import LLMRetryPolicy, call_with_retry
+from system.pipeline.stage2_indexing.bm25_index import BM25Index
+from system.pipeline.stage2_indexing.sequencing import assign_neighbors
+from system.pipeline.stage3_retrieval.refinement import analyze_gap
+from system.pipeline.stage3_retrieval.retrievers.hierarchical_ops import (
     apply_levels, build_continuation, classify_relevance, cosine,
     group_by, level_key, rank_groups, select_passing_neighbors,
 )
@@ -83,8 +83,8 @@ def check(name, cond):
 
 
 print("== service clients ==")
-import clients.cohere_client as cohere_client
-import clients.voyage_client as voyage_client
+import system.clients.cohere_client as cohere_client
+import system.clients.voyage_client as voyage_client
 
 cohere_client._client = object()
 voyage_client._client = object()
@@ -220,7 +220,7 @@ check("build_continuation orders prev2,prev1,actual,next1",
       build_continuation("ACT", ["p1", "p2"], ["n1"]) == "p2\n\np1\n\nACT\n\nn1")
 
 print("== HierarchicalRetriever: sibling + neighbour expansion ==")
-from pipeline.stage3_retrieval.retrievers.hierarchical import HierarchicalRetriever
+from system.pipeline.stage3_retrieval.retrievers.hierarchical import HierarchicalRetriever
 
 
 class FakeEmbedder:

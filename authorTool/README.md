@@ -22,10 +22,10 @@ Three properties this tool must keep:
 
 - **Offline and unauthenticated.** It reads the local 336 MB `knowledge_base/` with the author's own API keys. Never deploy it; bind it to `127.0.0.1`.
 - **It talks to no database.** `authorTool/__init__.py` pins `TELCORAG_CHUNK_STORE=local`, so the Supabase `DATABASE_URL` in `.env` — which exists for the deployed `tool/` app, whose host has no knowledge base to read — is ignored here. An unreachable, rotated or deleted Supabase project cannot stop an author from running a query.
-- **It never writes `config/pipeline.yaml`.** UI configuration is an overlay over the YAML, never a mutation of it.
-- **It enumerates plugins from `core/registry.py` at runtime**, so a new retriever or embedder appears with zero edits here.
+- **It never writes `system/config/pipeline.yaml`.** UI configuration is an overlay over the YAML, never a mutation of it.
+- **It enumerates plugins from `system/core/registry.py` at runtime**, so a new retriever or embedder appears with zero edits here.
 
-**No presets, no named conditions.** A configuration is any combination of the keys in `config/pipeline.yaml`, identified by the `sha256` of the effective config — shown next to every answer and written into every saved run. Condition definitions (C1/C2/C3) belong to [`humanEvaluation/`](../humanEvaluation/DESIGN.md) and `paper/guideline.md`, not here. See `DESIGN.md` §4.5.
+**No presets, no named conditions.** A configuration is any combination of the keys in `system/config/pipeline.yaml`, identified by the `sha256` of the effective config — shown next to every answer and written into every saved run. Condition definitions (C1/C2/C3) belong to [`humanEvaluation/`](../humanEvaluation/DESIGN.md) and `paper/guideline.md`, not here. See `DESIGN.md` §4.5.
 
 **Saved runs cost nothing.** The last tab opens any `data/runs/*.json` in the same evidence viewer with no API calls, so provenance reading never depends on re-running the pipeline. Saving a run is an explicit button and writes one local JSON file — the only thing this tool persists.
 
